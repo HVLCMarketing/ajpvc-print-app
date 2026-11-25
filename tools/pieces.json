@@ -1386,6 +1386,23 @@
           "label": "Landing page"
         }
       ]
+    },
+    {
+      "id": "expo-banner",
+      "group": "Marketing materials",
+      "facility": "both",
+      "title": "Expo tripod banner",
+      "size": "24 \u00d7 70 in, one side",
+      "inches": [
+        24,
+        70
+      ],
+      "pages": [
+        {
+          "file": "ExpoBanner.dc.html",
+          "label": "Banner"
+        }
+      ]
     }
   ],
   "tokens": {
