@@ -11,7 +11,6 @@
     "fd4bf9767dce22c72dc6fb09695b5920": "photo-exam.jpg",
     "5470569c9d7085f5c5e4fd1c93ad0efc": "photo-shoulder.jpg",
     "a55e594c64b59549d3c8560516ba8508": "illustration-joints.jpg",
-    "fde69066fb558994052d22bf69319fe4": "photo-hiking.jpg",
     "1e4ce51a5c3cb793b6317890e43e495e": "logo-hvlc.png",
     "6a5bf2d8353e38c43dea9689b5905109": "logo-ajpvc-division.png",
     "f23acdc2c3d9973ba28a028aab52e26a": "dr-kumar-slick.jpg",
@@ -23,11 +22,7 @@
     "4155782b7fd17a2d2b64b03c817bea58": "render-shoulder.png",
     "b523cba7dd4d1728133f23d0c22e062d": "render-hand.png",
     "f6d1944b8ba0d0421b9161044a47c1c5": "render-heel.png",
-    "3558030534c872ead2bfe63df9676e01": "healthy-vs-painful-joint.jpg",
     "79d5005806d35a49129ee849d8da07bf": "body-xray.png",
-    "158a101d7b421f5b9a25a229ae8a0e38": "embolization-step1.png",
-    "21e8efcc4ea944f450ae7a3b9f584fea": "embolization-step2.png",
-    "8825ac01ec25eb3cca78f7461faca33e": "embolization-step3.png",
     "20f8c9fd34f269f4024713d550cd27ef": "art-knee.webp",
     "4509018806337624381f13e0837ae6b8": "art-hip.webp",
     "c70bf890c51e43252dd7aec1e7f53692": "art-shoulder.webp",
@@ -83,7 +78,12 @@
     "923f0cd788722ccd6eb90c5ceb9de20e": "logo-long-clean.png",
     "b14f3e9e04c314982ca4cb082739bb7b": "logo-tall-clean.png",
     "d02f9af7c5b85af55d65d12b260f640b": "logo-ajpvc-division-clean.png",
-    "47317e7e365f7b19dff45fa36788f9a1": "qr-patient-referral.png"
+    "47317e7e365f7b19dff45fa36788f9a1": "qr-patient-referral.png",
+    "3b1d737274eeddb2418c2dd7f532489d": "photo-hiking.jpg",
+    "10d9bcb6ec46be96849d785a2024d6e3": "healthy-vs-painful-joint.jpg",
+    "450df7c15ba9024cff0d1ed96f981860": "embolization-step1.png",
+    "2e72de8ef81082f199868f7bda75ff27": "embolization-step2.png",
+    "a892a4479721ce058d243b852f4c13e1": "embolization-step3.png"
   },
   "pieces": [
     {
