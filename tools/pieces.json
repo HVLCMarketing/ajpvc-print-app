@@ -485,6 +485,35 @@
       ]
     },
     {
+      "id": "pt-records-release",
+      "group": "Referral materials",
+      "facility": "both",
+      "title": "Authorization for release of physical therapy records",
+      "size": "8.5 × 11 in, 4 pages (2 sheets, 2-sided)",
+      "inches": [
+        8.5,
+        11
+      ],
+      "pages": [
+        {
+          "file": "PTRelease1.dc.html",
+          "label": "Page 1"
+        },
+        {
+          "file": "PTRelease2.dc.html",
+          "label": "Page 2"
+        },
+        {
+          "file": "PTRelease3.dc.html",
+          "label": "Page 3"
+        },
+        {
+          "file": "PTRelease4.dc.html",
+          "label": "Page 4"
+        }
+      ]
+    },
+    {
       "id": "slick-workers-comp",
       "group": "Referral materials",
       "facility": "both",
