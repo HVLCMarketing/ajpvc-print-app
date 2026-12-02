@@ -1493,6 +1493,23 @@
       ]
     },
     {
+      "id": "expo-patient-form",
+      "group": "Marketing materials",
+      "facility": "both",
+      "title": "Expo patient information form (2 per page)",
+      "size": "8.5 × 11 in, cuts to two 8.5 × 5.5 in forms",
+      "inches": [
+        8.5,
+        11
+      ],
+      "pages": [
+        {
+          "file": "ExpoPatientForm.dc.html",
+          "label": "Form sheet"
+        }
+      ]
+    },
+    {
       "id": "talk-flyer-joint",
       "group": "Marketing materials",
       "facility": "both",
