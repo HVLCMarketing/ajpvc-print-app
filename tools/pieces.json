@@ -1491,6 +1491,23 @@
           "label": "Banner"
         }
       ]
+    },
+    {
+      "id": "talk-flyer-joint",
+      "group": "Marketing materials",
+      "facility": "both",
+      "title": "Presentation flyer: Breakthrough non-surgical treatment of joint pain",
+      "size": "8.5 × 11 in, one side",
+      "inches": [
+        8.5,
+        11
+      ],
+      "pages": [
+        {
+          "file": "TalkFlyerJoint.dc.html",
+          "label": "Flyer"
+        }
+      ]
     }
   ],
   "tokens": {
