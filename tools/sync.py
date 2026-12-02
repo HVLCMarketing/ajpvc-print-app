@@ -66,6 +66,7 @@ for piece in cfg['pieces']:
     entry['facility'] = piece.get('facility', 'ajpvc')
     if piece.get('kind'): entry['kind'] = piece['kind']
     if piece.get('duplex'): entry['duplex'] = True
+    if piece.get('event'): entry['event'] = True
     entry['group'] = piece.get('group', 'Other')
     entry['pages'] = pages
     out.append(entry)

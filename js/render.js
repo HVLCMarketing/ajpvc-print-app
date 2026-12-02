@@ -9,6 +9,7 @@
     OPEN_HOUSE_DATE: '[OPEN HOUSE DATE]', OPEN_HOUSE_TIME: '[TIME]',
     TALK_DATE: '[TALK DATE]', TALK_VENUE: '[VENUE]', MAP: '[LOCATION MAP]',
     PROVIDER_NAME: '[PROVIDER NAME]', PROVIDER_TITLE: '[PROVIDER TITLE]', PROVIDER_PHOTO: '[PROVIDER PHOTO]',
+    EVENT_NAME: '[EVENT NAME]', EVENT_DATE: '[EVENT DATE]', EVENT_TIME: '[EVENT TIME]', EVENT_WHEN: '[EVENT DATE / TIME]', EVENT_PLACE: '[EVENT PLACE]', EVENT_ADDRESS: '[EVENT ADDRESS]', EVENT_NOTE: '[EVENT NOTE]',
     CARD_NAME: '[FULL NAME]', CARD_TITLE: '[TITLE]', CARD_DIRECT: '[DIRECT PHONE]', CARD_CELL: '[CELL PHONE]', CARD_EMAIL: '[EMAIL]', CARD_PHOTO: '[PHOTO]'
   };
 
@@ -43,6 +44,12 @@
   function cardValues(card) {
     card = card || {};
     return { CARD_NAME: clean(card.name), CARD_TITLE: clean(card.title), CARD_DIRECT: clean(card.direct), CARD_CELL: clean(card.cell), CARD_EMAIL: clean(card.email), CARD_PHOTO: card.photo || '' };
+  }
+
+  // event flyer fields; optional lines (data-opt) are dropped when left blank
+  function eventValues(ev) {
+    ev = ev || {};
+    return { EVENT_NAME: clean(ev.eventName), EVENT_DATE: clean(ev.date), EVENT_TIME: clean(ev.time), EVENT_PLACE: clean(ev.place), EVENT_ADDRESS: clean(ev.address), EVENT_NOTE: clean(ev.note), EVENT_WHEN: [clean(ev.date), clean(ev.time)].filter(Boolean).join(' · ') };
   }
 
   function fill(html, loc, extra) {
@@ -87,5 +94,5 @@
   function getActiveId() { try { return localStorage.getItem(ACTIVE); } catch (e) { return null; } }
   function setActiveId(id) { try { localStorage.setItem(ACTIVE, id); } catch (e) {} }
 
-  window.AJPVC = { fill, values, cardValues, countPlaceholders, loadLocations, saveLocations, getActiveId, setActiveId, esc };
+  window.AJPVC = { fill, values, cardValues, eventValues, countPlaceholders, loadLocations, saveLocations, getActiveId, setActiveId, esc };
 })();

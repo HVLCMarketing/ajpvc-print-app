@@ -20,6 +20,7 @@
   </div>
   <nav class="tabs" aria-label="Sections">
     <button type="button" class="tab is-active" data-tab="materials">Location materials</button>
+    <button type="button" class="tab" data-tab="events">Events</button>
     <button type="button" class="tab" data-tab="cards">Business cards</button>
     <button type="button" class="tab" data-tab="landing" data-only="ajpvc">Landing pages</button>
     <button type="button" class="tab" data-tab="order">Place an order</button>
@@ -102,6 +103,52 @@
             <select id="pieceFilter"><option value="all">All pieces</option></select></label>
         </div>
         <div id="pieces" class="pieces"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============ EVENTS ============ -->
+  <section id="tab-events" class="tab-panel" hidden>
+    <div class="layout">
+      <aside class="panel">
+        <div class="panel-head">
+          <h1>Event details</h1>
+          <p class="muted">Save each event once. The event flyers fill in from the event you pick, and everyone on the team sees the same list.</p>
+        </div>
+        <div class="loc-picker">
+          <label for="evSelect">Event</label>
+          <div class="row">
+            <select id="evSelect"></select>
+            <button type="button" class="btn ghost" id="newEv">+ New</button>
+          </div>
+        </div>
+        <p class="hint" id="evLockNote"></p>
+        <form id="evForm" autocomplete="off">
+          <fieldset id="evFields" class="edit-fields">
+          <label>Event name <span class="hint">the headline on the event flyer, e.g. "Kern County Senior Expo"</span>
+            <input name="eventName" required></label>
+          <div class="grid2">
+            <label>Date <input name="date" placeholder="Saturday, Jan 10"></label>
+            <label>Time <input name="time" placeholder="10:50 a.m."></label>
+          </div>
+          <label>Where <span class="hint">venue, booth or room</span>
+            <input name="place" placeholder="Speaker 1 Area"></label>
+          <label>Address (optional) <input name="address" placeholder="1001 Truxtun Ave, Bakersfield"></label>
+          <label>Extra line (optional) <span class="hint">e.g. "Speaker raffle" or "Free screenings"</span>
+            <input name="note" placeholder="Speaker raffle"></label>
+          <div class="row form-actions">
+            <button type="button" class="btn danger-ghost" id="deleteEv">Delete event</button>
+          </div>
+          </fieldset>
+          <p class="hint" id="evSaveState" role="status" aria-live="polite"></p>
+        </form>
+      </aside>
+      <section class="gallery" aria-label="Event materials">
+        <div class="gallery-head">
+          <h2>Event materials</h2>
+          <p class="muted">Flyers marked <b>Fills from the event</b> use the details on the left. <mark class="ph">Highlighted</mark> text is still blank. Leave Date blank to print the time only; blank optional lines are left off.</p>
+        </div>
+        <div id="evPieces" class="pieces"></div>
       </section>
     </div>
   </section>

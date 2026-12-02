@@ -27,6 +27,7 @@
     if (b.dataset.tab === 'order') fillOrderLocations();
     else if (b.dataset.tab === 'landing') renderLanding();
     else if (b.dataset.tab === 'cards') renderCard();
+    else if (b.dataset.tab === 'events') renderEvents();
     else layoutAll();
   }));
 
@@ -270,7 +271,7 @@
     document.title = f.short + ' Print Materials';
     document.body.dataset.facility = facility;
     const forFac = (p) => p.facility === facility || p.facility === 'both';
-    const mine = T.filter((p) => forFac(p) && p.kind !== 'card' && p.kind !== 'web').sort(byGroup);
+    const mine = T.filter((p) => forFac(p) && p.kind !== 'card' && p.kind !== 'web' && p.group !== 'Events').sort(byGroup);
     const groups = [...new Set(mine.map((p) => p.group))];
     filterSel.innerHTML = '<option value="all">All pieces</option>' + groups.map((g) => `<optgroup label="${A.esc(g)}">` +
       mine.filter((p) => p.group === g).map((p) => `<option value="${p.id}">${A.esc(p.title)}</option>`).join('') + '</optgroup>').join('') +
@@ -308,7 +309,7 @@
     const loc = active();
     const host = $('#pieces');
     const bundle = bundleOf(pieceFilter);
-    const shown = bundle ? bundle.items.map((it) => T.find((p) => p.id === it.id)).filter(Boolean) : T.filter((p) => p.kind !== 'card' && p.kind !== 'web' && (p.facility === facility || p.facility === 'both') && (pieceFilter === 'all' || p.id === pieceFilter || 'group:' + p.group === pieceFilter)).sort(byGroup);
+    const shown = bundle ? bundle.items.map((it) => T.find((p) => p.id === it.id)).filter(Boolean) : T.filter((p) => p.kind !== 'card' && p.kind !== 'web' && p.group !== 'Events' && (p.facility === facility || p.facility === 'both') && (pieceFilter === 'all' || p.id === pieceFilter || 'group:' + p.group === pieceFilter)).sort(byGroup);
     let lastGroup = null;
     const bundleHead = bundle ? (() => {
       const rows = bundle.items.map((it, i) => {
@@ -367,6 +368,104 @@
     });
   }
   new ResizeObserver(() => layoutAll()).observe(document.body);
+
+  /* ---------- events ---------- */
+  // a shared list of events (same passcode as locations); event flyers fill from the selected event
+  const EV_API = '/api/events', EV_KEY = 'ajpvc.events.v1', EV_ACTIVE = 'ajpvc.activeEvent.v1';
+  let events = [], evShared = false, evLoaded = false;
+  let activeEv = read(EV_ACTIVE);
+  const evPending = new Map();
+  const evUid = () => 'ev-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const evBlank = () => ({ id: evUid(), eventName: 'New event', date: '', time: '', place: '', address: '', note: '' });
+  const curEv = () => events.find((e) => e.id === activeEv);
+  const evStatus = (m, warn) => { const el = $('#evSaveState'); el.textContent = m; el.classList.toggle('warn', !!warn); };
+  const evCanEdit = () => !evShared || canEdit;
+  async function evApi(method, body, query = '') {
+    const res = await fetch(EV_API + query, { method, headers: { 'Content-Type': 'application/json', 'x-edit-passcode': passcode }, body: body ? JSON.stringify(body) : undefined });
+    if (res.status === 204) return null;
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) { const e = new Error(data.error || 'Request failed (' + res.status + ')'); e.status = res.status; throw e; }
+    return data;
+  }
+  function evCache() { write(EV_KEY, JSON.stringify(events)); }
+  async function loadEvents() {
+    try { events = (await evApi('GET')).map((e) => ({ ...evBlank(), ...e })); evShared = true; }
+    catch (e) { evShared = false; try { events = JSON.parse(read(EV_KEY)) || []; } catch (x) { events = []; } }
+    evLoaded = true;
+    if (!curEv()) activeEv = events[0] ? events[0].id : '';
+    evCache();
+  }
+  function evSave(ev) {
+    evCache();
+    if (!evShared) { evStatus('Saved in this browser only.'); return; }
+    clearTimeout(evPending.get(ev.id)); evStatus('Saving…');
+    evPending.set(ev.id, setTimeout(async () => {
+      evPending.delete(ev.id);
+      try { await evApi('PUT', ev); if (!evPending.size) evStatus('Saved to the shared list. Everyone sees this.'); }
+      catch (err) { evStatus(err.status === 401 ? 'Unlock editing on the Location materials tab first.' : 'Not saved: ' + err.message, true); }
+    }, 700));
+  }
+  function evPicker() {
+    const sel = $('#evSelect');
+    sel.innerHTML = events.length ? events.map((e) => `<option value="${e.id}">${A.esc(e.eventName || 'Untitled')}${e.date ? ' · ' + A.esc(e.date) : ''}</option>`).join('') : '<option value="">No events yet</option>';
+    sel.value = activeEv || '';
+  }
+  function evForm() {
+    const ev = curEv() || {}, f = $('#evForm');
+    ['eventName', 'date', 'time', 'place', 'address', 'note'].forEach((k) => { if (document.activeElement !== f.elements[k]) f.elements[k].value = ev[k] || ''; });
+    const on = evCanEdit();
+    $('#evFields').disabled = !on || !curEv(); $('#newEv').disabled = !on;
+    $('#evLockNote').textContent = on ? (evShared ? 'Editing the shared event list.' : 'Shared list unavailable here, so events are saved in this browser only.') : 'View only. To add or change events, unlock editing on the Location materials tab.';
+  }
+  function evGallery() {
+    const ev = curEv(), extra = A.eventValues(ev), loc = active();
+    const shown = T.filter((p) => p.group === 'Events' && (p.facility === facility || p.facility === 'both'));
+    $('#evPieces').innerHTML = shown.map((p) => {
+      const pages = p.pages.map((pg) => ({ ...pg, filled: A.fill(pg.html, loc, p.event ? extra : null) }));
+      const n = pages.reduce((t, pg) => t + A.countPlaceholders(pg.filled), 0);
+      const href = 'print.html?piece=' + p.id + (p.event && ev ? '&event=' + encodeURIComponent(ev.id) : '');
+      return `<article class="piece" data-id="${p.id}">
+        <header class="piece-head">
+          <div><h3>${A.esc(p.title)}</h3><p class="muted">${A.esc(p.size)}${p.event ? ' · <b>Fills from the event</b>' : ''}</p></div>
+          <div class="piece-actions">
+            <span class="badge ${n ? 'badge-warn' : 'badge-ok'}">${n ? n + ' placeholder' + (n > 1 ? 's' : '') + ' left' : 'Ready to print'}</span>
+            <a class="btn primary" href="${href}" target="_blank" rel="noopener">Print / PDF</a>
+          </div>
+        </header>
+        <div class="pages">${pages.map((pg) => `
+          <figure class="page"><div class="page-frame" data-w="${pg.w}" data-h="${pg.h}"><div class="sheet" style="width:${pg.w}px;height:${pg.h}px">${pg.filled}</div></div>
+          <figcaption>${A.esc(pg.label)}</figcaption></figure>`).join('')}
+        </div>
+      </article>`;
+    }).join('');
+    layoutAll();
+  }
+  async function renderEvents() {
+    if (!evLoaded) { evStatus('Loading events…'); await loadEvents(); evStatus(evShared ? '' : 'Shared list unavailable here, so events are saved in this browser only.'); }
+    if (activeEv) write(EV_ACTIVE, activeEv);
+    evPicker(); evForm(); evGallery();
+  }
+  $('#evForm').addEventListener('input', (e) => {
+    const ev = curEv(); const k = e.target.name;
+    if (!ev || !evCanEdit() || !k || !(k in ev)) return;
+    ev[k] = e.target.value; evSave(ev);
+    if (k === 'eventName' || k === 'date') evPicker();
+    evGallery();
+  });
+  $('#evSelect').addEventListener('change', (e) => { activeEv = e.target.value; write(EV_ACTIVE, activeEv); evForm(); evGallery(); });
+  $('#newEv').addEventListener('click', () => {
+    if (!evCanEdit()) return;
+    const ev = evBlank(); events.push(ev); activeEv = ev.id; write(EV_ACTIVE, activeEv);
+    evSave(ev); evPicker(); evForm(); evGallery(); $('#evForm').elements.eventName.select();
+  });
+  $('#deleteEv').addEventListener('click', async () => {
+    const ev = curEv(); if (!ev || !evCanEdit() || !confirm(`Delete "${ev.eventName}"${evShared ? ' for everyone' : ''}?`)) return;
+    try {
+      if (evShared) { clearTimeout(evPending.get(ev.id)); evPending.delete(ev.id); await evApi('DELETE', null, '?id=' + encodeURIComponent(ev.id)); }
+      events = events.filter((x) => x.id !== ev.id); activeEv = events[0] ? events[0].id : ''; write(EV_ACTIVE, activeEv);
+      evCache(); evPicker(); evForm(); evGallery(); evStatus('Event deleted.');
+    } catch (err) { evStatus(err.status === 401 ? 'Unlock editing on the Location materials tab first.' : err.message, true); }
+  });
 
   /* ---------- business cards ---------- */
   // one person's card, saved in this browser; the print page reads the same key

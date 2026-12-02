@@ -1476,25 +1476,44 @@
       ]
     },
     {
-      "id": "expo-banner",
-      "group": "Marketing materials",
+      "id": "event-flyer",
+      "group": "Events",
       "facility": "both",
-      "title": "Expo tripod banner",
-      "size": "24 × 70 in, one side",
+      "event": true,
+      "title": "Event flyer: come see us",
+      "size": "8.5 × 11 in, one side",
       "inches": [
-        24,
-        70
+        8.5,
+        11
       ],
       "pages": [
         {
-          "file": "ExpoBanner.dc.html",
-          "label": "Banner"
+          "file": "EventFlyer.dc.html",
+          "label": "Flyer"
         }
       ]
     },
     {
+      "id": "talk-flyer-joint",
+      "group": "Events",
+      "facility": "both",
+      "title": "Presentation flyer: Breakthrough non-surgical treatment of joint pain",
+      "size": "8.5 × 11 in, one side",
+      "inches": [
+        8.5,
+        11
+      ],
+      "pages": [
+        {
+          "file": "TalkFlyerJoint.dc.html",
+          "label": "Flyer"
+        }
+      ],
+      "event": true
+    },
+    {
       "id": "expo-patient-form",
-      "group": "Marketing materials",
+      "group": "Events",
       "facility": "both",
       "title": "Expo patient information form (2 per page)",
       "size": "8.5 × 11 in, cuts to two 8.5 × 5.5 in forms",
@@ -1510,30 +1529,37 @@
       ]
     },
     {
-      "id": "talk-flyer-joint",
-      "group": "Marketing materials",
+      "id": "expo-banner",
+      "group": "Events",
       "facility": "both",
-      "title": "Presentation flyer: Breakthrough non-surgical treatment of joint pain",
-      "size": "8.5 × 11 in, one side",
+      "title": "Expo tripod banner",
+      "size": "24 × 70 in, one side",
       "inches": [
-        8.5,
-        11
+        24,
+        70
       ],
       "pages": [
         {
-          "file": "TalkFlyerJoint.dc.html",
-          "label": "Flyer"
+          "file": "ExpoBanner.dc.html",
+          "label": "Banner"
         }
       ]
     }
   ],
   "tokens": {
+    "[EVENT DATE / TIME]": "{{EVENT_WHEN}}",
     "Mon–Fri [HOURS]": "{{HOURS}}",
     "[HOURS]": "{{HOURS}}",
     "[STREET ADDRESS]": "{{STREET}}",
     "[CITY, STATE ZIP]": "{{CITY_STATE_ZIP}}",
     "[LOCATION NAME]": "{{LOCATION_NAME}}",
     "[ADDRESS]": "{{FULL_ADDRESS}}",
-    "[CITY]": "{{CITY}}"
+    "[CITY]": "{{CITY}}",
+    "[EVENT NAME]": "{{EVENT_NAME}}",
+    "[EVENT DATE]": "{{EVENT_DATE}}",
+    "[EVENT TIME]": "{{EVENT_TIME}}",
+    "[EVENT PLACE]": "{{EVENT_PLACE}}",
+    "[EVENT ADDRESS]": "{{EVENT_ADDRESS}}",
+    "[EVENT NOTE]": "{{EVENT_NOTE}}"
   }
 }

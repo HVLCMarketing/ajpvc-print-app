@@ -8,19 +8,32 @@
   fetch('/api/locations', { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .catch(() => A.loadLocations())
+    .then((locs) => evReady.then(() => locs))
     .then((locs) => draw((locs || []).find((l) => l.id === A.getActiveId()) || (locs || [])[0] || {}));
+
+  // event flyers: the event comes from ?event=id, else the event last picked in the app
+  let evExtra = null, evName = '';
+  const evReady = !piece.event ? Promise.resolve() : fetch('/api/events', { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .catch(() => { try { return JSON.parse(localStorage.getItem('ajpvc.events.v1')) || []; } catch (e) { return []; } })
+    .then((list) => {
+      let want = new URLSearchParams(location.search).get('event');
+      if (!want) { try { want = localStorage.getItem('ajpvc.activeEvent.v1'); } catch (e) {} }
+      const ev = (list || []).find((e) => e.id === want) || (list || [])[0] || {};
+      evExtra = A.eventValues(ev); evName = ev.eventName || '';
+    });
 
   let card = null;
   if (piece.kind === 'card') { try { card = JSON.parse(localStorage.getItem('ajpvc.card.v1')) || {}; } catch (e) { card = {}; } }
 
   function draw(loc) {
   if (card) loc = card.office || {};
-  const extra = card ? A.cardValues(card) : null;
+  const extra = card ? A.cardValues(card) : evExtra;
 
   const [wIn, hIn] = piece.inches;
   document.title = card ? `${piece.title} · ${card.name || 'No name'}` : `${piece.title} · ${A.values(loc).LOCATION_NAME || 'AJPVC'}`;
   document.getElementById('printTitle').textContent = piece.title;
-  document.getElementById('printMeta').textContent = ` · ${card ? (card.name || 'No name') : (A.values(loc).LOCATION_NAME || 'No location')} · ${piece.size}`;
+  document.getElementById('printMeta').textContent = ` · ${card ? (card.name || 'No name') : piece.event ? (evName || 'No event') : (A.values(loc).LOCATION_NAME || 'No location')} · ${piece.size}`;
 
   // print options: back sides turned 180° for two-sided printers that flip on the long edge,
   // and a 1/8 in bleed on every side for print shops
@@ -103,7 +116,7 @@
       if (left && !confirm('Some placeholders are still highlighted and will print. Create the print-shop PDF anyway?')) return;
       const prevTitle = document.title, prev = { bleed: opts.bleed, marks: opts.marks };
       opts.shop = true; opts.bleed = false; opts.marks = false; sheets();
-      const name = (card ? (piece.title + ' ' + (card.name || '')) : (piece.title + ' ' + (A.values(loc).LOCATION_NAME || '')))
+      const name = (card ? (piece.title + ' ' + (card.name || '')) : (piece.title + ' ' + ((piece.event ? evName : A.values(loc).LOCATION_NAME) || '')))
         .trim().replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '');
       document.title = `${name}_PRINT-SHOP_${wIn}x${hIn}in_bleed-0.125in`;
       const done = () => {

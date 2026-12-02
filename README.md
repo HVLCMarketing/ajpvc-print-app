@@ -90,3 +90,9 @@ Every order placed on the "Place an order" tab becomes a tracked record (ORD-000
 ## Shareable order link
 
 `https://<your-site>/order` shows only the catalog and the order form (no location editing, business cards, landing pages or order manager). `?view=order` on the main address does the same. Add `?facility=hvlc` to open the Heart Vascular & Leg Center catalog.
+
+## Events
+
+The **Events** tab keeps a shared list of events (stored in the Netlify Blobs store `events`, edited with the same `EDIT_PASSCODE` as locations; `/api/events`). Each event has a name, date, time, place, optional address and an optional extra line (for example "Speaker raffle").
+
+Pieces in the `Events` group appear only on that tab. A piece with `"event": true` in `tools/pieces.json` fills these fields from the selected event: `[EVENT NAME]`, `[EVENT DATE / TIME]` (date and time joined, either can be blank), `[EVENT PLACE]`, `[EVENT ADDRESS]`, `[EVENT NOTE]`. A `<p data-opt="EVENT_NOTE">` or `data-opt="EVENT_ADDRESS"` line is left off when that field is blank. The print page takes `?event=<id>`; without it, it uses the event last picked in the app.
