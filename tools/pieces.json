@@ -85,7 +85,11 @@
     "b46f04de141d94252d2e55a638cea41d": "circulation.jpg",
     "d578957ed17f741391eb03cf42f32cc0": "logo-hvlc.png",
     "8818c3b6d7631f0dedfcce016f0b5f3d": "back-lumbar.jpg",
-    "894640854a45322cf83032da5c756b1f": "qr-newsletter.png"
+    "894640854a45322cf83032da5c756b1f": "qr-newsletter.png",
+    "b3ffa62566d4f0bbaa718db1256342fd": "qr-reflow27.png",
+    "3129ccbd4d44e63f22bff9de42715569": "logo-hvlc-white.png",
+    "709c5cbc94311a9dea2eecc6e4358bfe": "logo-ajpvc-division-white.png",
+    "1f66d93e33a5d700720c1bb13fb46c5a": "reflow-city.jpg"
   },
   "pieces": [
     {
@@ -1580,6 +1584,23 @@
       "pages": [
         {
           "file": "DinnerTalkBanner.dc.html",
+          "label": "Banner"
+        }
+      ]
+    },
+    {
+      "id": "reflow27-banner",
+      "group": "Events",
+      "facility": "both",
+      "title": "Reflow27 tripod banner",
+      "size": "24 × 72 in, one side",
+      "inches": [
+        24,
+        72
+      ],
+      "pages": [
+        {
+          "file": "Reflow27Banner.dc.html",
           "label": "Banner"
         }
       ]
