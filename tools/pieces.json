@@ -1289,7 +1289,7 @@
       "group": "Newsletters",
       "facility": "both",
       "title": "Provider newsletter: 2026 Year in Review (holiday edition)",
-      "size": "3 pages, 8.5 × 11 in",
+      "size": "4 pages, 8.5 × 11 in (or 11 × 17 folded)",
       "inches": [
         8.5,
         11
@@ -1306,6 +1306,10 @@
         {
           "file": "ProviderNewsYIR2026p3.dc.html",
           "label": "Page 3"
+        },
+        {
+          "file": "ProviderNewsYIR2026p4.dc.html",
+          "label": "Page 4"
         }
       ]
     },
