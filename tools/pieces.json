@@ -1565,6 +1565,23 @@
           "label": "Banner"
         }
       ]
+    },
+    {
+      "id": "dinner-talk-banner",
+      "group": "Events",
+      "facility": "both",
+      "title": "Tripod banner: upcoming dinner talks",
+      "size": "24 × 70 in, one side",
+      "inches": [
+        24,
+        70
+      ],
+      "pages": [
+        {
+          "file": "DinnerTalkBanner.dc.html",
+          "label": "Banner"
+        }
+      ]
     }
   ],
   "tokens": {
