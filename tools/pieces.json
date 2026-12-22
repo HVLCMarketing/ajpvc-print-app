@@ -89,7 +89,13 @@
     "b3ffa62566d4f0bbaa718db1256342fd": "qr-reflow27.png",
     "3129ccbd4d44e63f22bff9de42715569": "logo-hvlc-white.png",
     "709c5cbc94311a9dea2eecc6e4358bfe": "logo-ajpvc-division-white.png",
-    "1f66d93e33a5d700720c1bb13fb46c5a": "reflow-city.jpg"
+    "1f66d93e33a5d700720c1bb13fb46c5a": "reflow-city.jpg",
+    "5acd9182c01904ae658e141a30fd6f4d": "photo-ankle.jpg",
+    "f8f968e180a6745c32fec0b07de94d85": "photo-hand.jpg",
+    "053debe36da020ca39678a85ed621b31": "photo-ankle-hands.jpg",
+    "2a79dd0b0889cbd5f3b898b30fd8c9c9": "photo-back.jpg",
+    "bdadc4ca51678e5d70000c12c050d52d": "photo-hip.jpg",
+    "e9346d30189e34efb9bf1c4e63f19db2": "photo-shoulder-hi.jpg"
   },
   "pieces": [
     {
@@ -214,6 +220,108 @@
         "[DATE], [TIME]": "{{OPEN_HOUSE_DATE}}, {{OPEN_HOUSE_TIME}}",
         "[DATE]": "{{OPEN_HOUSE_DATE}}"
       }
+    },
+    {
+      "id": "proc-flyer-ankle",
+      "group": "Marketing materials",
+      "facility": "ajpvc",
+      "title": "Procedure flyer: TAME for ankle pain",
+      "size": "8.5 × 11 in, one side",
+      "inches": [
+        8.5,
+        11
+      ],
+      "pages": [
+        {
+          "file": "ProcFlyerAnkle.dc.html",
+          "label": "Flyer"
+        }
+      ]
+    },
+    {
+      "id": "proc-flyer-hand",
+      "group": "Marketing materials",
+      "facility": "ajpvc",
+      "title": "Procedure flyer: TAME for hand pain",
+      "size": "8.5 × 11 in, one side",
+      "inches": [
+        8.5,
+        11
+      ],
+      "pages": [
+        {
+          "file": "ProcFlyerHand.dc.html",
+          "label": "Flyer"
+        }
+      ]
+    },
+    {
+      "id": "proc-flyer-knee",
+      "group": "Marketing materials",
+      "facility": "ajpvc",
+      "title": "Procedure flyer: GAE for knee pain",
+      "size": "8.5 × 11 in, one side",
+      "inches": [
+        8.5,
+        11
+      ],
+      "pages": [
+        {
+          "file": "ProcFlyerKnee.dc.html",
+          "label": "Flyer"
+        }
+      ]
+    },
+    {
+      "id": "proc-flyer-shoulder",
+      "group": "Marketing materials",
+      "facility": "ajpvc",
+      "title": "Procedure flyer: TAME for shoulder pain",
+      "size": "8.5 × 11 in, one side",
+      "inches": [
+        8.5,
+        11
+      ],
+      "pages": [
+        {
+          "file": "ProcFlyerShoulder.dc.html",
+          "label": "Flyer"
+        }
+      ]
+    },
+    {
+      "id": "proc-flyer-hip",
+      "group": "Marketing materials",
+      "facility": "ajpvc",
+      "title": "Procedure flyer: TAME for hip pain",
+      "size": "8.5 × 11 in, one side",
+      "inches": [
+        8.5,
+        11
+      ],
+      "pages": [
+        {
+          "file": "ProcFlyerHip.dc.html",
+          "label": "Flyer"
+        }
+      ]
+    },
+    {
+      "id": "proc-flyer-back",
+      "group": "Marketing materials",
+      "facility": "ajpvc",
+      "title": "Procedure flyer: TAME for back pain",
+      "size": "8.5 × 11 in, one side",
+      "inches": [
+        8.5,
+        11
+      ],
+      "pages": [
+        {
+          "file": "ProcFlyerBack.dc.html",
+          "label": "Flyer"
+        }
+      ]
     },
     {
       "id": "provider-flyer",
