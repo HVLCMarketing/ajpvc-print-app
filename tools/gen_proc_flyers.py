@@ -5,7 +5,8 @@ OUT = '/home/claude/ajpvc-print-app/source/'
 NAVY, NAVY2, RED, SAND, TINT, INK, GRAY = '#16306E', '#0E1F4D', '#C8231E', '#F7F6F2', '#F2F5FA', '#1B2440', '#4A5568'
 B = lambda i: '/_blob/' + i
 LOGO = '923f0cd788722ccd6eb90c5ceb9de20e'
-STEP = ['450df7c15ba9024cff0d1ed96f981860', '2e72de8ef81082f199868f7bda75ff27', 'a892a4479721ce058d243b852f4c13e1']
+TREAT = '665a1430ccc2167f1345a896457480f9'
+STAGES = {'ankle': ('12f2e6169d0c615183d4b750b0a6ab48', '8fab2c462ed782decca8a445d0d0dd51'), 'hand': ('2512a14e8c5d62668ca2e173fe39e880', '1730ebbc971fe5798ddafb934237ff98'), 'knee': ('8d9f0d15f20d6470a2e85e01c5555583', 'c73234b015d10a44a9da991657ae83c0'), 'shoulder': ('8ac044c282704a47a82453c2234d0cda', 'b93d92f6600040afa13bc5c218e07c4e'), 'hip': ('e620b6838cd9693f11ac9d14a77c936a', '7cdcab6db3168aacebcadff1bb18dd0b'), 'back': ('0bdfa4e404c8d3374e09ffe16e63ca31', '75b56316891d0d448514feaf7b7ca12b')}
 QR = '16d36ec4eedb75ca44140c1ec605dcee'
 
 TAME_FULL = 'transcatheter arterial microembolization'
@@ -92,8 +93,11 @@ def build(f):
             else f'linear-gradient(90deg, rgba(14,31,77,.96) 0%, rgba(14,31,77,.88) 44%, rgba(14,31,77,0) 74%)')
     side = 'right: 0' if flip else 'left: 0'
     checks = ''.join(f'<div style="display: flex; gap: 10px; align-items: center">{CHECK}<p style="margin: 0; font-size: 13.5px; font-weight: 600; line-height: 1.3; color: {INK}">{c}</p></div>' for c in f['checks'])
+    pain, goal = STAGES[j]
+    imgs = [pain, TREAT, goal]
+    alts = [f'Illustration of an inflamed, painful {j} joint', 'Illustration of a catheter delivering tiny particles into small abnormal blood vessels', f'Illustration of a calm {j} joint with inflammation reduced']
     steps = ''.join(f'''<div style="display: flex; gap: 10px; align-items: flex-start; min-width: 0">
-<img src="{B(STEP[i])}" alt="{['Step 1: abnormal blood vessels feeding an inflamed area','Step 2: a catheter delivers tiny particles into the abnormal vessels','Step 3: blood flow to the inflamed area is reduced'][i]}" style="width: 76px; height: 76px; flex: none; object-fit: cover; object-position: 30% 30%; border-radius: 10px; display: block; border: 1px solid #E2E6EE">
+<div style="position: relative; flex: none; width: 80px; height: 80px"><img src="{B(imgs[i])}" alt="{alts[i]}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 10px; display: block; border: 1px solid #E2E6EE; box-sizing: border-box"><span style="position: absolute; top: -6px; left: -6px; width: 24px; height: 24px; border-radius: 50%; background: {NAVY}; border: 2px solid #FFFFFF; color: #FFFFFF; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 12px; line-height: 24px; text-align: center">{i + 1}</span></div>
 <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><p style="{mont(14, 800)}">{['The pain', 'The treatment', 'The goal'][i]}</p>
 <p style="margin: 0; font-size: 12px; line-height: 1.4; color: {GRAY}">{s}</p></div></div>''' for i, s in enumerate(f['steps']))
     body = f'''<div style="width: 816px; height: 1056px; box-sizing: border-box; background: #FFFFFF; color: {INK}; font-family: 'Public Sans', sans-serif; display: flex; flex-direction: column; overflow: hidden">
