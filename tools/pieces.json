@@ -190,7 +190,12 @@
           "file": "ProviderInside.dc.html",
           "label": "Inside"
         }
-      ]
+      ],
+      "tokens": {
+        "[PROVIDER NAME]": "{{PROVIDER_NAME}}",
+        "[PROVIDER TITLE]": "{{PROVIDER_TITLE}}",
+        "[PROVIDER PHOTO]": "{{PROVIDER_PHOTO}}"
+      }
     },
     {
       "id": "general-folder",
