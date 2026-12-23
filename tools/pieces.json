@@ -1295,6 +1295,94 @@
       ]
     },
     {
+      "id": "vein-ed-rfa",
+      "group": "Patient guides",
+      "facility": "ajpvc",
+      "title": "Patient education: Radiofrequency ablation (RFA)",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "VeinEdRFA1.dc.html",
+          "label": "Front"
+        },
+        {
+          "file": "VeinEdRFA2.dc.html",
+          "label": "Back"
+        }
+      ]
+    },
+    {
+      "id": "vein-ed-venaseal",
+      "group": "Patient guides",
+      "facility": "ajpvc",
+      "title": "Patient education: VenaSeal closure system",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "VeinEdVenaSeal1.dc.html",
+          "label": "Front"
+        },
+        {
+          "file": "VeinEdVenaSeal2.dc.html",
+          "label": "Back"
+        }
+      ]
+    },
+    {
+      "id": "vein-ed-varithena",
+      "group": "Patient guides",
+      "facility": "ajpvc",
+      "title": "Patient education: Varithena (polidocanol injectable foam)",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "VeinEdVarithena1.dc.html",
+          "label": "Front"
+        },
+        {
+          "file": "VeinEdVarithena2.dc.html",
+          "label": "Back"
+        }
+      ]
+    },
+    {
+      "id": "vein-ed-sclero",
+      "group": "Patient guides",
+      "facility": "ajpvc",
+      "title": "Patient education: Sclerotherapy",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "VeinEdSclero1.dc.html",
+          "label": "Front"
+        },
+        {
+          "file": "VeinEdSclero2.dc.html",
+          "label": "Back"
+        }
+      ]
+    },
+    {
       "id": "newsletter-2026-11",
       "group": "Newsletters",
       "facility": "both",
