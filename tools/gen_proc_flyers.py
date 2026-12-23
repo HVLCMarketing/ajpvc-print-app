@@ -136,7 +136,7 @@ def build(f):
 <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
 <p style="{mont(21, 800, '#FFFFFF', '; line-height: 1.15')}">Don’t let {j} pain control your life.</p>
 <p style="margin: 0; font-size: 14px; line-height: 1.35; color: #D9E1F2">Schedule a consultation to find out whether {A} is right for you.</p>
-<div style="display: flex; align-items: center; gap: 12px; margin-top: 2px">{PHONE}<p style="{mont(28, 800, '#FFFFFF', '; line-height: 1; white-space: nowrap')}">661-324-4100<span style="font-size: 20px; font-weight: 700; color: #F2A7A3">&nbsp; ext. 104</span></p></div>
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 2px">{PHONE}<p style="{mont(28, 800, '#FFFFFF', '; line-height: 1; white-space: nowrap')}">661-324-4100</p></div>
 <div style="display: flex; align-items: center; gap: 10px">{PIN}<p style="margin: 0; font-size: 14.5px; font-weight: 600; color: #FFFFFF">7206 N Milburn Ave, Suite 103, Fresno, CA 93722</p></div>
 </div>
 <div style="background: #FFFFFF; border-radius: 12px; padding: 8px 8px 7px; display: flex; flex-direction: column; align-items: center; gap: 3px; width: 122px; box-sizing: border-box">
