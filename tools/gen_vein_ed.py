@@ -4,7 +4,7 @@ import json
 OUT = '/home/claude/ajpvc-print-app/source/'
 NAVY, NAVY2, RED, SAND, TINT, INK, GRAY, LINE = '#16306E', '#0E1F4D', '#C8231E', '#F7F6F2', '#F2F5FA', '#1B2440', '#4A5568', '#E2E6EE'
 B = lambda i: '/_blob/' + i
-LOGO = '923f0cd788722ccd6eb90c5ceb9de20e'
+LOGO = '18e76de6a85b1a7c5e3beeb2dfa222ca'
 VALVES = '99abb2e1efde26ae6820c23c67edceb6'
 CLOSURE = '9b93ed4395f59f877b6f41f9b73df22c'
 QR = '16d36ec4eedb75ca44140c1ec605dcee'
@@ -153,7 +153,7 @@ H = [
 def head(page_label, small=False):
     return (f'<div style="height: 6px; flex: none; background: linear-gradient(90deg, {NAVY} 0%, {NAVY} 62%, {RED} 62%, {RED} 100%)"></div>'
             f'<div style="flex: none; padding: {"10px 44px 8px" if small else "14px 44px 12px"}; display: flex; justify-content: space-between; align-items: center">'
-            f'<img src="{B(LOGO)}" alt="Advanced Joint Pain &amp; Vascular Center, a Division of Heart Vascular &amp; Leg Center" style="width: {230 if small else 270}px; height: {52 if small else 64}px; object-fit: contain; object-position: 0 50%; display: block">'
+            f'<img src="{B(LOGO)}" alt="Advanced Joint Pain &amp; Vascular Center, a Division of Heart Vascular &amp; Leg Center" style="width: {240 if small else 290}px; height: {61 if small else 74}px; object-fit: contain; object-position: 0 50%; display: block">'
             f'<div style="text-align: right; display: flex; flex-direction: column; gap: 3px">{KICK("Patient education")}<p style="{mont(15, 700)}">{page_label}</p></div></div>')
 
 def foot(n, short):

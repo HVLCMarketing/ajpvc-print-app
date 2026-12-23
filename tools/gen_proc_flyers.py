@@ -4,7 +4,7 @@ import json
 OUT = '/home/claude/ajpvc-print-app/source/'
 NAVY, NAVY2, RED, SAND, TINT, INK, GRAY = '#16306E', '#0E1F4D', '#C8231E', '#F7F6F2', '#F2F5FA', '#1B2440', '#4A5568'
 B = lambda i: '/_blob/' + i
-LOGO = '923f0cd788722ccd6eb90c5ceb9de20e'
+LOGO = '18e76de6a85b1a7c5e3beeb2dfa222ca'
 TREAT = '665a1430ccc2167f1345a896457480f9'
 STAGES = {'ankle': ('12f2e6169d0c615183d4b750b0a6ab48', '8fab2c462ed782decca8a445d0d0dd51'), 'hand': ('2512a14e8c5d62668ca2e173fe39e880', '1730ebbc971fe5798ddafb934237ff98'), 'knee': ('8d9f0d15f20d6470a2e85e01c5555583', 'c73234b015d10a44a9da991657ae83c0'), 'shoulder': ('8ac044c282704a47a82453c2234d0cda', 'b93d92f6600040afa13bc5c218e07c4e'), 'hip': ('e620b6838cd9693f11ac9d14a77c936a', '7cdcab6db3168aacebcadff1bb18dd0b'), 'back': ('0bdfa4e404c8d3374e09ffe16e63ca31', '75b56316891d0d448514feaf7b7ca12b')}
 QR = '16d36ec4eedb75ca44140c1ec605dcee'
@@ -102,8 +102,8 @@ def build(f):
 <p style="margin: 0; font-size: 12px; line-height: 1.4; color: {GRAY}">{s}</p></div></div>''' for i, s in enumerate(f['steps']))
     body = f'''<div style="width: 816px; height: 1056px; box-sizing: border-box; background: #FFFFFF; color: {INK}; font-family: 'Public Sans', sans-serif; display: flex; flex-direction: column; overflow: hidden">
 <div style="height: 6px; flex: none; background: linear-gradient(90deg, {NAVY} 0%, {NAVY} 62%, {RED} 62%, {RED} 100%)"></div>
-<div style="flex: none; padding: 14px 44px 12px; display: flex; justify-content: space-between; align-items: center">
-<img src="{B(LOGO)}" alt="Advanced Joint Pain &amp; Vascular Center, a Division of Heart Vascular &amp; Leg Center" style="width: 290px; height: 70px; object-fit: contain; object-position: 0 50%; display: block">
+<div style="flex: none; padding: 12px 44px 10px; display: flex; justify-content: space-between; align-items: center">
+<img src="{B(LOGO)}" alt="Advanced Joint Pain &amp; Vascular Center, a Division of Heart Vascular &amp; Leg Center" style="width: 300px; height: 76px; object-fit: contain; object-position: 0 50%; display: block">
 <div style="text-align: right; display: flex; flex-direction: column; gap: 4px">
 <p style="{mont(11, 800, RED, '; letter-spacing: .18em; text-transform: uppercase')}">Non-surgical joint pain care</p>
 <p style="{mont(15, 700)}">Now seeing patients in Fresno</p>
