@@ -762,7 +762,7 @@
       "group": "Referral materials",
       "facility": "both",
       "title": "Referring provider guide",
-      "size": "8-page booklet, 8.5 × 11 in pages",
+      "size": "8-page booklet: 2 sheets of 11 × 17, folded and stapled to 8.5 × 11",
       "inches": [
         8.5,
         11
@@ -800,7 +800,8 @@
           "file": "ProviderGuide8.dc.html",
           "label": "Back cover"
         }
-      ]
+      ],
+      "booklet": true
     },
     {
       "id": "flip-joint",

@@ -774,12 +774,13 @@ window.AJPVC_TEMPLATES = [
  {
   "id": "provider-guide",
   "title": "Referring provider guide",
-  "size": "8-page booklet, 8.5 × 11 in pages",
+  "size": "8-page booklet: 2 sheets of 11 × 17, folded and stapled to 8.5 × 11",
   "inches": [
    8.5,
    11
   ],
   "facility": "both",
+  "booklet": true,
   "group": "Referral materials",
   "pages": [
    {

@@ -38,11 +38,12 @@
   // print options: back sides turned 180° for two-sided printers that flip on the long edge,
   // and a 1/8 in bleed on every side for print shops
   const landscape = wIn > hIn, twoSided = piece.pages.length === 2 || piece.duplex;
-  const opts = { flip: !!(piece.duplex && landscape), bleed: false, marks: false, shop: false };
+  const opts = { flip: !!(piece.duplex && landscape), bleed: false, marks: false, shop: false, booklet: !!piece.booklet };
   const BLEED = 0.125;
   const optBox = document.getElementById('printOpts');
   optBox.innerHTML =
     (twoSided && landscape ? `<label class="opt"><input type="checkbox" id="optFlip" ${opts.flip ? 'checked' : ''}> Turn back side for two-sided printing</label>` : '') +
+    (piece.booklet ? `<label class="opt" title="Two pages side by side on each 11 × 17 sheet, in the order that folds and staples into a booklet"><input type="checkbox" id="optBooklet" checked> Booklet: 2 pages per 11 × 17 sheet, two-sided (flip on short edge), fold and staple in the middle</label>` : '') +
     `<label class="opt"><input type="checkbox" id="optBleed"> Add 1/8 in bleed (print shop)</label>` +
     `<label class="opt" title="Office printers cannot print to the paper edge. This prints the piece bigger than the paper size with trim marks, so you can cut it to a full-color edge."><input type="checkbox" id="optMarks"> Edge-to-edge on an office printer: bleed + trim marks on larger paper (11 × 17 for letter-size pieces)</label>`;
   if (piece.group === 'Waiting room art' || piece.kind === 'file') document.getElementById('printShopBtn').hidden = true;
@@ -51,6 +52,7 @@
   let left = 0;
   function sheets() {
     left = 0;
+    if (opts.booklet && !opts.shop) return spreads();
     const b = (opts.bleed || opts.marks || opts.shop) ? BLEED : 0, W = wIn + 2 * b, Hh = hIn + 2 * b;
     // trim marks: put the piece in the middle of a larger sheet (tabloid when it fits, else 3/4 in extra each side)
     let PW = W, PH = Hh;
@@ -87,11 +89,40 @@
         `<div class="sheet" style="width:${pg.w}px;height:${pg.h}px;transform:translate(${b}in, ${b}in) scale(${sc})">${html}</div></div></div></div>`;
     }).join('');
   }
+
+  // booklet (saddle stitch): each 11 x 17 sheet holds two pages side by side. Sheet n front = [last-2n, 2n+1],
+  // back = [2n+2, last-2n-1], so the printed stack folds in half and staples into reading order.
+  function spreads() {
+    const n = piece.pages.length, total = Math.ceil(n / 4) * 4;
+    const PW = wIn * 2, PH = hIn;
+    document.getElementById('pageSize').textContent = `@page { size: ${PW}in ${PH}in; margin: 0; }`;
+    const one = (i) => {
+      if (i >= n) return '';
+      // the back cover stays last when the page count is padded to a multiple of 4
+      const pg = piece.pages[i];
+      const html = A.fill(pg.html, loc, extra); left += A.countPlaceholders(html);
+      const sc = (wIn * 96) / pg.w;
+      return `<div class="sheet" style="width:${pg.w}px;height:${pg.h}px;transform:scale(${sc})">${html}</div>`;
+    };
+    const order = [];
+    for (let s = 0; s < total / 4; s++) {
+      order.push([total - 1 - 2 * s, 2 * s]);
+      order.push([2 * s + 1, total - 2 - 2 * s]);
+    }
+    // blank padding pages go just before the back cover
+    const map = (i) => (i < n - 1 ? i : i === total - 1 ? n - 1 : n);
+    document.getElementById('sheets').innerHTML = order.map(([a, b2]) =>
+      `<div class="print-sheet" style="width:${PW}in;height:${PH}in">` +
+      `<div style="position:absolute;left:0;top:0;width:${wIn}in;height:${hIn}in;overflow:hidden">${one(map(a))}</div>` +
+      `<div style="position:absolute;left:${wIn}in;top:0;width:${wIn}in;height:${hIn}in;overflow:hidden">${one(map(b2))}</div></div>`
+    ).join('');
+  }
   sheets();
   optBox.addEventListener('change', (e) => {
     if (e.target.id === 'optFlip') opts.flip = e.target.checked;
     if (e.target.id === 'optBleed') opts.bleed = e.target.checked;
     if (e.target.id === 'optMarks') opts.marks = e.target.checked;
+    if (e.target.id === 'optBooklet') opts.booklet = e.target.checked;
     sheets();
   });
 
