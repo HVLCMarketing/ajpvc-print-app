@@ -46,7 +46,7 @@ F = [
              'Less pain and inflammation, and easier walking and movement.']),
  dict(file='ProcFlyerShoulder', label='Shoulder', abbr='TAME', joint='shoulder', chip='TAME for shoulder pain',
       h1='Shoulder pain limiting your reach?',
-      sub='Been told you may need a shoulder replacement? Ask whether TAME is an option first.',
+      sub='Been told you may need a shoulder replacement? Ask about TAME first.',
       hero='e9346d30189e34efb9bf1c4e63f19db2', hpos='70% 30%',
       ill='2c92825edc424a69232873149468f5ce', ipos='50% 22%', ialt='Illustration of the shoulder joint with inflammation highlighted',
       what=f'TAME ({TAME_FULL}) is an image-guided procedure. Through a tiny catheter placed in an artery, a specialist blocks selected small blood vessels that feed inflammation around the shoulder joint. The goal is less pain and better range of motion, without surgery.',
@@ -57,7 +57,7 @@ F = [
              'Less pain and inflammation, and easier reaching, lifting and dressing.']),
  dict(file='ProcFlyerHip', label='Hip', abbr='TAME', joint='hip', chip='TAME for hip pain',
       h1='Hip pain slowing you down?',
-      sub='Been told you may need a hip replacement? Ask whether TAME is an option first.',
+      sub='Been told you may need a hip replacement? Ask about TAME first.',
       hero='bdadc4ca51678e5d70000c12c050d52d', hpos='62% 35%',
       ill='694590a12ed1dce9b8fbbaac50efe836', ipos='50% 25%', ialt='Illustration of the hip joint with inflammation highlighted',
       what=f'TAME ({TAME_FULL}) is an image-guided procedure. Through a tiny catheter placed in an artery, a specialist blocks selected small blood vessels that feed inflammation around the hip joint. The goal is less pain and easier movement, without replacing the joint.',
@@ -115,7 +115,7 @@ def build(f):
 <div style="position: absolute; top: 0; bottom: 0; {side}; width: 470px; padding: 0 44px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 12px">
 <p style="{mont(12, 800, '#FFFFFF', f'; align-self: flex-start; background: {RED}; border-radius: 4px; padding: 6px 12px; letter-spacing: .14em; text-transform: uppercase')}">{f['chip']}</p>
 <h1 style="{mont(36, 800, '#FFFFFF', '; line-height: 1.08; letter-spacing: -.01em')}">{f['h1']}</h1>
-<p style="margin: 0; font-size: 17px; line-height: 1.45; color: #D9E1F2">{f['sub']}</p>
+<p style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.4; color: #FFFFFF">{f['sub']}</p>
 </div>
 </div>
 <div style="flex: none; padding: 20px 44px 0; display: grid; grid-template-columns: 236px 1fr; gap: 28px; align-items: stretch">
