@@ -24,7 +24,7 @@ F = [
              'Less pain and inflammation, and easier walking and everyday movement.']),
  dict(file='ProcFlyerHand', label='Hand', abbr='TAME', joint='hand', chip='TAME for hand pain',
       h1='Hand pain making everyday tasks harder?',
-      sub='Thumb or finger arthritis doesn’t have to control your grip. Ask whether TAME can help.',
+      sub='Thumb or finger arthritis? Ask whether TAME can help you grip with less pain.',
       hero='f8f968e180a6745c32fec0b07de94d85', hpos='60% 40%',
       ill='e92ff972e0b4180944a7201f65417dad', ipos='45% 50%', ialt='Illustration of hand and finger joints with inflammation highlighted',
       what=f'TAME ({TAME_FULL}) is an image-guided procedure. Through a tiny catheter placed in an artery, a specialist blocks selected small blood vessels that feed inflammation in the hand and finger joints. The goal is less pain and easier use of your hands, without surgery.',
@@ -35,7 +35,7 @@ F = [
              'Less pain and inflammation, and easier gripping, pinching and daily tasks.']),
  dict(file='ProcFlyerKnee', label='Knee', abbr='GAE', joint='knee', chip='GAE for knee pain',
       h1='Considering knee replacement? Explore GAE first.',
-      sub='Genicular artery embolization may ease knee pain from osteoarthritis without surgery.',
+      sub='GAE may ease knee pain from osteoarthritis without surgery.',
       hero='45ef71ffb266a8e964ab36f64b00566e', hpos='35% 40%', flip=True,
       ill='cc75a28a12b7ef9d828c5fae8f88b63c', ipos='50% 45%', ialt='Illustration of the knee joint with inflamed blood vessels highlighted', ibg='#EEF0F3',
       what='GAE (genicular artery embolization) is an image-guided procedure. Through a tiny catheter placed in an artery, a specialist blocks selected small arteries around the knee that feed inflammation from osteoarthritis. The goal is less pain and better function, without replacing the joint.',
@@ -56,7 +56,7 @@ F = [
              'Guided by live X-ray, tiny particles are delivered to block selected abnormal vessels.',
              'Less pain and inflammation, and easier reaching, lifting and dressing.']),
  dict(file='ProcFlyerHip', label='Hip', abbr='TAME', joint='hip', chip='TAME for hip pain',
-      h1='Hip pain slowing you down?',
+      h1='Hip pain slowing you&nbsp;down?',
       sub='Been told you may need a hip replacement? Ask about TAME first.',
       hero='bdadc4ca51678e5d70000c12c050d52d', hpos='62% 35%',
       ill='694590a12ed1dce9b8fbbaac50efe836', ipos='50% 25%', ialt='Illustration of the hip joint with inflammation highlighted',
@@ -112,10 +112,10 @@ def build(f):
 <div style="position: relative; flex: none; height: 238px; overflow: hidden; background: {NAVY2}">
 <img src="{B(f['hero'])}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {f['hpos']}; display: block">
 <div style="position: absolute; inset: 0; background: {grad}"></div>
-<div style="position: absolute; top: 0; bottom: 0; {side}; width: 470px; padding: 0 44px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 12px">
+<div style="position: absolute; top: 0; bottom: 0; {side}; width: 490px; padding: 0 44px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 12px">
 <p style="{mont(12, 800, '#FFFFFF', f'; align-self: flex-start; background: {RED}; border-radius: 4px; padding: 6px 12px; letter-spacing: .14em; text-transform: uppercase')}">{f['chip']}</p>
 <h1 style="{mont(36, 800, '#FFFFFF', '; line-height: 1.08; letter-spacing: -.01em')}">{f['h1']}</h1>
-<p style="margin: 0; font-size: 17px; font-weight: 700; line-height: 1.4; color: #FFFFFF">{f['sub']}</p>
+<p style="margin: 0; font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 800; line-height: 1.35; color: #FFFFFF; text-shadow: 0 1px 2px rgba(0,0,0,.35)">{f['sub']}</p>
 </div>
 </div>
 <div style="flex: none; padding: 20px 44px 0; display: grid; grid-template-columns: 236px 1fr; gap: 28px; align-items: stretch">
