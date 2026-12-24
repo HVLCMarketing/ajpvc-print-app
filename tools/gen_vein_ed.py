@@ -254,8 +254,8 @@ renderVals() {{ return {{}}; }}
 </html>
 '''
 
-for h in H:
+if __name__ == '__main__':
+  for h in H:
     open(OUT + h['file'] + '1.dc.html', 'w').write(doc(f'Patient education: {h["name"]}, page 1', p1(h)))
     open(OUT + h['file'] + '2.dc.html', 'w').write(doc(f'Patient education: {h["name"]}, page 2', p2(h)))
-json.dump([[h['file'], h['key'], h['short'], h['name']] for h in H], open('/home/claude/work/vein_list.json', 'w'))
-print('ok')
+  print('ok')
