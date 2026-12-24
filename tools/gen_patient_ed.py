@@ -344,6 +344,261 @@ H.append(dict(file='PatEdHAE', key='hae', short='HAE', name='Hemorrhoidal artery
     call=['Heavy rectal bleeding or passing clots', 'Severe rectal or abdominal pain, or fever', 'A growing lump, bleeding or severe pain at the puncture site'],
     pic2=None, tips=('Preventing flare-ups', ['Eat plenty of fiber and drink water', 'Avoid straining or long sitting on the toilet', 'Stay active'])))
 
+
+# ---------------- more tests (from the vascular patient guide) and heart tests ----------------
+def monitor(trace, label):
+    return (f'<rect x="150" y="30" width="155" height="96" rx="8" fill="#0E1F4D"/>'
+            f'<path d="{trace}" fill="none" stroke="#4FC1C6" stroke-width="2"/>' + lab(228, 48, label, 'middle', '#FFFFFF'))
+EKGTRACE = 'M158 96 H 176 L 180 92 L 184 96 H 190 L 194 70 L 199 112 L 203 96 H 214 L 220 90 L 226 96 H 240 L 244 92 L 248 96 H 254 L 258 70 L 263 112 L 267 96 H 278 L 284 90 L 290 96 H 300'
+def person(extra=''):
+    s = '<rect x="0" y="0" width="320" height="170" fill="#F4F7FC"/>'
+    s += '<circle cx="74" cy="40" r="20" fill="#F1CDB3" stroke="#C99A7C"/><path d="M34 160 C 34 96, 50 70, 74 70 C 98 70, 114 96, 114 160 Z" fill="#9DB6F2" stroke="#6B85C9"/>'
+    return s + extra
+
+def diag_venous_us():
+    s = '<rect x="0" y="0" width="320" height="170" fill="#F4F7FC"/>'
+    s += '<path d="M50 14 C 66 10, 92 12, 100 26 L 112 156 L 66 156 L 50 40 Z" fill="#F1CDB3" stroke="#C99A7C"/><path d="M80 24 C 86 70, 90 110, 92 154" stroke="#3F63BF" stroke-width="5" fill="none"/>'
+    s += '<rect x="90" y="54" width="32" height="16" rx="5" transform="rotate(-18 106 62)" fill="#DDE3EE" stroke="#6B768C"/>'
+    s += '<path d="M40 112 q -12 6 0 14" fill="none" stroke="#C8231E" stroke-width="2.4"/>' + lab(6, 142, 'Calf squeeze', 'start', RED)
+    s += monitor('M158 80 H 300', 'Blood flow over time')
+    s += '<path d="M160 80 H 200 L 206 60 L 214 80 H 232 L 238 104 L 260 104 L 268 80 H 300" fill="none" stroke="#F28C28" stroke-width="2.2"/>'
+    s += lab(250, 118, 'Backward flow = reflux', 'middle', '#FFB27A', 10)
+    return frame(s, 'Venous ultrasound: checking whether valves let blood flow backward')
+
+def diag_dvt():
+    s = '<rect x="0" y="0" width="320" height="170" fill="#FBEFE6"/>'
+    for x0, lbl, clot in ((30, 'Normal vein flattens', False), (180, 'Vein with a clot stays round', True)):
+        s += f'<ellipse cx="{x0 + 50}" cy="70" rx="38" ry="26" fill="#3F63BF" stroke="#24408A" stroke-width="1.4"/>'
+        if clot: s += f'<ellipse cx="{x0 + 50}" cy="70" rx="24" ry="16" fill="#7A2E2E"/>'
+        s += f'<path d="M{x0 + 50} 26 V 40" stroke="#16306E" stroke-width="2"/><rect x="{x0 + 36}" y="8" width="28" height="18" rx="5" fill="#DDE3EE" stroke="#6B768C"/>'
+        s += f'<ellipse cx="{x0 + 50}" cy="128" rx="38" ry="{3 if not clot else 24}" fill="#3F63BF" stroke="#24408A" stroke-width="1.4"/>'
+        if clot: s += f'<ellipse cx="{x0 + 50}" cy="128" rx="24" ry="14" fill="#7A2E2E"/>'
+        s += lab(x0 + 50, 162, lbl, 'middle')
+    s += lab(160, 100, 'Gentle press', 'middle', GRAY, 9.5)
+    return frame(s, 'Clot ultrasound: a vein that will not press flat may hold a clot')
+
+def diag_mapping():
+    s = '<rect x="0" y="0" width="320" height="170" fill="#F4F7FC"/>'
+    s += '<path d="M20 70 C 90 58, 200 58, 300 66 L 300 104 C 200 110, 90 112, 20 104 Z" fill="#F1CDB3" stroke="#C99A7C"/>'
+    s += '<path d="M28 88 C 110 80, 200 84, 296 84" stroke="#3F63BF" stroke-width="5" fill="none"/>'
+    for x in (70, 140, 210, 270):
+        s += f'<path d="M{x} 50 V 74" stroke="{RED}" stroke-width="1.6"/>' + lab(x, 44, '3.1 mm' if x == 70 else '2.8 mm' if x == 140 else '2.6 mm' if x == 210 else '2.4 mm', 'middle', RED, 9.5)
+    s += '<rect x="34" y="62" width="14" height="50" rx="4" fill="#16306E" opacity=".85"/>' + lab(40, 130, 'Soft band', 'middle')
+    s += lab(170, 140, 'Size and depth measured along the vein', 'middle')
+    return frame(s, 'Vein mapping: measuring veins before an access or bypass procedure')
+
+def diag_spp():
+    s = '<rect x="0" y="0" width="320" height="170" fill="#F4F7FC"/>'
+    s += '<path d="M40 30 L 60 120 C 64 140, 90 150, 140 150 C 170 150, 176 132, 150 126 L 110 118 L 92 30 Z" fill="#F1CDB3" stroke="#C99A7C"/>'
+    s += f'<rect x="62" y="72" width="40" height="22" rx="4" fill="{NAVY}"/><circle cx="118" cy="134" r="6" fill="#F28C28"/>'
+    s += lab(82, 64, 'Cuff', 'middle') + lab(118, 162, 'Laser sensor', 'middle', '#B4570C')
+    s += monitor('M158 100 H 190 C 210 100, 215 60, 235 60 S 270 60, 300 60', 'Skin pressure')
+    return frame(s, 'Skin perfusion pressure: how well blood reaches the skin')
+
+def diag_carotid():
+    s = person('<path d="M88 50 C 92 62, 92 70, 90 80" stroke="#C8231E" stroke-width="4" fill="none"/>'
+               '<rect x="92" y="50" width="30" height="14" rx="4" transform="rotate(30 107 57)" fill="#DDE3EE" stroke="#6B768C"/>')
+    s += monitor('M158 96 C 170 96, 172 66, 180 66 S 192 96, 205 96 C 217 96, 219 66, 227 66 S 239 96, 252 96 C 264 96, 266 66, 274 66 S 286 96, 300 96', 'Neck artery flow')
+    s += lab(126, 146, 'Probe on the neck', 'start')
+    return frame(s, 'Carotid ultrasound: checking the neck arteries that supply the brain')
+
+def diag_aorta():
+    s = person('<path d="M74 72 V 140" stroke="#C8231E" stroke-width="7"/><ellipse cx="74" cy="118" rx="9" ry="13" fill="#E85A4F" opacity=".9"/>'
+               '<path d="M74 100 L 56 106 M74 100 L 92 106" stroke="#C8231E" stroke-width="3"/>'
+               '<rect x="96" y="106" width="30" height="14" rx="4" fill="#DDE3EE" stroke="#6B768C"/>')
+    s += lab(126, 146, 'Aorta and kidney arteries', 'start')
+    s += monitor('M158 96 C 170 96, 172 66, 180 66 S 192 96, 205 96 C 217 96, 219 66, 227 66 S 239 96, 252 96 C 264 96, 266 66, 274 66 S 286 96, 300 96', 'Measurements')
+    return frame(s, 'Abdominal ultrasound: measuring the aorta and kidney arteries')
+
+def heart(cx, cy, r=1.0):
+    return (f'<path d="M{cx} {cy + 26 * r} C {cx - 40 * r} {cy}, {cx - 34 * r} {cy - 30 * r}, {cx - 14 * r} {cy - 30 * r} C {cx - 4 * r} {cy - 30 * r}, {cx} {cy - 22 * r}, {cx} {cy - 16 * r} '
+            f'C {cx} {cy - 22 * r}, {cx + 4 * r} {cy - 30 * r}, {cx + 14 * r} {cy - 30 * r} C {cx + 34 * r} {cy - 30 * r}, {cx + 40 * r} {cy}, {cx} {cy + 26 * r} Z" fill="#E85A4F" stroke="#B7352C" stroke-width="1.5"/>')
+
+def diag_echo():
+    s = person(heart(80, 104, .7) + '<rect x="94" y="88" width="30" height="14" rx="4" transform="rotate(-25 109 95)" fill="#DDE3EE" stroke="#6B768C"/>')
+    s += '<rect x="150" y="30" width="155" height="96" rx="8" fill="#0E1F4D"/><path d="M228 38 L 176 116 Q 228 128 280 116 Z" fill="#26375F"/>'
+    s += '<ellipse cx="212" cy="96" rx="16" ry="12" fill="none" stroke="#C9D6F0" stroke-width="2"/><ellipse cx="246" cy="96" rx="14" ry="11" fill="none" stroke="#C9D6F0" stroke-width="2"/>'
+    s += lab(228, 146, 'Moving pictures of the heart', 'middle')
+    return frame(s, 'Echocardiogram: ultrasound pictures of the heart')
+
+def diag_stress():
+    s = '<rect x="0" y="0" width="320" height="170" fill="#F4F7FC"/>'
+    s += '<path d="M14 150 L 130 136" stroke="#3A3F4B" stroke-width="10" stroke-linecap="round"/><path d="M118 136 L 128 70 L 140 70" stroke="#3A3F4B" stroke-width="4" fill="none"/>'
+    s += '<circle cx="66" cy="44" r="12" fill="#F1CDB3" stroke="#C99A7C"/><path d="M66 56 L 62 96 L 46 140 M62 96 L 80 138 M64 66 L 88 82 M64 66 L 44 84" stroke="#6B85C9" stroke-width="7" stroke-linecap="round" fill="none"/>'
+    s += monitor(EKGTRACE, 'Heart rhythm')
+    s += lab(70, 166, 'Treadmill walk', 'middle')
+    return frame(s, 'Stress test: watching the heart while it works harder')
+
+def diag_ekg():
+    s = person(''.join(f'<circle cx="{x}" cy="{y}" r="4" fill="#FFFFFF" stroke="#16306E" stroke-width="1.6"/>' for x, y in ((60, 92), (88, 92), (66, 106), (74, 110), (82, 112), (90, 112))))
+    s += monitor(EKGTRACE, 'Heartbeat signal')
+    s += lab(126, 146, 'Small stickers (electrodes)', 'start')
+    return frame(s, 'EKG: recording the heart\u2019s electrical activity')
+
+def diag_holter():
+    s = person(f'<rect x="58" y="86" width="34" height="14" rx="5" fill="#FFFFFF" stroke="#16306E" stroke-width="1.6"/>'
+               f'<rect x="96" y="120" width="22" height="30" rx="4" fill="{NAVY}"/><path d="M75 100 C 80 116, 92 126, 98 130" stroke="#16306E" stroke-width="1.4" fill="none"/>')
+    s += lab(126, 150, 'Zio patch, or Holter with wires', 'start')
+    s += monitor(EKGTRACE, 'Every heartbeat')
+    return frame(s, 'Heart monitors: recording your rhythm during daily life')
+
+VASC_TEST_SIDE_CALL = ['A leg that becomes suddenly cold, pale, painful or numb', 'Sudden swelling, pain or warmth in one leg']
+HEART_SIGNS = ['Chest pain, pressure or tightness', 'Shortness of breath with activity', 'A racing, pounding or skipping heartbeat', 'Dizziness or fainting', 'Swelling in the feet or ankles', 'A heart murmur, or checks before surgery']
+HEART_CALL = ['A new or worsening racing or irregular heartbeat with dizziness', 'Fainting or nearly fainting']
+HEART_COND = dict(h='Why test the heart?', p='Your heart, arteries and veins work as one system. People with artery disease often have heart disease too, and heart tests help us find problems early and choose safe treatment. Your provider may order heart testing for:', signs=HEART_SIGNS,
+                  img='circulation.jpg', alt='Diagram of the heart pumping blood through the arteries and veins', cap='The heart pumps blood through arteries; veins return it')
+VEIN_COND = dict(h='Why look at the veins?', p='Veins carry blood back up to your heart, with one-way valves that keep it from flowing backward. Ultrasound shows whether valves leak, whether a vein is blocked by a clot, and how large the veins are. It is often ordered for:',
+                 signs=['Aching, heavy or tired legs', 'Swelling in the ankles or lower legs', 'Bulging varicose veins', 'Skin darkening or a sore near the ankle', 'Sudden swelling or pain in one leg', 'Planning a vein procedure'],
+                 img='vein-valves.jpg', alt='Inside a vein: a healthy valve closes to keep blood moving up, while a weak valve lets blood leak back and pool', cap='Healthy valve (left) and weak valve (right)')
+ART_COND = dict(h='Why check the arteries?', p='Plaque can narrow arteries anywhere in the body. Narrowing in the legs causes peripheral artery disease (PAD); in the neck it raises stroke risk; and a weakened, widened aorta (aneurysm) can be dangerous without causing symptoms. Testing may be ordered for:',
+                signs=['Leg pain when walking that eases with rest', 'A wound on the foot or leg that heals slowly', 'Cold, pale or numb feet', 'A noise (bruit) heard over an artery', 'High blood pressure that is hard to control', 'Smoking history or family history of aneurysm'],
+                img='pad-arteries.jpg', alt='A healthy artery beside an artery narrowed by plaque', cap='Healthy artery (left) and an artery narrowed by plaque (right)')
+
+def test(file, key, short, name, group, h1, sub, cond, diag, what, treats, why, box, before, during, after, home, feel, rare, call, tips, home_h=None, call_title='Get care right away for'):
+    return dict(file=file, key=key, short=short, name=name, group=group, kind='test', h1=h1, sub=sub, cond=cond, visual=('svg', diag), what=what, treats=treats,
+                fit=('Why might I need this test?', why), box=box, before=before, during=during, after=after, home=home, home_h=home_h or 'After your test', side=feel, rare=rare,
+                call=call, call_title=call_title, pic2=None, tips=tips)
+
+NO_PREP = ['Wear loose, comfortable clothing.', 'Eat and take your usual medicines unless told otherwise.', 'Bring a list of your medicines.']
+US_AFTER = ['Wipe off the gel and go back to your normal day.', 'A physician reviews the images and measurements.', 'Your provider will go over the results and next steps with you.']
+US_FEEL = ['Mild pressure from the probe', 'Cool gel on the skin']
+US_RARE = 'Ultrasound has no known risks. It uses sound waves, not radiation, and needs no needles.'
+
+H.append(test('PatEdVenousUS', 'venous-ultrasound', 'Venous ultrasound', 'Venous reflux ultrasound', 'Tests',
+    'Finding out whether your leg veins are leaking', 'A painless ultrasound that checks the valves in your leg veins.', VEIN_COND, diag_venous_us,
+    'A technologist moves a small probe with warm gel along your leg. To test the valves, they briefly squeeze your calf or ask you to bear down while watching the blood flow. When a valve is weak, blood flows backward for longer than it should. This is called reflux.',
+    'The test is usually done standing or with your legs lower than your heart, so gravity shows how the valves work. It maps which veins leak and helps plan treatment.',
+    'Your provider may order this test for aching, swelling, varicose veins, skin changes or a sore near the ankle. Most insurance plans require it before vein treatment.',
+    ('Plan for about an hour', 'Both legs are often checked, and you may need to stand for part of the test. Tell the technologist if you feel lightheaded; you can sit or lie down at any time.'),
+    ['Wear loose shorts or bring a pair to change into.', 'Eat and take your usual medicines.', 'Bring any compression stockings you wear.'],
+    ['You stand or lie with your legs lower than your heart.', 'Gel and a probe move along the veins of your leg.', 'Your calf may be squeezed briefly to test the valves.'],
+    US_AFTER, ['You can drive and return to your normal day.', 'Keep wearing compression stockings if they were prescribed.', 'Walk most days to help circulation.'], US_FEEL + ['Brief pressure when the calf is squeezed'], US_RARE,
+    VASC_TEST_SIDE_CALL, ('What the results guide', ['Which veins leak and how much', 'Whether treatment may help', 'Which procedure fits your veins'])))
+
+H.append(test('PatEdClotUS', 'dvt-ultrasound', 'Clot ultrasound', 'Blood clot (DVT) ultrasound', 'Tests',
+    'Checking quickly for a blood clot in the leg', 'A same-day ultrasound, available for most insurance plans, when a clot is suspected.',
+    dict(h='What is a DVT?', p='A deep vein thrombosis (DVT) is a blood clot in a deep vein, usually in the leg. It needs prompt treatment, because part of a clot can break loose and travel to the lungs. Signs of a DVT include:',
+         signs=['Sudden swelling in one leg', 'Pain or tenderness in the calf or thigh', 'Warmth or redness of the skin', 'A heavy, tight feeling in the leg', 'Recent surgery, travel or bed rest', 'A past clot or a family history of clots'],
+         img='vein-valves.jpg', alt='Illustration of blood flow inside leg veins', cap='Deep veins carry most of the blood back to the heart'),
+    diag_dvt,
+    'A technologist presses gently on the veins of your leg with an ultrasound probe. A healthy vein squeezes flat under gentle pressure; a vein that holds a clot does not. The test also shows blood flow through the vein.',
+    'If a clot is found, treatment usually starts with blood-thinning medicine, and some people need a procedure. If no clot is found, your provider will look for other causes of your symptoms.',
+    'Your provider orders this test when a clot is suspected, such as new swelling or pain in one leg, especially after surgery, travel, an injury or bed rest.',
+    ('Same-day testing', 'When a clot is suspected, an ultrasound can often be done the same day. Tell our team your symptoms when you call so we can schedule quickly.'),
+    ['Tell us when the swelling or pain started.', 'Bring a list of your medicines, including blood thinners.', 'Wear loose clothing.'],
+    ['You lie down while gel and a probe are moved along the leg.', 'The technologist presses gently on the veins.', 'The test usually takes 30 to 45 minutes.'],
+    ['Results are often available the same day.', 'If a clot is found, we start treatment right away.', 'Follow-up scans may check that the clot is resolving.'],
+    ['Take blood thinners exactly as prescribed if they are started.', 'Do not massage a swollen, painful leg.', 'Walk as advised once treatment begins.'], ['Mild tenderness where a sore leg is pressed', 'Cool gel on the skin'], US_RARE,
+    ['Worsening swelling, pain or skin color change in the leg', 'Bleeding that will not stop while on a blood thinner'],
+    ('Lowering clot risk', ['Move your legs often on long trips', 'Stay active after surgery as advised', 'Ask about compression stockings']), call_title='Call us right away for'))
+
+H.append(test('PatEdVeinMapping', 'vein-mapping', 'Vein mapping', 'Vein mapping ultrasound', 'Tests',
+    'Measuring your veins before a procedure', 'A painless ultrasound that shows the size and path of your veins.', VEIN_COND, diag_mapping,
+    'Vein mapping uses ultrasound to measure the size, depth and path of your veins. A soft band (tourniquet) may be placed on the arm or leg to fill the veins so they are easier to measure. The technologist marks or records the measurements along the vein.',
+    'Mapping is used to plan a dialysis access (fistula or graft) in the arm, or a bypass that uses one of your own veins, and sometimes before a vein treatment.',
+    'Your surgeon or specialist orders vein mapping when they need to know which vein is large and healthy enough to use for a procedure.',
+    ('Protecting the arm for dialysis', 'If you may need dialysis access, ask that blood draws and IVs be done in the other arm, so its veins stay healthy for the fistula.'),
+    NO_PREP, ['You sit or lie with the arm or leg supported.', 'A soft band may be tightened above the area for a short time.', 'Most tests take 30 to 60 minutes.'],
+    US_AFTER, ['You can go back to your normal day.', 'Keep your planning appointment with your surgeon.', 'Protect the mapped arm from blood draws if dialysis access is planned.'], US_FEEL + ['Tightness from the band while it is on'], US_RARE,
+    VASC_TEST_SIDE_CALL, ('What the results guide', ['Which vein is best to use', 'Where the surgeon will work', 'Whether another test is needed'])))
+
+H.append(test('PatEdSPP', 'spp', 'Skin perfusion pressure', 'Skin perfusion pressure (SPP)', 'Tests',
+    'Measuring how well blood reaches your skin', 'A painless test that helps show whether a wound has enough blood flow to heal.',
+    dict(h='Why measure skin blood flow?', p='A wound on the foot or leg needs blood flow to heal. Skin perfusion pressure measures how much blood reaches the skin near a wound, especially in people whose arteries are too stiff for an accurate ABI. It may be ordered for:',
+         signs=['A foot or leg wound that is slow to heal', 'Diabetes or kidney disease with stiff arteries', 'Planning wound care or hyperbaric oxygen', 'Checking blood flow after a procedure', 'Deciding whether circulation treatment is needed', 'Planning where an amputation would heal, if ever needed'],
+         img='circulation.jpg', alt='Diagram of arteries and veins carrying blood to and from the legs', cap='Healing depends on blood flow reaching the skin'),
+    diag_spp,
+    'A small laser sensor is placed on the skin, and a blood pressure cuff over it inflates and then slowly loosens. The sensor detects the moment blood flow returns to the skin. That pressure shows how well the skin is supplied with blood.',
+    'Low values suggest the wound may not heal without improving circulation. Results help your team decide on wound care, hyperbaric oxygen or a procedure to restore blood flow.',
+    'Your provider may order SPP for a wound that is not healing, or when other circulation tests cannot give a clear answer because the arteries are stiff.',
+    ('Lie still for the best reading', 'Several spots may be measured on the foot or leg. The test takes about 30 to 60 minutes, and lying still helps the sensor get accurate readings.'),
+    NO_PREP[:1] + ['Ask whether to avoid smoking and caffeine beforehand.', 'Bring a list of your medicines.'],
+    ['You lie down and rest for a few minutes.', 'A sensor and cuff are placed on the foot or leg.', 'The cuff inflates and slowly releases at each spot.'],
+    ['You can go back to your normal day.', 'Your provider explains the results.', 'Wound care or circulation treatment is planned if needed.'],
+    ['Keep wound dressings clean and dry as instructed.', 'Check your feet every day.', 'Keep your follow-up appointments.'],
+    ['Tightness while the cuff is inflated', 'Warmth from the sensor'], 'The test is very safe. Tell us if you have a fragile skin area where a cuff should not be placed.',
+    ['A foot that becomes suddenly cold, pale, painful or numb', 'Spreading redness, fever or drainage from a wound'],
+    ('What the results guide', ['Whether a wound can heal as is', 'Whether circulation should be improved', 'Choice of wound treatments'])))
+
+H.append(test('PatEdCarotidUS', 'carotid-ultrasound', 'Carotid ultrasound', 'Carotid ultrasound', 'Tests',
+    'Checking the arteries that carry blood to your brain', 'A painless ultrasound of the neck that looks for narrowing that can raise stroke risk.',
+    dict(h='What is carotid artery disease?', p='The carotid arteries in your neck supply the brain. Plaque can narrow them, and pieces can break off and travel to the brain. Narrowing often causes no symptoms until a stroke or mini-stroke. Testing may be ordered for:',
+         signs=['A mini-stroke (TIA) or stroke', 'A noise (bruit) heard over the neck', 'Brief vision loss in one eye', 'Peripheral artery disease elsewhere', 'Smoking, diabetes or high cholesterol', 'Follow-up after carotid treatment'],
+         img='circulation.jpg', alt='Diagram of the body\u2019s arteries and veins', cap='The carotid arteries carry blood to the brain'),
+    diag_carotid,
+    'You lie on your back with your head turned slightly. A technologist moves a small probe with gel along each side of your neck. The images show plaque in the artery wall, and the machine measures how fast blood flows, which shows how narrow the artery is.',
+    'Results help your provider decide whether medicines, closer monitoring or a procedure to treat the narrowing is right for you.',
+    'Your provider may order this test after a stroke or mini-stroke, when a bruit is heard, or if you have artery disease elsewhere and risk factors.',
+    ('Know the signs of stroke', 'Sudden face drooping, arm or leg weakness, or trouble speaking are emergencies. Call 911 right away, even if the symptoms go away.'),
+    ['Wear a shirt with an open collar; remove necklaces.', 'Eat and take your usual medicines.', 'Bring a list of your medicines.'],
+    ['You lie on your back with your head turned to one side.', 'Gel and a probe move along your neck.', 'The test usually takes 20 to 40 minutes.'],
+    US_AFTER, ['Take your blood pressure and cholesterol medicines as prescribed.', 'If you smoke, ask us about help quitting.', 'Keep follow-up scans if a narrowing is being watched.'], US_FEEL, US_RARE,
+    ['Sudden face drooping, weakness or numbness on one side: call 911', 'Sudden trouble speaking, seeing or walking: call 911'],
+    ('Lowering stroke risk', ['Control blood pressure and cholesterol', 'Take antiplatelet medicine if prescribed', 'Do not smoke'])))
+
+H.append(test('PatEdAortaUS', 'aorta-renal-ultrasound', 'Aorta & kidney artery ultrasound', 'Aortic and renal artery ultrasound', 'Tests',
+    'Checking the main artery in your abdomen', 'A painless ultrasound that measures the aorta and the arteries to your kidneys.', ART_COND, diag_aorta,
+    'You lie on your back while a technologist moves a probe with gel over your abdomen. The test measures the width of the aorta to look for an aneurysm, a weak, bulging area, and checks blood flow in the arteries to the kidneys, where narrowing can cause hard-to-control high blood pressure.',
+    'If an aneurysm is found, its size decides whether it is watched with repeat scans or treated. Narrowed kidney arteries may be treated with medicine or, sometimes, a stent.',
+    'Your provider may order this test for screening if you are an older adult who has smoked or has a family history of aneurysm, for high blood pressure that is hard to control, or after aortic treatment.',
+    ('Come with an empty stomach', 'You will usually be asked not to eat for several hours beforehand, often 6 to 8, so gas in the bowel does not block the view. Take your medicines with a sip of water unless told otherwise.'),
+    ['Follow your instructions for not eating beforehand.', 'Take your medicines with a sip of water unless told otherwise.', 'Wear loose clothing.'],
+    ['You lie on your back; you may be asked to turn or hold your breath.', 'Gel and a probe move over your abdomen.', 'The test usually takes 30 to 60 minutes.'],
+    US_AFTER + [], ['You can eat and return to your normal day.', 'Keep repeat scans if an aneurysm is being watched.', 'Take your blood pressure medicines as prescribed.'], ['Pressure from the probe on the abdomen', 'Cool gel on the skin'], US_RARE,
+    ['Sudden severe pain in the abdomen, back or side: call 911', 'Fainting or feeling faint with abdominal or back pain: call 911'],
+    ('Good to know', ['No needles and no radiation', 'Screening can find an aneurysm before it causes problems', 'Results guide how often to recheck'])))
+
+H.append(test('PatEdEcho', 'echocardiogram', 'Echocardiogram', 'Echocardiogram (echo)', 'Heart',
+    'Seeing your heart pump, chamber by chamber', 'A painless ultrasound of the heart that shows its size, pumping strength and valves.', HEART_COND, diag_echo,
+    'An echocardiogram uses ultrasound to make moving pictures of your heart. A technologist places a probe with gel on your chest and takes views from several angles. The images show how strongly the heart pumps, the size of each chamber, and how well the valves open and close.',
+    'Sometimes a contrast medicine is given through an IV to make the pictures clearer. An echo can also be combined with a stress test (stress echo).',
+    'Your provider may order an echo for shortness of breath, swelling, a heart murmur, chest pain, an irregular heartbeat, or before a procedure or surgery.',
+    ('No preparation needed', 'You can eat, drink and take your medicines as usual. The test takes about 30 to 60 minutes, and you will change into a gown that opens in the front.'),
+    NO_PREP, ['You lie on your left side; the room may be dimmed.', 'Gel and a probe move over your chest while pictures are taken.', 'You may be asked to breathe out and hold your breath briefly.'],
+    US_AFTER, ['You can drive and return to your normal day.', 'Take your medicines as prescribed.', 'Keep your follow-up visit to review the results.'], ['Pressure from the probe on the chest', 'Cool gel on the skin'],
+    'A standard echo has no known risks. If a contrast medicine is used, allergic reactions are rare.',
+    HEART_CALL, ('What an echo shows', ['How strongly the heart pumps', 'How well the valves work', 'The size of each chamber'])))
+
+H.append(test('PatEdStress', 'stress-test', 'Stress test', 'Stress test and stress echo', 'Heart',
+    'Watching your heart while it works harder', 'A test that checks for narrowed heart arteries by monitoring your heart during exercise.', HEART_COND, diag_stress,
+    'During a stress test, you walk on a treadmill while your heart rhythm, blood pressure and symptoms are monitored. The pace and incline increase every few minutes. In a stress echo, ultrasound pictures of the heart are taken before and right after exercise to see whether any area pumps less well when the heart works harder.',
+    'If you cannot exercise, a medicine can make the heart work as if you were exercising. Our staff watches you closely the whole time and stops the test if needed.',
+    'Your provider may order a stress test for chest pain or shortness of breath with activity, to check known heart disease, or before a procedure or an exercise program.',
+    ('Ask about your medicines', 'Some heart medicines, such as beta blockers, may need to be held before the test. Do not stop any medicine unless your provider tells you to, and avoid caffeine if instructed.'),
+    ['Do not eat for a few hours beforehand if instructed.', 'Wear comfortable clothes and walking shoes.', 'Ask which medicines to take or hold, and whether to avoid caffeine.'],
+    ['Stickers for the EKG and a blood pressure cuff are placed.', 'You walk on the treadmill as it speeds up, usually for under 15 minutes.', 'Plan for about an hour in all.'],
+    ['You rest until your heart rate returns to normal.', 'You can usually drive and return to your day.', 'Your provider explains the results and next steps.'],
+    ['Rest if you feel tired; resume normal activity as you feel able.', 'Take your medicines as prescribed.', 'Keep your follow-up visit.'], ['Tired legs and breathlessness during exercise', 'Brief flushing or headache if a medicine is used'],
+    'Serious problems are rare. Chest discomfort, dizziness or an abnormal heart rhythm can occur, and our staff is trained to respond right away. Tell staff about any symptoms during the test.',
+    ['Chest pain or pressure after the test: call 911', 'Fainting or a racing heartbeat that does not settle'],
+    ('Getting an accurate test', ['Exercise as long as you safely can', 'Tell staff about any symptoms', 'Follow medicine instructions exactly']), call_title='Get care right away for'))
+
+H.append(test('PatEdEKG', 'ekg', 'EKG', 'Electrocardiogram (EKG)', 'Heart',
+    'A quick recording of your heart\u2019s electrical activity', 'A painless test that takes only a few minutes in the office.', HEART_COND, diag_ekg,
+    'An electrocardiogram records the electrical signal that starts each heartbeat. Small sticky pads (electrodes) are placed on your chest, arms and legs and connected to a machine for a few seconds while you lie still. No electricity is sent into your body.',
+    'An EKG can show your heart rate and rhythm, signs of a past or current heart attack, and strain on the heart. It is often the first heart test.',
+    'Your provider may order an EKG for chest pain, a racing or irregular heartbeat, dizziness, shortness of breath, before a procedure, or as part of a routine checkup.',
+    ('Done in minutes', 'The whole visit usually takes about 10 minutes. Avoid lotion or oil on your chest that day so the stickers stay on well.'),
+    ['Avoid lotion or oil on your chest.', 'Wear a top that is easy to remove or open.', 'Take your usual medicines.'],
+    ['Small stickers are placed on your chest, arms and legs.', 'You lie still and breathe normally for a few seconds.', 'Some hair may be trimmed so the stickers stick.'],
+    ['The stickers are removed and you can leave.', 'Your provider reviews the tracing.', 'More tests may be ordered if needed.'],
+    ['Go back to your normal day.', 'Take your medicines as prescribed.', 'Keep your follow-up visit.'], ['A slight tug when the stickers come off', 'Mild skin redness under the stickers'],
+    'An EKG has no known risks. It only records signals from your heart.', HEART_CALL,
+    ('What an EKG shows', ['Heart rate and rhythm', 'Signs of a past heart attack', 'Strain on the heart'])))
+
+H.append(test('PatEdHolter', 'heart-monitor', 'Heart monitor', 'Holter and Zio heart monitors', 'Heart',
+    'Recording your heartbeat during daily life', 'A small wearable monitor that captures heart rhythm problems a short EKG can miss.', HEART_COND, diag_holter,
+    'A Holter monitor records every heartbeat for 24 to 48 hours through stickers on your chest connected by wires to a small recorder. A Zio patch is a single adhesive monitor worn on the chest for up to 14 days, with no wires. Both record your rhythm while you go about your normal day.',
+    'You keep a simple log of symptoms, or press the button on the device, so your provider can match how you felt with what your heart was doing at that moment.',
+    'Your provider may order a monitor for palpitations, skipped or racing beats, dizziness, fainting, or to check how well a treatment is controlling an irregular rhythm.',
+    ('Keep a symptom log', 'Write down or press the button when you feel symptoms, with the time and what you were doing. This is often the most useful part of the results.'),
+    ['Shower before your visit; the Holter must stay dry once it is on.', 'Avoid lotion on your chest.', 'Wear a top that opens in the front.'],
+    ['Stickers or a patch are placed on your chest, after cleaning and sometimes trimming hair.', 'You learn how to log symptoms.', 'Placement takes about 15 to 30 minutes.'],
+    ['Wear the monitor for the full time and do your usual activities.', 'Return the Holter, or mail the Zio patch in its box.', 'Your provider reviews the results, often in 1 to 2 weeks.'],
+    ['Keep a Holter dry; do not shower or swim while wearing it.', 'A Zio patch is water-resistant: brief showers are fine, but avoid soaking or swimming.', 'Do not remove the monitor early unless told to.', 'Keep it away from magnets and electric blankets as instructed.'],
+    ['Mild itching or redness under the stickers or patch'], 'Monitors are very safe. Tell us if your skin is sensitive to adhesives.', HEART_CALL,
+    ('Getting the most from your monitor', ['Live your normal day', 'Log every symptom with the time', 'Return the device promptly']), home_h='While you wear the monitor'))
+
 # ---------------- pages ----------------
 def p1(h):
     band = (f'<div style="flex: none; background: {NAVY}; padding: 20px 44px 20px; display: flex; flex-direction: column; gap: 8px">'

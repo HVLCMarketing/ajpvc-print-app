@@ -1341,6 +1341,138 @@
       ]
     },
     {
+      "id": "ped-aorta-renal-ultrasound",
+      "group": "Patient guides",
+      "facility": "both",
+      "title": "Patient education: Aortic and renal artery ultrasound",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdAortaUS1.dc.html",
+          "label": "Front"
+        },
+        {
+          "file": "PatEdAortaUS2.dc.html",
+          "label": "Back"
+        }
+      ]
+    },
+    {
+      "id": "ped-carotid-ultrasound",
+      "group": "Patient guides",
+      "facility": "both",
+      "title": "Patient education: Carotid ultrasound",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdCarotidUS1.dc.html",
+          "label": "Front"
+        },
+        {
+          "file": "PatEdCarotidUS2.dc.html",
+          "label": "Back"
+        }
+      ]
+    },
+    {
+      "id": "ped-spp",
+      "group": "Patient guides",
+      "facility": "both",
+      "title": "Patient education: Skin perfusion pressure (SPP)",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdSPP1.dc.html",
+          "label": "Front"
+        },
+        {
+          "file": "PatEdSPP2.dc.html",
+          "label": "Back"
+        }
+      ]
+    },
+    {
+      "id": "ped-venous-ultrasound",
+      "group": "Patient guides",
+      "facility": "both",
+      "title": "Patient education: Venous reflux ultrasound",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdVenousUS1.dc.html",
+          "label": "Front"
+        },
+        {
+          "file": "PatEdVenousUS2.dc.html",
+          "label": "Back"
+        }
+      ]
+    },
+    {
+      "id": "ped-dvt-ultrasound",
+      "group": "Patient guides",
+      "facility": "both",
+      "title": "Patient education: Blood clot (DVT) ultrasound",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdClotUS1.dc.html",
+          "label": "Front"
+        },
+        {
+          "file": "PatEdClotUS2.dc.html",
+          "label": "Back"
+        }
+      ]
+    },
+    {
+      "id": "ped-vein-mapping",
+      "group": "Patient guides",
+      "facility": "both",
+      "title": "Patient education: Vein mapping ultrasound",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdVeinMapping1.dc.html",
+          "label": "Front"
+        },
+        {
+          "file": "PatEdVeinMapping2.dc.html",
+          "label": "Back"
+        }
+      ]
+    },
+    {
       "id": "ped-angiogram",
       "group": "Patient guides",
       "facility": "both",
@@ -1358,6 +1490,94 @@
         },
         {
           "file": "PatEdAngiogram2.dc.html",
+          "label": "Back"
+        }
+      ]
+    },
+    {
+      "id": "ped-echocardiogram",
+      "group": "Patient guides",
+      "facility": "both",
+      "title": "Patient education: Echocardiogram (echo)",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdEcho1.dc.html",
+          "label": "Front"
+        },
+        {
+          "file": "PatEdEcho2.dc.html",
+          "label": "Back"
+        }
+      ]
+    },
+    {
+      "id": "ped-stress-test",
+      "group": "Patient guides",
+      "facility": "both",
+      "title": "Patient education: Stress test and stress echo",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdStress1.dc.html",
+          "label": "Front"
+        },
+        {
+          "file": "PatEdStress2.dc.html",
+          "label": "Back"
+        }
+      ]
+    },
+    {
+      "id": "ped-ekg",
+      "group": "Patient guides",
+      "facility": "both",
+      "title": "Patient education: Electrocardiogram (EKG)",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdEKG1.dc.html",
+          "label": "Front"
+        },
+        {
+          "file": "PatEdEKG2.dc.html",
+          "label": "Back"
+        }
+      ]
+    },
+    {
+      "id": "ped-heart-monitor",
+      "group": "Patient guides",
+      "facility": "both",
+      "title": "Patient education: Holter and Zio heart monitors",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdHolter1.dc.html",
+          "label": "Front"
+        },
+        {
+          "file": "PatEdHolter2.dc.html",
           "label": "Back"
         }
       ]
