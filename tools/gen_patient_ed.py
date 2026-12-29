@@ -620,6 +620,20 @@ H.append(test('PatEdHolter', 'heart-monitor', 'Heart monitor', 'Holter and Zio h
     ['Mild itching or redness under the stickers or patch'], 'Monitors are very safe. Tell us if your skin is sensitive to adhesives.', HEART_CALL,
     ('Getting the most from your monitor', ['Live your normal day', 'Log every symptom with the time', 'Return the device promptly']), home_h='While you wear the monitor'))
 
+
+# supplied "How TAME works" illustrations: full-width picture in place of the stage thumbnails
+def tame_wide(key, img, joint):
+    h = next(x for x in H if x['key'] == key)
+    h.update(visual=('wide', img, f'Three steps: abnormal small vessels develop around inflamed {joint} tissue; a microcatheter delivers embolic material into selected small vessels; the goal is reduced abnormal blood flow and relief of symptoms',
+                     f'How TAME works for the {joint} · Simplified illustration, not to scale · Individual results vary'),
+             cond=dict(h['cond'], img=None), wide_w=560, what_h='What is TAME?',
+             what_short=f'Transcatheter arterial microembolization (TAME) is a minimally invasive, image-guided procedure. Through a small puncture, a specialist guides a thin catheter to the tiny arteries around the {joint} and delivers microscopic particles that reduce blood flow to abnormal vessels linked to inflammation. It does not cure arthritis, and results vary.')
+
+tame_wide('tame-ankle', 'tame-ankle-how.png', 'ankle')
+tame_wide('tame-shoulder', 'tame-shoulder-how.png', 'shoulder')
+tame_wide('tame-hip', 'tame-hip-how.png', 'hip')
+tame_wide('tame-hand', 'tame-hand-how.png', 'hand')
+
 # ---------------- pages ----------------
 def p1(h):
     band = (f'<div style="flex: none; background: {NAVY}; padding: 20px 44px 20px; display: flex; flex-direction: column; gap: 8px">'
@@ -643,7 +657,7 @@ def p1(h):
     if h.get('visual') and h['visual'][0] == 'wide':
         _, im, alt, cap = h['visual']
         what = (f'<div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid {LINE}; padding-top: 12px">'
-                + H2(h.get('what_h') or f'What is {h["short"]}?')
+                + H2(h.get('what_h') or f'What is {h["short"].split(" · ")[0]}?')
                 + f'<img src="{B(im)}" alt="{alt}" style="width: {h.get('wide_w', 540)}px; max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 10px; border: 1px solid {LINE}">'
                 + f'<p style="margin: 0; font-size: 11px; color: {GRAY}; text-align: center">{cap}</p>'
                 + P(h.get('what_short') or h['what'], 13.5) + '</div>')
