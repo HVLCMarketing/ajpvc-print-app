@@ -582,6 +582,9 @@ H.append(test('PatEdCarotidUS', 'carotid-ultrasound', 'Carotid ultrasound', 'Car
     ['Sudden face drooping, weakness or numbness on one side: call 911', 'Sudden trouble speaking, seeing or walking: call 911'],
     ('Lowering stroke risk', ['Control blood pressure and cholesterol', 'Take antiplatelet medicine if prescribed', 'Do not smoke'])))
 
+H[-1].update(visual=('wide', 'carotid-us-how.png', 'Three steps: a probe and gel examine the arteries on both sides of the neck; ultrasound images help identify plaque buildup and narrowing in the carotid artery; Doppler measures the speed and direction of blood flow', 'How a carotid ultrasound works · Simplified illustration, not to scale'),
+    cond=dict(H[-1]['cond'], img=None), wide_w=640)
+
 H.append(test('PatEdAortaUS', 'aorta-renal-ultrasound', 'Aorta & kidney artery ultrasound', 'Aortic and renal artery ultrasound', 'Tests',
     'Checking the main artery in your abdomen', 'A painless ultrasound that measures the aorta and the arteries to your kidneys.', ART_COND, diag_aorta,
     'You lie on your back while a technologist moves a probe with gel over your abdomen. The test measures the width of the aorta to look for an aneurysm, a weak, bulging area, and checks blood flow in the arteries to the kidneys, where narrowing can cause hard-to-control high blood pressure.',
