@@ -258,7 +258,12 @@ def vein(h, **over):
 VH = {h['key']: h for h in V.H}
 H.append(vein(VH['rfa']))
 H.append(vein(VH['venaseal']))
-H.append(vein(VH['varithena']))
+H.append(vein(VH['varithena'], visual=('wide', 'varithena-how.png', 'Three steps: a small needle or catheter injects microfoam into the vein; the foam displaces blood and contacts the vein lining; the treated vein closes and blood flows through a nearby healthy vein', 'How Varithena works · Simplified illustration, not to scale')))
+H[-1]['cond'] = dict(H[-1]['cond'], img=None)
+H[-1]['sub'] = 'A non-heat treatment for leaking and twisting veins.'
+H[-1]['fit'] = ('Is it right for me?', 'Treatment may be an option if you have symptoms like these and an ultrasound shows a leaking vein. Your specialist will recommend the approach that fits your veins and your goals.')
+H[-1]['box'] = ('Your visit starts with an ultrasound', 'A painless duplex ultrasound shows which veins are leaking. Many plans require documented symptoms and a trial of compression stockings first; our team checks your coverage.')
+H[-1]['what_short'] = 'Varithena is a prescription medicine made as a fine microfoam. Guided by ultrasound, the specialist injects it into the faulty vein through a small needle or catheter. The foam pushes the blood out and irritates the vein lining so the vein closes, and blood flows through nearby healthy veins. It can treat leaking saphenous veins and twisting varicose veins that a catheter cannot easily follow.'
 H.append(vein(VH['sclero'], name='Sclerotherapy and ultrasound-guided foam sclerotherapy', short='Sclerotherapy', what_h='What is sclerotherapy?'))
 H.append(vein(dict(file='VeinEdPhlebectomy', key='phlebectomy', short='Phlebectomy', name='Ambulatory phlebectomy',
     h1='Removing bulging varicose veins through tiny openings', sub='An in-office treatment for ropy surface veins, often paired with vein closure.',
@@ -606,7 +611,7 @@ def p1(h):
             f'<h1 style="{mont(31, 800, "#FFFFFF", "; line-height: 1.12")}">{h["h1"]}</h1>'
             f'<p style="margin: 0; font-family: \'Montserrat\', sans-serif; font-weight: 700; font-size: 16px; line-height: 1.4; color: #FFFFFF">{h["sub"]}</p></div>')
     c = h['cond']
-    signs = (f'<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px">' + ''.join(
+    signs = (f'<div style="display: grid; grid-template-columns: {"1fr 1fr" if c.get("img") else "1fr 1fr 1fr"}; gap: 6px 18px">' + ''.join(
         f'<div style="display: flex; gap: 8px; align-items: flex-start">{DOT}<p style="margin: 0; font-size: 12.5px; line-height: 1.4">{s}</p></div>' for s in c['signs']) + '</div>')
     left = col(H2(c['h']), P(c['p']), signs, gap=9)
     if c.get('img'):
@@ -619,7 +624,15 @@ def p1(h):
     else:
         t, items = h['keyfacts']
         vis = (f'<div style="background: {TINT}; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px"><p style="{mont(14, 800)}">{t}</p>' + bullets(items, 12.5, CHECK, 6) + '</div>')
-    what = (f'<div style="display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: start; border-top: 1px solid {LINE}; padding-top: 16px">'
+    if h.get('visual') and h['visual'][0] == 'wide':
+        _, im, alt, cap = h['visual']
+        what = (f'<div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid {LINE}; padding-top: 12px">'
+                + H2(h.get('what_h') or f'What is {h["short"]}?')
+                + f'<img src="{B(im)}" alt="{alt}" style="width: 540px; max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 10px; border: 1px solid {LINE}">'
+                + f'<p style="margin: 0; font-size: 11px; color: {GRAY}; text-align: center">{cap}</p>'
+                + P(h.get('what_short') or h['what'], 13.5) + '</div>')
+    else:
+      what = (f'<div style="display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: start; border-top: 1px solid {LINE}; padding-top: 16px">'
             + vis + col(H2(h.get('what_h') or (f'What is {h["short"].split(" · ")[0]}?' if h['kind'] == 'procedure' else 'How does the test work?')), P(h['what']), P(h['treats'], 13, f'; color: {GRAY}'), gap=8) + '</div>')
     ft, fx = h['fit']; bt, bx = h['box']
     fit = (f'<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-top: 1px solid {LINE}; padding-top: 16px">'
