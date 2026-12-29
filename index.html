@@ -21,6 +21,7 @@
   <nav class="tabs" aria-label="Sections">
     <button type="button" class="tab is-active" data-tab="materials">Location materials</button>
     <button type="button" class="tab" data-tab="events">Events</button>
+    <button type="button" class="tab" data-tab="education">Patient education</button>
     <button type="button" class="tab" data-tab="cards">Business cards</button>
     <button type="button" class="tab" data-tab="landing" data-only="ajpvc">Landing pages</button>
     <button type="button" class="tab" data-tab="order">Place an order</button>
@@ -149,6 +150,28 @@
           <p class="muted">Flyers marked <b>Fills from the event</b> use the details on the left. <mark class="ph">Highlighted</mark> text is still blank. Leave Date blank to print the time only; blank optional lines are left off.</p>
         </div>
         <div id="evPieces" class="pieces"></div>
+      </section>
+    </div>
+  </section>
+
+
+  <!-- ============ PATIENT EDUCATION ============ -->
+  <section id="tab-education" class="tab-panel" hidden>
+    <div class="layout">
+      <aside class="panel">
+        <div class="panel-head">
+          <h1>Patient education</h1>
+          <p class="muted">Two-page handouts for every test and procedure we offer, with both the HVLC and AJPVC logos. Print one for a patient, or order a stack for an office.</p>
+        </div>
+        <label for="edSearch">Search handouts</label>
+        <input id="edSearch" type="search" placeholder="e.g. ultrasound, knee, Holter">
+        <p class="hint" id="edCount" role="status" aria-live="polite"></p>
+        <div id="edTopics" class="chips" role="group" aria-label="Topics"></div>
+        <p class="hint">Each prints on letter paper, two-sided (flip on long edge). Use Print-shop PDF for the printer.</p>
+      </aside>
+      <section class="gallery" aria-label="Patient education handouts">
+        <div class="gallery-head"><h2>Handouts</h2><p class="muted">Click a handout to open it for printing or saving as a PDF.</p></div>
+        <div id="edPieces"></div>
       </section>
     </div>
   </section>

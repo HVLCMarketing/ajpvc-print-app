@@ -258,6 +258,11 @@ def vein(h, **over):
 VH = {h['key']: h for h in V.H}
 H.append(vein(VH['rfa']))
 H.append(vein(VH['venaseal']))
+H[-1].update(visual=('wide', 'venaseal-how.png', 'Three steps: ultrasound guides a thin catheter into the affected vein; small amounts of medical adhesive and gentle pressure bring the vein walls together; the sealed vein closes and blood flows through a nearby healthy vein', 'How VenaSeal works · Simplified illustration, not to scale'),
+    cond=dict(H[-1]['cond'], img=None), wide_w=590, sub='A non-heat treatment that closes the faulty vein with medical adhesive.',
+    what_short='Guided by ultrasound, the specialist places a thin catheter into the faulty vein through one small needle entry. Small amounts of medical adhesive are placed inside the vein while gentle pressure on the skin holds the walls together. The vein is sealed shut, and blood flows through nearby healthy veins. Because no heat is used, numbing along the whole vein is not needed.',
+    fit=('Is it right for me?', 'Treatment may be an option if you have symptoms like these and an ultrasound shows a leaking vein. VenaSeal is not used in people allergic to the adhesive.'),
+    box=('Your visit starts with an ultrasound', 'A painless duplex ultrasound shows which veins are leaking. Many plans require documented symptoms and a trial of compression stockings first; our team checks your coverage.'))
 H.append(vein(VH['varithena'], visual=('wide', 'varithena-how.png', 'Three steps: a small needle or catheter injects microfoam into the vein; the foam displaces blood and contacts the vein lining; the treated vein closes and blood flows through a nearby healthy vein', 'How Varithena works · Simplified illustration, not to scale')))
 H[-1]['cond'] = dict(H[-1]['cond'], img=None)
 H[-1]['sub'] = 'A non-heat treatment for leaking and twisting veins.'

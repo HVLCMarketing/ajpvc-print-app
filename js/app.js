@@ -28,6 +28,7 @@
     else if (b.dataset.tab === 'landing') renderLanding();
     else if (b.dataset.tab === 'cards') renderCard();
     else if (b.dataset.tab === 'events') renderEvents();
+    else if (b.dataset.tab === 'education') renderEducation();
     else layoutAll();
   }));
 
@@ -271,7 +272,7 @@
     document.title = f.short + ' Print Materials';
     document.body.dataset.facility = facility;
     const forFac = (p) => p.facility === facility || p.facility === 'both';
-    const mine = T.filter((p) => forFac(p) && p.kind !== 'card' && p.kind !== 'web' && p.group !== 'Events').sort(byGroup);
+    const mine = T.filter((p) => forFac(p) && p.kind !== 'card' && p.kind !== 'web' && p.group !== 'Events' && p.group !== 'Patient education').sort(byGroup);
     const groups = [...new Set(mine.map((p) => p.group))];
     filterSel.innerHTML = '<option value="all">All pieces</option>' + groups.map((g) => `<optgroup label="${A.esc(g)}">` +
       mine.filter((p) => p.group === g).map((p) => `<option value="${p.id}">${A.esc(p.title)}</option>`).join('') + '</optgroup>').join('') +
@@ -309,7 +310,7 @@
     const loc = active();
     const host = $('#pieces');
     const bundle = bundleOf(pieceFilter);
-    const shown = bundle ? bundle.items.map((it) => T.find((p) => p.id === it.id)).filter(Boolean) : T.filter((p) => p.kind !== 'card' && p.kind !== 'web' && p.group !== 'Events' && (p.facility === facility || p.facility === 'both') && (pieceFilter === 'all' || p.id === pieceFilter || 'group:' + p.group === pieceFilter)).sort(byGroup);
+    const shown = bundle ? bundle.items.map((it) => T.find((p) => p.id === it.id)).filter(Boolean) : T.filter((p) => p.kind !== 'card' && p.kind !== 'web' && p.group !== 'Events' && p.group !== 'Patient education' && (p.facility === facility || p.facility === 'both') && (pieceFilter === 'all' || p.id === pieceFilter || 'group:' + p.group === pieceFilter)).sort(byGroup);
     let lastGroup = null;
     const bundleHead = bundle ? (() => {
       const rows = bundle.items.map((it, i) => {
@@ -368,6 +369,39 @@
     });
   }
   new ResizeObserver(() => layoutAll()).observe(document.body);
+
+
+  /* ---------- patient education ---------- */
+  // two-page handouts for every test and procedure, browsed by topic or search; each prints on its own
+  const ED_ORDER = ['Vascular tests', 'Heart tests', 'Artery treatments', 'Vein treatments', 'Joint and pain treatments', 'Hemorrhoid treatment'];
+  let edTopic = 'all', edQuery = '';
+  function renderEducation() {
+    const all = T.filter((p) => p.group === 'Patient education');
+    const topics = ED_ORDER.filter((t) => all.some((p) => p.topic === t));
+    $('#edTopics').innerHTML = [['all', 'All topics']].concat(topics.map((t) => [t, t])).map(([k, n]) => {
+      const c = k === 'all' ? all.length : all.filter((p) => p.topic === k).length;
+      return `<button type="button" class="chip${k === edTopic ? ' is-on' : ''}" data-topic="${A.esc(k)}" aria-pressed="${k === edTopic}">${A.esc(n)} <span>${c}</span></button>`;
+    }).join('');
+    const q = edQuery.toLowerCase();
+    const shown = all.filter((p) => (edTopic === 'all' || p.topic === edTopic) && (!q || (p.title + ' ' + p.topic).toLowerCase().includes(q)))
+      .sort((a, b) => ED_ORDER.indexOf(a.topic) - ED_ORDER.indexOf(b.topic));
+    const card = (p) => {
+      const pg = p.pages[0];
+      return `<article class="ed-card" data-id="${p.id}">
+        <a class="ed-thumb" href="print.html?piece=${p.id}" target="_blank" rel="noopener" aria-label="Open ${A.esc(p.title)} to print">
+          <div class="page-frame" data-w="${pg.w}" data-h="${pg.h}"><div class="sheet" style="width:${pg.w}px;height:${pg.h}px">${A.fill(pg.html, active())}</div></div></a>
+        <div class="ed-meta"><h3>${A.esc(p.title.replace(/^Patient education: /, ''))}</h3><p class="muted">${A.esc(p.size)}</p>
+        <a class="btn primary" href="print.html?piece=${p.id}" target="_blank" rel="noopener">Print / PDF</a></div>
+      </article>`;
+    };
+    $('#edPieces').innerHTML = shown.length
+      ? ED_ORDER.filter((t) => shown.some((p) => p.topic === t)).map((t) => `<h2 class="group-head ed-head">${A.esc(t)}</h2><div class="ed-grid">${shown.filter((p) => p.topic === t).map(card).join('')}</div>`).join('')
+      : `<p class="muted">No handouts match “${A.esc(edQuery)}”.</p>`;
+    $('#edCount').textContent = shown.length + ' of ' + all.length + ' handouts';
+    layoutAll();
+  }
+  $('#edTopics').addEventListener('click', (e) => { const b = e.target.closest('[data-topic]'); if (b) { edTopic = b.dataset.topic; renderEducation(); } });
+  $('#edSearch').addEventListener('input', (e) => { edQuery = e.target.value.trim(); renderEducation(); });
 
   /* ---------- events ---------- */
   // a shared list of events (same passcode as locations); event flyers fill from the selected event

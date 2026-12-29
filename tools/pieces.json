@@ -111,7 +111,8 @@
     "75b56316891d0d448514feaf7b7ca12b": "step-goal-back.jpg",
     "1be6fd89ebb9d53ac71786bbe7fe9af7": "photo-elbow.jpg",
     "d46ea9a9dd668e36e2d4859150fc3b86": "varithena-how.png",
-    "02103283fd25b22dc6f6965750ebd82b": "venous-us-how.png"
+    "02103283fd25b22dc6f6965750ebd82b": "venous-us-how.png",
+    "cb9f0478c85610b59ce683c5cb2d3042": "venaseal-how.png"
   },
   "pieces": [
     {
@@ -1300,7 +1301,7 @@
     },
     {
       "id": "ped-abi",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Ankle-brachial index (ABI)",
       "size": "8.5 × 11 in, two-sided",
@@ -1318,11 +1319,12 @@
           "file": "PatEdABI2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Vascular tests"
     },
     {
       "id": "ped-arterial-ultrasound",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Arterial ultrasound (duplex)",
       "size": "8.5 × 11 in, two-sided",
@@ -1340,11 +1342,12 @@
           "file": "PatEdArterialUS2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Vascular tests"
     },
     {
       "id": "ped-aorta-renal-ultrasound",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Aortic and renal artery ultrasound",
       "size": "8.5 × 11 in, two-sided",
@@ -1362,11 +1365,12 @@
           "file": "PatEdAortaUS2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Vascular tests"
     },
     {
       "id": "ped-carotid-ultrasound",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Carotid ultrasound",
       "size": "8.5 × 11 in, two-sided",
@@ -1384,11 +1388,12 @@
           "file": "PatEdCarotidUS2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Vascular tests"
     },
     {
       "id": "ped-spp",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Skin perfusion pressure (SPP)",
       "size": "8.5 × 11 in, two-sided",
@@ -1406,11 +1411,12 @@
           "file": "PatEdSPP2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Vascular tests"
     },
     {
       "id": "ped-venous-ultrasound",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Venous reflux ultrasound",
       "size": "8.5 × 11 in, two-sided",
@@ -1428,11 +1434,12 @@
           "file": "PatEdVenousUS2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Vascular tests"
     },
     {
       "id": "ped-dvt-ultrasound",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Blood clot (DVT) ultrasound",
       "size": "8.5 × 11 in, two-sided",
@@ -1450,11 +1457,12 @@
           "file": "PatEdClotUS2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Vascular tests"
     },
     {
       "id": "ped-vein-mapping",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Vein mapping ultrasound",
       "size": "8.5 × 11 in, two-sided",
@@ -1472,11 +1480,12 @@
           "file": "PatEdVeinMapping2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Vascular tests"
     },
     {
       "id": "ped-angiogram",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Angiogram",
       "size": "8.5 × 11 in, two-sided",
@@ -1494,11 +1503,12 @@
           "file": "PatEdAngiogram2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Vascular tests"
     },
     {
       "id": "ped-echocardiogram",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Echocardiogram (echo)",
       "size": "8.5 × 11 in, two-sided",
@@ -1516,11 +1526,12 @@
           "file": "PatEdEcho2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Heart tests"
     },
     {
       "id": "ped-stress-test",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Stress test and stress echo",
       "size": "8.5 × 11 in, two-sided",
@@ -1538,11 +1549,12 @@
           "file": "PatEdStress2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Heart tests"
     },
     {
       "id": "ped-ekg",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Electrocardiogram (EKG)",
       "size": "8.5 × 11 in, two-sided",
@@ -1560,11 +1572,12 @@
           "file": "PatEdEKG2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Heart tests"
     },
     {
       "id": "ped-heart-monitor",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Holter and Zio heart monitors",
       "size": "8.5 × 11 in, two-sided",
@@ -1582,11 +1595,12 @@
           "file": "PatEdHolter2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Heart tests"
     },
     {
       "id": "ped-angioplasty",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Angioplasty and stenting",
       "size": "8.5 × 11 in, two-sided",
@@ -1604,11 +1618,12 @@
           "file": "PatEdAngioplasty2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Artery treatments"
     },
     {
       "id": "ped-atherectomy",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Atherectomy",
       "size": "8.5 × 11 in, two-sided",
@@ -1626,11 +1641,12 @@
           "file": "PatEdAtherectomy2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Artery treatments"
     },
     {
       "id": "ped-wound-care",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Foot wound care",
       "size": "8.5 × 11 in, two-sided",
@@ -1648,11 +1664,12 @@
           "file": "PatEdWoundCare2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Artery treatments"
     },
     {
       "id": "ped-rfa",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Radiofrequency ablation (RFA)",
       "size": "8.5 × 11 in, two-sided",
@@ -1670,11 +1687,12 @@
           "file": "PatEdRFA2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Vein treatments"
     },
     {
       "id": "ped-venaseal",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: VenaSeal closure system",
       "size": "8.5 × 11 in, two-sided",
@@ -1692,11 +1710,12 @@
           "file": "PatEdVenaSeal2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Vein treatments"
     },
     {
       "id": "ped-varithena",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Varithena (polidocanol injectable foam)",
       "size": "8.5 × 11 in, two-sided",
@@ -1714,11 +1733,12 @@
           "file": "PatEdVarithena2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Vein treatments"
     },
     {
       "id": "ped-sclero",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Sclerotherapy and ultrasound-guided foam sclerotherapy",
       "size": "8.5 × 11 in, two-sided",
@@ -1736,11 +1756,12 @@
           "file": "PatEdSclero2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Vein treatments"
     },
     {
       "id": "ped-phlebectomy",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Ambulatory phlebectomy",
       "size": "8.5 × 11 in, two-sided",
@@ -1758,11 +1779,12 @@
           "file": "PatEdPhlebectomy2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Vein treatments"
     },
     {
       "id": "ped-gae",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Genicular artery embolization (GAE)",
       "size": "8.5 × 11 in, two-sided",
@@ -1780,11 +1802,12 @@
           "file": "PatEdGAE2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Joint and pain treatments"
     },
     {
       "id": "ped-pfe",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Plantar fascia embolization (PFE)",
       "size": "8.5 × 11 in, two-sided",
@@ -1802,11 +1825,12 @@
           "file": "PatEdPFE2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Joint and pain treatments"
     },
     {
       "id": "ped-tame-hip",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: TAME for hip pain",
       "size": "8.5 × 11 in, two-sided",
@@ -1824,11 +1848,12 @@
           "file": "PatEdTameHip2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Joint and pain treatments"
     },
     {
       "id": "ped-tame-shoulder",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: TAME for shoulder pain",
       "size": "8.5 × 11 in, two-sided",
@@ -1846,11 +1871,12 @@
           "file": "PatEdTameShoulder2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Joint and pain treatments"
     },
     {
       "id": "ped-tame-hand",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: TAME for hand pain",
       "size": "8.5 × 11 in, two-sided",
@@ -1868,11 +1894,12 @@
           "file": "PatEdTameHand2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Joint and pain treatments"
     },
     {
       "id": "ped-tame-back",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: TAME for lower back pain",
       "size": "8.5 × 11 in, two-sided",
@@ -1890,11 +1917,12 @@
           "file": "PatEdTameBack2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Joint and pain treatments"
     },
     {
       "id": "ped-tame-wrist",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: TAME for wrist pain",
       "size": "8.5 × 11 in, two-sided",
@@ -1912,11 +1940,12 @@
           "file": "PatEdTameWrist2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Joint and pain treatments"
     },
     {
       "id": "ped-tame-ankle",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: TAME for ankle pain",
       "size": "8.5 × 11 in, two-sided",
@@ -1934,11 +1963,12 @@
           "file": "PatEdTameAnkle2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Joint and pain treatments"
     },
     {
       "id": "ped-tame-elbow",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: TAME for elbow pain",
       "size": "8.5 × 11 in, two-sided",
@@ -1956,11 +1986,12 @@
           "file": "PatEdTameElbow2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Joint and pain treatments"
     },
     {
       "id": "ped-hae",
-      "group": "Patient guides",
+      "group": "Patient education",
       "facility": "both",
       "title": "Patient education: Hemorrhoidal artery embolization (HAE)",
       "size": "8.5 × 11 in, two-sided",
@@ -1978,7 +2009,8 @@
           "file": "PatEdHAE2.dc.html",
           "label": "Back"
         }
-      ]
+      ],
+      "topic": "Hemorrhoid treatment"
     },
     {
       "id": "newsletter-2026-11",
