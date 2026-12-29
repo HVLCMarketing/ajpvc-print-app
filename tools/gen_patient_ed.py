@@ -530,6 +530,9 @@ H.append(test('PatEdClotUS', 'dvt-ultrasound', 'Clot ultrasound', 'Blood clot (D
     ['Worsening swelling, pain or skin color change in the leg', 'Bleeding that will not stop while on a blood thinner'],
     ('Lowering clot risk', ['Move your legs often on long trips', 'Stay active after surgery as advised', 'Ask about compression stockings']), call_title='Call us right away for'))
 
+H[-1].update(visual=('wide', 'dvt-us-how.png', 'Three steps: an ultrasound probe examines the deep veins of the leg; a normal vein compresses fully under probe pressure; a vein that does not compress fully may contain a clot', 'How ultrasound checks for a DVT · Simplified illustration, not to scale'),
+    cond=dict(H[-1]['cond'], img=None), wide_w=660)
+
 H.append(test('PatEdVeinMapping', 'vein-mapping', 'Vein mapping', 'Vein mapping ultrasound', 'Tests',
     'Measuring your veins before a procedure', 'A painless ultrasound that shows the size and path of your veins.', VEIN_COND, diag_mapping,
     'Vein mapping uses ultrasound to measure the size, depth and path of your veins. A soft band (tourniquet) may be placed on the arm or leg to fill the veins so they are easier to measure. The technologist marks or records the measurements along the vein.',
