@@ -634,6 +634,8 @@ tame_wide('tame-shoulder', 'tame-shoulder-how.png', 'shoulder')
 tame_wide('tame-hip', 'tame-hip-how.png', 'hip')
 tame_wide('tame-hand', 'tame-hand-how.png', 'hand')
 tame_wide('tame-wrist', 'tame-wrist-how.png', 'wrist')
+tame_wide('tame-back', 'tame-back-how.png', 'lower back')
+tame_wide('tame-elbow', 'tame-elbow-how.png', 'elbow')
 
 # ---------------- pages ----------------
 def p1(h):
