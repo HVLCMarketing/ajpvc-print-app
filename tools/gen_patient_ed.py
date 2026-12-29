@@ -594,6 +594,10 @@ H.append(test('PatEdStress', 'stress-test', 'Stress test', 'Stress test and stre
     ['Chest pain or pressure after the test: call 911', 'Fainting or a racing heartbeat that does not settle'],
     ('Getting an accurate test', ['Exercise as long as you safely can', 'Tell staff about any symptoms', 'Follow medicine instructions exactly']), call_title='Get care right away for'))
 
+H[-1].update(visual=('wide', 'stress-test-how.png', 'Three steps: ECG electrodes record heart rhythm and a cuff checks blood pressure; you walk on a treadmill as the speed or incline gradually increases while your heart is monitored; your care team checks heart rate, rhythm, blood pressure and symptoms during recovery', 'Exercise stress test · Simplified illustration'),
+    cond=dict(HEART_COND, img=None), wide_w=560,
+    what_short='During a stress test, you walk on a treadmill while your heart rhythm, blood pressure and symptoms are monitored. In a stress echo, ultrasound pictures of the heart are taken before and right after exercise. If you cannot exercise, a medicine can make the heart work as if you were exercising. Our staff watches you closely the whole time and stops the test if needed.')
+
 H.append(test('PatEdEKG', 'ekg', 'EKG', 'Electrocardiogram (EKG)', 'Heart',
     'A quick recording of your heart\u2019s electrical activity', 'A painless test that takes only a few minutes in the office.', HEART_COND, diag_ekg,
     'An electrocardiogram records the electrical signal that starts each heartbeat. Small sticky pads (electrodes) are placed on your chest, arms and legs and connected to a machine for a few seconds while you lie still. No electricity is sent into your body.',
@@ -660,7 +664,7 @@ def p1(h):
     if h.get('visual') and h['visual'][0] == 'wide':
         _, im, alt, cap = h['visual']
         what = (f'<div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid {LINE}; padding-top: 12px">'
-                + H2(h.get('what_h') or f'What is {h["short"].split(" · ")[0]}?')
+                + H2(h.get('what_h') or ('How does the test work?' if h['kind'] == 'test' else f'What is {h["short"].split(" · ")[0]}?'))
                 + f'<img src="{B(im)}" alt="{alt}" style="width: {h.get('wide_w', 540)}px; max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 10px; border: 1px solid {LINE}">'
                 + f'<p style="margin: 0; font-size: 11px; color: {GRAY}; text-align: center">{cap}</p>'
                 + P(h.get('what_short') or h['what'], 13.5) + '</div>')
