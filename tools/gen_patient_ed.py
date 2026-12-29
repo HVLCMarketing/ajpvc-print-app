@@ -177,6 +177,10 @@ H.append(dict(file='PatEdArterialUS', key='arterial-ultrasound', short='Arterial
     call=['A foot or leg that becomes suddenly cold, pale, painful or numb', 'Sudden weakness, facial droop or trouble speaking: call 911'], call_title='Get care right away for',
     pic2=None, tips=('Good to know', ['No needles and no radiation', 'Safe to repeat over time', 'Results guide whether a procedure is needed'])))
 
+H[-1].update(visual=('wide', 'arterial-us-how.png', 'Three steps: a probe and gel are moved over the leg; the image shows the artery wall and blood-flow channel to identify plaque, narrowing or blockage; Doppler measures the speed and direction of blood flow', 'Arterial duplex ultrasound · Simplified illustration, not to scale'),
+    cond=dict(H[-1]['cond'], img=None), wide_w=580,
+    what_short='A trained technologist moves a small handheld probe over your skin with warm gel. Sound waves create pictures of the artery, and Doppler measures the speed and direction of blood flow. Areas where blood speeds up or slows down show where an artery may be narrowed or blocked.')
+
 H.append(dict(file='PatEdAngiogram', key='angiogram', short='Angiogram', name='Angiogram', group='Tests', kind='procedure', what_h='What is an angiogram?',
     h1='A detailed map of your arteries', sub='An X-ray test with contrast dye that shows exactly where an artery is narrowed or blocked.',
     cond=dict(h='Why map the arteries?', p='When symptoms and other tests suggest a narrowed or blocked artery, an angiogram shows its exact location and length. That detail helps your physician decide on treatment. It is often used for:',
