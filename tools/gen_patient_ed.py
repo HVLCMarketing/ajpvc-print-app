@@ -257,6 +257,11 @@ def vein(h, **over):
 
 VH = {h['key']: h for h in V.H}
 H.append(vein(VH['rfa']))
+H[-1].update(visual=('wide', 'rfa-how.png', 'Three steps: ultrasound guides the RFA catheter and local anesthetic numbs the area around the vein; controlled radiofrequency heat shrinks the vein wall as the catheter is withdrawn in stages; the closed vein is bypassed as blood flows through a nearby healthy vein', 'How RFA works · Simplified illustration, not to scale'),
+    cond=dict(H[-1]['cond'], img=None), wide_w=580, what_h='What is RFA?',
+    what_short='Guided by ultrasound, a vein specialist places a thin catheter into the faulty vein through a small needle entry, and numbing medicine is placed along the vein. The catheter tip delivers controlled heat that seals the vein as it is slowly pulled back. Blood then flows through nearby healthy veins, and the closed vein is gradually absorbed. RFA is usually used for the larger leaking veins under the skin (the saphenous veins).',
+    fit=('Is it right for me?', 'Treatment may be an option if you have symptoms like these and an ultrasound shows a leaking vein. Your specialist will recommend the approach that fits your veins and your goals.'),
+    box=('Your visit starts with an ultrasound', 'A painless duplex ultrasound shows which veins are leaking. Many plans require documented symptoms and a trial of compression stockings first; our team checks your coverage.'))
 H.append(vein(VH['venaseal']))
 H[-1].update(visual=('wide', 'venaseal-how.png', 'Three steps: ultrasound guides a thin catheter into the affected vein; small amounts of medical adhesive and gentle pressure bring the vein walls together; the sealed vein closes and blood flows through a nearby healthy vein', 'How VenaSeal works · Simplified illustration, not to scale'),
     cond=dict(H[-1]['cond'], img=None), wide_w=590, sub='A non-heat treatment that closes the faulty vein with medical adhesive.',
