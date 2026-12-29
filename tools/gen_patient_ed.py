@@ -154,6 +154,10 @@ H.append(dict(file='PatEdABI', key='abi', short='ABI test', name='Ankle-brachial
     call=['A foot or leg that becomes suddenly cold, pale, painful or numb', 'A foot sore with spreading redness, fever or drainage'], call_title='Get care right away for',
     pic2=None, tips=('Understanding your number', ['1.00 to 1.40: usually normal', '0.91 to 0.99: borderline', '0.90 or lower: suggests PAD', 'Above 1.40: stiff arteries; other tests needed'])))
 
+H[-1].update(visual=('wide', 'abi-how.png', 'Three steps: blood pressure is measured in both arms while you rest flat; ankle pressures are measured using cuffs and a Doppler probe; the ankle systolic pressure divided by the arm systolic pressure gives the ABI, calculated separately for each leg', 'Ankle-brachial index · Simplified illustration'),
+    cond=dict(H[-1]['cond'], img=None), wide_w=560,
+    what_short='You rest lying down while blood pressure cuffs are placed on both arms and ankles, and a small handheld Doppler probe listens to the blood flow. The ankle pressure is divided by the arm pressure to give a separate ABI for each leg. In general, 0.90 or lower suggests PAD. Some people also have an exercise ABI, repeated after a short treadmill walk.')
+
 H.append(dict(file='PatEdArterialUS', key='arterial-ultrasound', short='Arterial ultrasound', name='Arterial ultrasound (duplex)', group='Tests', kind='test',
     h1='Seeing how blood flows through your arteries', sub='A painless ultrasound that shows narrowing or blockage, with no needles or radiation.',
     cond=dict(h='What does it look for?', p='Arteries carry oxygen-rich blood from the heart to the body. Plaque can narrow them and slow blood flow. A duplex ultrasound shows both the artery itself and how fast blood moves through it, so your provider can see where flow is reduced. It can be used to check:',
