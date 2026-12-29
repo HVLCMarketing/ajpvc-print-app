@@ -518,6 +518,11 @@ H.append(test('PatEdVeinMapping', 'vein-mapping', 'Vein mapping', 'Vein mapping 
     US_AFTER, ['You can go back to your normal day.', 'Keep your planning appointment with your surgeon.', 'Protect the mapped arm from blood draws if dialysis access is planned.'], US_FEEL + ['Tightness from the band while it is on'], US_RARE,
     VASC_TEST_SIDE_CALL, ('What the results guide', ['Which vein is best to use', 'Where the surgeon will work', 'Whether another test is needed'])))
 
+H[-1].update(visual=('wide', 'vein-mapping-how.png', 'Three steps: an ultrasound probe locates the veins beneath the skin; vein diameter and depth are measured along its course; the vein map of the arm or leg helps plan dialysis access or bypass surgery', 'Vein mapping · Simplified illustration, not to scale'),
+    what_h='How does the test work?', cond=dict(VEIN_COND, img=None), wide_w=560,
+    what_short='Ultrasound is used to find your veins and measure their size, depth and path. A soft band may be placed on the arm or leg to fill the veins so they are easier to measure. The map is used to plan a dialysis access (fistula or graft) or a bypass that uses one of your own veins.',
+    fit=('Why might I need this test?', 'Your surgeon or specialist orders vein mapping when they need to know which vein is large and healthy enough to use for a procedure.'))
+
 H.append(test('PatEdSPP', 'spp', 'Skin perfusion pressure', 'Skin perfusion pressure (SPP)', 'Tests',
     'Measuring how well blood reaches your skin', 'A painless test that helps show whether a wound has enough blood flow to heal.',
     dict(h='Why measure skin blood flow?', p='A wound on the foot or leg needs blood flow to heal. Skin perfusion pressure measures how much blood reaches the skin near a wound, especially in people whose arteries are too stiff for an accurate ABI. It may be ordered for:',
