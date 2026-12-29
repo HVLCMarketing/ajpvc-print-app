@@ -584,6 +584,10 @@ H.append(test('PatEdAortaUS', 'aorta-renal-ultrasound', 'Aorta & kidney artery u
     ['Sudden severe pain in the abdomen, back or side: call 911', 'Fainting or feeling faint with abdominal or back pain: call 911'],
     ('Good to know', ['No needles and no radiation', 'Screening can find an aneurysm before it causes problems', 'Results guide how often to recheck'])))
 
+H[-1].update(visual=('wide', 'aorta-us-how.png', 'Three steps: an ultrasound probe on the abdomen views the blood vessels; the scan measures the diameter of the abdominal aorta and checks for enlargement; Doppler evaluates blood flow in the renal arteries to the kidneys and helps identify narrowing', 'Aortic and renal artery ultrasound · Simplified illustration, not to scale'),
+    cond=dict(ART_COND, img=None), wide_w=560,
+    what_short='You lie on your back while a technologist moves a probe with gel over your abdomen. The test measures the width of the aorta to look for an aneurysm, a weak, bulging area, and checks blood flow in the arteries to the kidneys, where narrowing can cause hard-to-control high blood pressure.')
+
 H.append(test('PatEdEcho', 'echocardiogram', 'Echocardiogram', 'Echocardiogram (echo)', 'Heart',
     'Seeing your heart pump, chamber by chamber', 'A painless ultrasound of the heart that shows its size, pumping strength and valves.', HEART_COND, diag_echo,
     'An echocardiogram uses ultrasound to make moving pictures of your heart. A technologist places a probe with gel on your chest and takes views from several angles. The images show how strongly the heart pumps, the size of each chamber, and how well the valves open and close.',
