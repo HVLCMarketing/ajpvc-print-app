@@ -230,6 +230,9 @@ H.append(dict(file='PatEdAtherectomy', key='atherectomy', short='Atherectomy', n
     side=CATH_SIDE + ['Mild leg soreness'], rare='Rare risks include bleeding or injury at the puncture, damage to the artery wall, small pieces of plaque traveling downstream, a reaction to contrast dye, and re-narrowing over time.', call=CATH_CALL,
     pic2=None, tips=('Keeping arteries open', ['Walk most days', 'Take antiplatelet and statin medicines', 'Do not smoke', 'Keep every follow-up visit'])))
 
+H[-1].update(visual=('wide', 'atherectomy-how.png', 'Three steps: plaque buildup narrows the artery and limits blood flow; a specialized catheter with an atherectomy device removes or reduces the plaque; a wider channel can help improve blood flow', 'How atherectomy works · Simplified illustration, not to scale · Individual results vary'),
+    cond=dict(H[-1]['cond'], img=None), wide_w=640)
+
 H.append(dict(file='PatEdWoundCare', key='wound-care', short='Foot wound care', name='Foot wound care', group='Arteries', kind='procedure', what_h='How we treat foot wounds',
     h1='Helping a stubborn foot wound heal', sub='A team approach that treats the wound and the circulation problem behind it.',
     cond=dict(h='Why do some foot wounds not heal?', p='Healing needs good blood flow, oxygen and protection from pressure and infection. Poor circulation from artery disease, leaking veins, diabetes and nerve damage can all keep a wound from closing. Warning signs include:',
