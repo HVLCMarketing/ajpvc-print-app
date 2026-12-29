@@ -288,6 +288,12 @@ H.append(vein(dict(file='VeinEdPhlebectomy', key='phlebectomy', short='Phlebecto
     rare='Rare risks include infection, bleeding, nerve irritation, small scars and a blood clot.'),
     what_h='What is phlebectomy?', tips=('Getting the best result', ['Small marks fade over weeks to months', 'Wear compression as directed', 'Treating the feeding vein helps results last'])))
 
+H[-1].update(visual=('wide', 'phlebectomy-how.png', 'Three steps: local anesthetic numbs the area and tiny skin openings are made; a small hook removes the bulging vein in sections through these openings; small dressings and a compression wrap support recovery, and stitches are usually not needed', 'Ambulatory phlebectomy · Simplified illustration, not to scale'),
+    cond=dict(H[-1]['cond'], img=None), wide_w=580,
+    what_short='The specialist marks the bulging veins while you stand, then numbs the skin. Through tiny openings a few millimeters long, a small hook gently removes sections of the vein. Stitches are usually not needed. Phlebectomy is often done after, or along with, a procedure that closes the leaking deeper vein feeding the bulging veins.',
+    fit=('Is it right for me?', 'Phlebectomy may be an option for bulging varicose veins close to the skin surface. Your specialist will recommend the approach that fits your veins and your goals.'),
+    box=('Your visit starts with an ultrasound', 'A painless duplex ultrasound shows which veins are leaking. Many plans require documented symptoms and a trial of compression stockings first; our team checks your coverage.'))
+
 # ---------------- embolization ----------------
 H.append(dict(file='PatEdGAE', key='gae', short='GAE', name='Genicular artery embolization (GAE)', group='Joint pain', kind='procedure',
     h1='Easing knee arthritis pain without replacing the joint', sub='A minimally invasive procedure that targets inflamed blood vessels around the knee.',
