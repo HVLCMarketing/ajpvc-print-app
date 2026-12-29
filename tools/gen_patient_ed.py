@@ -480,6 +480,12 @@ H.append(test('PatEdVenousUS', 'venous-ultrasound', 'Venous ultrasound', 'Venous
     US_AFTER, ['You can drive and return to your normal day.', 'Keep wearing compression stockings if they were prescribed.', 'Walk most days to help circulation.'], US_FEEL + ['Brief pressure when the calf is squeezed'], US_RARE,
     VASC_TEST_SIDE_CALL, ('What the results guide', ['Which veins leak and how much', 'Whether treatment may help', 'Which procedure fits your veins'])))
 
+H[-1].update(visual=('wide', 'venous-us-how.png', 'Three steps: an ultrasound probe on the leg shows the veins and blood flow; a brief calf squeeze and release tests flow direction; a valve that does not close fully lets blood flow backward toward the foot', 'Venous ultrasound · Simplified illustration, not to scale'),
+    what_h='How does the test work?', cond=dict(VEIN_COND, img=None), wide_w=640,
+    what_short='A technologist moves a small probe with warm gel along your leg. To test the valves, they briefly squeeze and release your calf while watching the blood flow. When a valve is weak, blood flows backward for longer than it should, called reflux. The test is usually done standing or with your legs lower than your heart.',
+    fit=('Why might I need this test?', 'Your provider may order it for aching, swelling, varicose veins, skin changes or a sore near the ankle. Most insurance plans require it before vein treatment.'),
+    box=('Plan for about an hour', 'Both legs are often checked, and you may stand for part of the test. Tell the technologist if you feel lightheaded; you can sit or lie down at any time.'))
+
 H.append(test('PatEdClotUS', 'dvt-ultrasound', 'Clot ultrasound', 'Blood clot (DVT) ultrasound', 'Tests',
     'Checking quickly for a blood clot in the leg', 'A same-day ultrasound, available for most insurance plans, when a clot is suspected.',
     dict(h='What is a DVT?', p='A deep vein thrombosis (DVT) is a blood clot in a deep vein, usually in the leg. It needs prompt treatment, because part of a clot can break loose and travel to the lungs. Signs of a DVT include:',
@@ -628,7 +634,7 @@ def p1(h):
         _, im, alt, cap = h['visual']
         what = (f'<div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid {LINE}; padding-top: 12px">'
                 + H2(h.get('what_h') or f'What is {h["short"]}?')
-                + f'<img src="{B(im)}" alt="{alt}" style="width: 540px; max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 10px; border: 1px solid {LINE}">'
+                + f'<img src="{B(im)}" alt="{alt}" style="width: {h.get('wide_w', 540)}px; max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 10px; border: 1px solid {LINE}">'
                 + f'<p style="margin: 0; font-size: 11px; color: {GRAY}; text-align: center">{cap}</p>'
                 + P(h.get('what_short') or h['what'], 13.5) + '</div>')
     else:
