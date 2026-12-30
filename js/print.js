@@ -38,12 +38,16 @@
   // print options: back sides turned 180° for two-sided printers that flip on the long edge,
   // and a 1/8 in bleed on every side for print shops
   const landscape = wIn > hIn, twoSided = piece.pages.length === 2 || piece.duplex;
-  const opts = { flip: !!(piece.duplex && landscape), bleed: false, marks: false, shop: false, booklet: !!piece.booklet };
+  // letter-size pieces can print on A4 (scaled to fit, centered); on by default for Amerix
+  const isLetter = (wIn === 8.5 && hIn === 11) || (wIn === 11 && hIn === 8.5);
+  let facPick = ''; try { facPick = localStorage.getItem('ajpvc.facility.v1') || ''; } catch (e) {}
+  const opts = { flip: !!(piece.duplex && landscape), bleed: false, marks: false, shop: false, booklet: !!piece.booklet, a4: isLetter && facPick === 'amerix' };
   const BLEED = 0.125;
   const optBox = document.getElementById('printOpts');
   optBox.innerHTML =
     (twoSided && landscape ? `<label class="opt"><input type="checkbox" id="optFlip" ${opts.flip ? 'checked' : ''}> Turn back side for two-sided printing</label>` : '') +
     (piece.booklet ? `<label class="opt" title="Two pages side by side on each 11 × 17 sheet, in the order that folds and staples into a booklet"><input type="checkbox" id="optBooklet" checked> Booklet: 2 pages per 11 × 17 sheet, two-sided (flip on short edge), fold and staple in the middle</label>` : '') +
+    (isLetter ? `<label class="opt" title="Prints the letter-size design on A4 paper, scaled slightly to fit"><input type="checkbox" id="optA4" ${opts.a4 ? 'checked' : ''}> A4 paper</label>` : '') +
     `<label class="opt"><input type="checkbox" id="optBleed"> Add 1/8 in bleed (print shop)</label>` +
     `<label class="opt" title="Office printers cannot print to the paper edge. This prints the piece bigger than the paper size with trim marks, so you can cut it to a full-color edge."><input type="checkbox" id="optMarks"> Edge-to-edge on an office printer: bleed + trim marks on larger paper (11 × 17 for letter-size pieces)</label>`;
   if (piece.group === 'Waiting room art' || piece.kind === 'file') document.getElementById('printShopBtn').hidden = true;
@@ -65,7 +69,13 @@
       else if (Hh <= 16 && W <= 10) { PW = 11; PH = 17; }
       else { PW = W + 1.5; PH = Hh + 1.5; }
     }
-    const ox = ox0 !== null ? ox0 : (PW - W) / 2, oy = ox0 !== null ? ox0 : (PH - Hh) / 2;
+    // A4: the sheet is A4 and the piece is scaled down a little to fit inside it
+    let k = 1;
+    if (opts.a4 && !opts.shop && !opts.marks) {
+      const a4w = landscape ? 297 / 25.4 : 210 / 25.4, a4h = landscape ? 210 / 25.4 : 297 / 25.4;
+      k = Math.min(a4w / W, a4h / Hh); PW = a4w; PH = a4h; ox0 = null;
+    }
+    const ox = ox0 !== null ? ox0 : (PW - W * k) / 2, oy = ox0 !== null ? ox0 : (PH - Hh * k) / 2;
     document.getElementById('pageSize').textContent = `@page { size: ${PW}in ${PH}in; margin: 0; }`;
     const L = ox + b, R = ox + W - b, T = oy + b, B = oy + Hh - b, off = b + 0.0625, len = 0.25;
     const ln = (x, y, w, h) => `<div style="position:absolute;left:${x}in;top:${y}in;width:${w}in;height:${h}in;background:#000"></div>`;
@@ -85,7 +95,7 @@
       const ring = `path(evenodd, 'M0 0H${wp}V${hp}H0Z M${bp} ${bp}H${wp - bp}V${hp - bp}H${bp}Z')`;
       const under = b ? `<div aria-hidden="true" style="position:absolute;left:0;top:0;width:${wp}px;height:${hp}px;clip-path:${ring}"><div class="sheet" style="width:${pg.w}px;height:${pg.h}px;transform:scale(${wp / pg.w}, ${hp / pg.h})">${html}</div></div>` : '';
       return `<div class="print-sheet" style="width:${PW}in;height:${PH}in"><div class="sheet-turn" style="position:absolute;inset:0;${turn}">${markHtml}` +
-        `<div style="position:absolute;left:${ox}in;top:${oy}in;width:${W}in;height:${Hh}in;overflow:hidden">${under}` +
+        `<div style="position:absolute;left:${ox}in;top:${oy}in;width:${W}in;height:${Hh}in;overflow:hidden;transform-origin:0 0;transform:scale(${k})">${under}` +
         `<div class="sheet" style="width:${pg.w}px;height:${pg.h}px;transform:translate(${b}in, ${b}in) scale(${sc})">${html}</div></div></div></div>`;
     }).join('');
   }
@@ -123,6 +133,7 @@
     if (e.target.id === 'optBleed') opts.bleed = e.target.checked;
     if (e.target.id === 'optMarks') opts.marks = e.target.checked;
     if (e.target.id === 'optBooklet') opts.booklet = e.target.checked;
+    if (e.target.id === 'optA4') opts.a4 = e.target.checked;
     sheets();
   });
 

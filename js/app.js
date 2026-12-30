@@ -273,7 +273,9 @@
   // facility switcher: AJPVC and HVLC each get their own set of pieces (?facility=hvlc in the URL, or remembered per browser)
   const FACILITIES = {
     ajpvc: { name: 'Advanced Joint Pain & Vascular Center', short: 'AJPVC', logo: 'assets/logo-long-transparent.png' },
-    hvlc: { name: 'Heart Vascular & Leg Center', short: 'HVLC', logo: 'assets/logo-hvlc.png' }
+    hvlc: { name: 'Heart Vascular & Leg Center', short: 'HVLC', logo: 'assets/logo-hvlc.png' },
+    // Amerix gets the AJPVC set, co-branded with its own logo
+    amerix: { name: 'Amerix Super Specialty Hospital', short: 'Amerix', logo: 'assets/logo-long-transparent.png', pieces: 'ajpvc', cobrand: true }
   };
   const GROUP_ORDER = ['Marketing materials', 'Folders', 'Patient guides', 'Newsletters', 'Posters', 'Waiting room art', 'Referral materials'];
   const gIdx = (g) => { const i = GROUP_ORDER.indexOf(g); return i < 0 ? 99 : i; };
@@ -300,6 +302,7 @@
   let facility = params.get('facility') || read(FAC_KEY) || facOf(params.get('piece'));
   if (!FACILITIES[facility]) facility = 'ajpvc';
   const facSel = $('#facility'), filterSel = $('#pieceFilter');
+  const baseFac = () => FACILITIES[facility].pieces || facility;   // whose set of pieces this facility uses
 
   function syncUrl() {
     const u = new URL(location.href);
@@ -314,24 +317,24 @@
     $('#facilityLogo').src = f.logo; $('#facilityLogo').alt = f.name;
     document.title = f.short + ' Print Materials';
     document.body.dataset.facility = facility;
-    const forFac = (p) => p.facility === facility || p.facility === 'both';
+    const forFac = (p) => p.facility === baseFac() || p.facility === 'both';
     const mine = T.filter((p) => forFac(p) && p.kind !== 'card' && p.kind !== 'web' && p.group !== 'Events' && p.group !== 'Patient education').sort(byGroup);
     const groups = [...new Set(mine.map((p) => p.group))];
     filterSel.innerHTML = '<option value="all">All pieces</option>' + groups.map((g) => `<optgroup label="${A.esc(g)}">` +
       mine.filter((p) => p.group === g).map((p) => `<option value="${p.id}">${A.esc(p.title)}</option>`).join('') + '</optgroup>').join('') +
       groups.map((g) => `<option value="group:${A.esc(g)}">All ${A.esc(g.toLowerCase())}</option>`).join('') +
-      (BUNDLES.filter((x) => x.facility === facility).length ? '<optgroup label="Bundles">' + BUNDLES.filter((x) => x.facility === facility).map((x) => `<option value="${x.id}">${A.esc(x.title)}</option>`).join('') + '</optgroup>' : '');
-    if (!mine.some((p) => p.id === pieceFilter || 'group:' + p.group === pieceFilter) && !(bundleOf(pieceFilter) && bundleOf(pieceFilter).facility === facility)) pieceFilter = 'all';
+      (BUNDLES.filter((x) => x.facility === baseFac()).length ? '<optgroup label="Bundles">' + BUNDLES.filter((x) => x.facility === baseFac()).map((x) => `<option value="${x.id}">${A.esc(x.title)}</option>`).join('') + '</optgroup>' : '');
+    if (!mine.some((p) => p.id === pieceFilter || 'group:' + p.group === pieceFilter) && !(bundleOf(pieceFilter) && bundleOf(pieceFilter).facility === baseFac())) pieceFilter = 'all';
     filterSel.value = pieceFilter;
     // order form: only this facility's items; clear the others so they aren't ordered by mistake
     $$('#qtyGrid [data-facility]').forEach((l) => {
-      const on = l.dataset.facility === facility || l.dataset.facility === 'both';
+      const on = l.dataset.facility === baseFac() || l.dataset.facility === 'both';
       l.hidden = !on;
       if (!on) l.querySelector('input').value = 0;
     });
     if ($('#qtyGrid').dataset.built) { syncOrderGroups(); renderOrderThumbs(); }
     $$('.tab[data-only]').forEach((t) => {
-      t.hidden = t.dataset.only !== facility;
+      t.hidden = t.dataset.only !== baseFac();
       if (t.hidden && t.classList.contains('is-active')) $('.tab[data-tab="materials"]').click();
     });
     $('#orderFacility').value = f.name;
@@ -353,7 +356,7 @@
     const loc = active();
     const host = $('#pieces');
     const bundle = bundleOf(pieceFilter);
-    const shown = bundle ? bundle.items.map((it) => T.find((p) => p.id === it.id)).filter(Boolean) : T.filter((p) => p.kind !== 'card' && p.kind !== 'web' && p.group !== 'Events' && p.group !== 'Patient education' && (p.facility === facility || p.facility === 'both') && (pieceFilter === 'all' || p.id === pieceFilter || 'group:' + p.group === pieceFilter)).sort(byGroup);
+    const shown = bundle ? bundle.items.map((it) => T.find((p) => p.id === it.id)).filter(Boolean) : T.filter((p) => p.kind !== 'card' && p.kind !== 'web' && p.group !== 'Events' && p.group !== 'Patient education' && (p.facility === baseFac() || p.facility === 'both') && (pieceFilter === 'all' || p.id === pieceFilter || 'group:' + p.group === pieceFilter)).sort(byGroup);
     let lastGroup = null;
     const bundleHead = bundle ? (() => {
       const rows = bundle.items.map((it, i) => {
@@ -496,7 +499,7 @@
   }
   function evGallery() {
     const ev = curEv(), extra = A.eventValues(ev), loc = active();
-    const shown = T.filter((p) => p.group === 'Events' && (p.facility === facility || p.facility === 'both'));
+    const shown = T.filter((p) => p.group === 'Events' && (p.facility === baseFac() || p.facility === 'both'));
     $('#evPieces').innerHTML = shown.map((p) => {
       const pages = p.pages.map((pg) => ({ ...pg, filled: A.fill(pg.html, loc, p.event ? extra : null) }));
       const n = pages.reduce((t, pg) => t + A.countPlaceholders(pg.filled), 0);
@@ -550,7 +553,7 @@
   const MAIN_OFFICE = { id: 'main', locationName: 'Bakersfield (Main)', street: '5020 Commerce Drive', city: 'Bakersfield', state: 'CA', zip: '93309' };
   let card = {};
   try { card = JSON.parse(localStorage.getItem(CARD_KEY)) || {}; } catch (e) {}
-  const cardPiece = () => T.find((p) => p.id === 'card-' + facility);
+  const cardPiece = () => T.find((p) => p.id === 'card-' + baseFac());
   const offices = () => [MAIN_OFFICE, ...locations.filter((l) => l.street)];
   function saveCard() {
     const o = offices().find((x) => x.id === card.officeId) || MAIN_OFFICE;
@@ -748,7 +751,7 @@ ${body}
     'slick-corrections': 'One-page referral sheet for correctional health teams.',
     'referral-form': 'Two-sided physician order form for referrals.'
   };
-  const pieceFor = (key) => T.find((p) => p.id === (key === 'card' ? 'card-' + facility : key));
+  const pieceFor = (key) => T.find((p) => p.id === (key === 'card' ? 'card-' + baseFac() : key));
   // turn the plain quantity list into cards with a preview, a description and the quantity box
   function buildOrderCatalog() {
     const grid = $('#qtyGrid'); if (grid.dataset.built) return;
