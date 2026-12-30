@@ -84,7 +84,9 @@
       // the photo circle is left off a card that has no photo
       if (!v.CARD_PHOTO) html = html.replace(/<div data-photo[^>]*>\{\{CARD_PHOTO\}\}<\/div>/g, '');
     }
+    const hidden = new Set(loc && loc.hideHours ? ['HOURS'] : []);
     let out = html.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => {
+      if (hidden.has(k)) return '';
       if (k === 'CARD_PHOTO' && v.CARD_PHOTO && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v.CARD_PHOTO)) {
         return `<img src="${v.CARD_PHOTO}" alt="Photo of ${esc(v.CARD_NAME || 'the card holder')}" style="width:100%;height:100%;object-fit:cover;display:block">`;
       }
@@ -101,7 +103,7 @@
       if (k in SHARED_KEYS) return esc(v[k]);
       return v[k] ? esc(v[k]) : `<mark class="ph">${LABELS[k] || '[' + k + ']'}</mark>`;
     });
-    out = dropRemoved(out, v);
+    out = dropRemoved(out, v, hidden);
     if (loc && loc.map) out = out.replace('class="map-slot"', 'class="map-slot has-map"');
     // highlight placeholders that are fixed in the design itself
     out = out.replace(/>([^<]*)</g, (m, t) => '>' + t.replace(PH, (s) => `<mark class="ph">${s}</mark>`) + '<');
@@ -109,8 +111,8 @@
   }
 
   // a shared contact line left blank is taken out, with its label, and any separator it leaves behind
-  function dropRemoved(html, v) {
-    const gone = Object.keys(SHARED_KEYS).filter((K) => !v[K]);
+  function dropRemoved(html, v, hidden) {
+    const gone = Object.keys(SHARED_KEYS).filter((K) => !v[K]).concat([...(hidden || [])]);
     if (!gone.length || !gone.some((K) => html.includes(`data-c="${K}"`)) || typeof document === 'undefined') return html;
     const tpl = document.createElement('template'); tpl.innerHTML = html;
     const touched = new Set();
@@ -124,7 +126,7 @@
       }
       const parent = el.parentNode;
       // a bare number or link inside a sentence takes the sentence with it; in a list it goes with its separator
-      if (parent && parent.nodeType === 1 && !/[A-Za-z]{3,}.*\s/.test(span.textContent.trim()) && !/^\s*[·•]/.test(span.textContent) &&
+      if (parent && parent.nodeType === 1 && /^(SPAN|B|STRONG|A|EM)$/.test(el.tagName) && !/[A-Za-z]{3,}.*\s/.test(span.textContent.trim()) && !/^\s*[·•]/.test(span.textContent) &&
           parent.textContent.replace(el.textContent, '').trim().length > 40) {
         const mark = '\u0001'; el.replaceWith(document.createTextNode(mark));
         const h = parent.innerHTML, i = h.indexOf(mark), before = h.slice(0, i), after = h.slice(i + 1);

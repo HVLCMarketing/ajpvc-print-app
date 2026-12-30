@@ -16,7 +16,7 @@
   let localOnly = [];          // locations found in this browser that aren't in the shared list
 
   const uid = () => 'loc-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  const blank = () => ({ id: uid(), locationName: 'New location', street: '', city: '', state: 'CA', zip: '', hours: '', phone: '', email: '', website: '', map: '', providerName: '', providerTitle: '', providerPhoto: '', openHouseDate: '', openHouseTime: '', talkDate: '', talkVenue: '' });
+  const blank = () => ({ id: uid(), locationName: 'New location', street: '', city: '', state: 'CA', zip: '', hours: '', hideHours: '', phone: '', email: '', website: '', map: '', providerName: '', providerTitle: '', providerPhoto: '', openHouseDate: '', openHouseTime: '', talkDate: '', talkVenue: '' });
   const active = () => locations.find((l) => l.id === activeId);
   const status = (msg, warn) => { const s = $('#saveState'); s.textContent = msg; s.classList.toggle('warn', !!warn); };
 
@@ -173,6 +173,7 @@
     const f = $('#locForm');
     ['locationName', 'street', 'city', 'state', 'zip', 'hours', 'phone', 'email', 'website', 'providerName', 'providerTitle', 'openHouseDate', 'openHouseTime', 'talkDate', 'talkVenue']
       .forEach((k) => { f.elements[k].value = loc[k] || ''; });
+    f.elements.hideHours.checked = !!loc.hideHours; f.elements.hours.disabled = !!loc.hideHours;
     showMap();
   }
 
@@ -183,8 +184,9 @@
 
   $('#locForm').addEventListener('input', (e) => {
     const loc = active();
-    if (!loc || !canEdit || !e.target.name || !(e.target.name in loc || ['phone', 'email', 'website'].includes(e.target.name))) return;
-    loc[e.target.name] = e.target.value;
+    if (!loc || !canEdit || !e.target.name || !(e.target.name in loc || ['phone', 'email', 'website', 'hideHours'].includes(e.target.name))) return;
+    loc[e.target.name] = e.target.type === 'checkbox' ? (e.target.checked ? '1' : '') : e.target.value;
+    if (e.target.name === 'hideHours') e.target.form.elements.hours.disabled = e.target.checked;
     queueSave(loc);
     if (e.target.name === 'locationName') refreshPicker();
     renderAll();

@@ -226,3 +226,4 @@ a.tab { text-decoration: none; display: inline-flex; align-items: center; }
 .ed-head{margin-top:6px}
 .ed-head{position:static;margin:10px 0 14px;padding-top:4px}
 .shared-head{margin:12px 0 2px;font-size:13px}
+.check-line{display:flex;align-items:center;gap:8px;font-weight:500;margin-top:-4px}.check-line input{width:auto;margin:0}

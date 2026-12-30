@@ -94,6 +94,8 @@ for piece in cfg['pieces']:
         body = contact_tokens(body, piece['id'])
         for a, b in list(piece.get('tokens', {}).items()) + list(cfg['tokens'].items()):
             body = body.replace(a, b)
+        # hours can be left off for a location: wrap them (with a weekday label) so they can be taken out
+        body = re.sub(r'((?:Mon–Fri |Lun–Vie )?)\{\{HOURS\}\}', r'<span data-c="HOURS">\1{{HOURS}}</span>', body)
         # design tweaks ({{accent}} etc.) take their default value from the artboard's data-props
         dp = re.search(r"data-props='([^']*)'", src)
         props = json.loads(dp.group(1)) if dp else {}
