@@ -54,9 +54,18 @@ SHARED = [('LINK_CONSULT', r'heartandleg\.com/first-consultation'), ('LINK_FIND'
 SHARED_RE = [(k, re.compile('(' + LABELS + ')(?:' + v + ')')) for k, v in SHARED]
 
 
-def contact_tokens(body):
+# coordinator placeholders on the referral slick sheets: filled in, cleared (removed) or left as [NAME] etc.
+COORD = {'slick-personal-injury': 'PI', 'slick-workers-comp': 'WC', 'slick-corrections': 'CH'}
+COORD_RE = [('NAME', re.compile(r'((?: · )?[A-Za-z\' ]+Coordinator: )\[NAME\]')), ('PHONE', re.compile(r'((?: · )?Direct: )\[PHONE\]')), ('EMAIL', re.compile(r'((?: · )?)\[EMAIL\]'))]
+
+
+def contact_tokens(body, pid=''):
     def text(m):
         s = m.group(1)
+        if pid in COORD:
+            for f, rx in COORD_RE:
+                k = COORD[pid] + '_' + f
+                s = rx.sub(lambda mm: f'\x00span data-c="{k}"\x01' + mm.group(1) + '{{' + k + '}}\x00/span\x01', s)
         for k, rx in SHARED_RE:
             s = rx.sub(lambda mm: f'\x00span data-c="{k}"\x01' + mm.group(1) + '{{' + k + '}}\x00/span\x01', s)
         s = PHONE_P_RE.sub('{{PHONE_P}}', s)
@@ -82,7 +91,7 @@ for piece in cfg['pieces']:
         # the location map slot
         body = re.sub(r'<div style="([^"]*)">\[LOCATION MAP\]</div>',
                       r'<div class="map-slot" style="\1">{{MAP}}</div>', body)
-        body = contact_tokens(body)
+        body = contact_tokens(body, piece['id'])
         for a, b in list(piece.get('tokens', {}).items()) + list(cfg['tokens'].items()):
             body = body.replace(a, b)
         # design tweaks ({{accent}} etc.) take their default value from the artboard's data-props

@@ -225,3 +225,4 @@ a.tab { text-decoration: none; display: inline-flex; align-items: center; }
 .ed-meta .btn{align-self:flex-start}
 .ed-head{margin-top:6px}
 .ed-head{position:static;margin:10px 0 14px;padding-top:4px}
+.shared-head{margin:12px 0 2px;font-size:13px}

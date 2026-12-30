@@ -74,12 +74,16 @@
   /* ---------- shared contact details (same for every location) ---------- */
   const SHARED_FIELDS = [['fax', 'Referral fax'], ['direct', 'Provider direct / coordinator line'], ['liaison', 'Liaison line'],
     ['eventsEmail', 'Events email'], ['eventsPhone', 'Events phone'], ['linkConsult', '"Prepare for your visit" page'],
-    ['linkFind', '"Find a center" page'], ['linkTameHand', 'Hand TAME page'], ['linkTameBack', 'Back TAME page']];
-  $('#sharedFields').innerHTML = SHARED_FIELDS.map(([k, label]) =>
-    `<label>${A.esc(label)} <input name="s_${k}" data-shared="${k}" placeholder="Removed (blank)"></label>`).join('');
+    ['linkFind', '"Find a center" page'], ['linkTameHand', 'Hand TAME page'], ['linkTameBack', 'Back TAME page'],
+    ['-', 'Personal injury slick sheet: coordinator'], ['piName', 'Name'], ['piPhone', 'Direct line'], ['piEmail', 'Email'],
+    ['-', "Workers' comp slick sheet: coordinator"], ['wcName', 'Name'], ['wcPhone', 'Direct line'], ['wcEmail', 'Email'],
+    ['-', 'Correctional health slick sheet: coordinator'], ['chName', 'Name'], ['chPhone', 'Direct line'], ['chEmail', 'Email']];
+  $('#sharedFields').innerHTML = SHARED_FIELDS.map(([k, label]) => k === '-'
+    ? `<p class="shared-head"><b>${A.esc(label)}</b></p>`
+    : `<label>${A.esc(label)} <input name="s_${k}" data-shared="${k}" placeholder="Removed (blank)"></label>`).join('');
   function loadSharedForm() {
     const s = A.getSettings();
-    SHARED_FIELDS.forEach(([k]) => { $('#sharedFields').querySelector(`[data-shared="${k}"]`).value = s[k]; });
+    SHARED_FIELDS.filter(([k]) => k !== '-').forEach(([k]) => { $('#sharedFields').querySelector(`[data-shared="${k}"]`).value = s[k]; });
   }
   let sharedTimer = null;
   function saveShared(s) {
@@ -102,7 +106,7 @@
     const s = A.getSettings(); s[k] = e.target.value; saveShared(s);
   });
   $('#sharedReset').addEventListener('click', () => {
-    if (!canEdit || !confirm('Put back the original fax, direct lines, event contact and page links on every piece?')) return;
+    if (!canEdit || !confirm('Put back the original numbers, links and placeholders on every piece?')) return;
     saveShared({ ...A.SETTINGS_DEFAULTS }); loadSharedForm();
   });
   A.settingsReady.then(() => { loadSharedForm(); renderAll(); });

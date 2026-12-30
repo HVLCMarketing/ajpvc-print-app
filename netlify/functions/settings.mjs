@@ -7,7 +7,8 @@ import { getStore } from '@netlify/blobs';
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
-const FIELDS = ['fax', 'direct', 'liaison', 'eventsEmail', 'eventsPhone', 'linkConsult', 'linkFind', 'linkTameHand', 'linkTameBack'];
+const FIELDS = ['fax', 'direct', 'liaison', 'eventsEmail', 'eventsPhone', 'linkConsult', 'linkFind', 'linkTameHand', 'linkTameBack',
+  'piName', 'piPhone', 'piEmail', 'wcName', 'wcPhone', 'wcEmail', 'chName', 'chPhone', 'chEmail'];
 
 export default async (req) => {
   const store = getStore({ name: 'settings', consistency: 'strong' });

@@ -16,8 +16,10 @@
   // shared contact details: same for every location, edited once (Settings in the app); "" removes the line
   const SETTINGS_KEY = 'ajpvc.settings.v1';
   const DEFAULTS = { fax: '661-324-4600', direct: '661-459-9010', liaison: '661-440-7873', eventsEmail: 'marketing@heartandleg.com', eventsPhone: '661-699-8829',
-    linkConsult: 'heartandleg.com/first-consultation', linkFind: 'heartandleg.com/find-a-center', linkTameHand: 'heartandleg.com/tame-chronic-hand-pain', linkTameBack: 'heartandleg.com/tame-chronic-back-pain' };
-  const SHARED_KEYS = { FAX: 'fax', DIRECT: 'direct', LIAISON: 'liaison', EVENTS_EMAIL: 'eventsEmail', EVENTS_PHONE: 'eventsPhone', LINK_CONSULT: 'linkConsult', LINK_FIND: 'linkFind', LINK_TAME_HAND: 'linkTameHand', LINK_TAME_BACK: 'linkTameBack' };
+    linkConsult: 'heartandleg.com/first-consultation', linkFind: 'heartandleg.com/find-a-center', linkTameHand: 'heartandleg.com/tame-chronic-hand-pain', linkTameBack: 'heartandleg.com/tame-chronic-back-pain',
+    piName: '[NAME]', piPhone: '[PHONE]', piEmail: '[EMAIL]', wcName: '[NAME]', wcPhone: '[PHONE]', wcEmail: '[EMAIL]', chName: '[NAME]', chPhone: '[PHONE]', chEmail: '[EMAIL]' };
+  const SHARED_KEYS = { FAX: 'fax', DIRECT: 'direct', LIAISON: 'liaison', EVENTS_EMAIL: 'eventsEmail', EVENTS_PHONE: 'eventsPhone', LINK_CONSULT: 'linkConsult', LINK_FIND: 'linkFind', LINK_TAME_HAND: 'linkTameHand', LINK_TAME_BACK: 'linkTameBack',
+    PI_NAME: 'piName', PI_PHONE: 'piPhone', PI_EMAIL: 'piEmail', WC_NAME: 'wcName', WC_PHONE: 'wcPhone', WC_EMAIL: 'wcEmail', CH_NAME: 'chName', CH_PHONE: 'chPhone', CH_EMAIL: 'chEmail' };
   // the designs sometimes write a number as (661) 324-4600: that style stays until the number is changed
   ['FAX', 'DIRECT', 'LIAISON'].forEach((K) => { SHARED_KEYS[K + '_P'] = SHARED_KEYS[K]; });
   const paren = (v, def) => (v === def ? def.replace(/^(\d{3})-/, '($1) ') : v);
@@ -122,7 +124,7 @@
       }
       const parent = el.parentNode;
       // a bare number or link inside a sentence takes the sentence with it; in a list it goes with its separator
-      if (parent && parent.nodeType === 1 && !/[A-Za-z]{3,}.*\s/.test(span.textContent.trim()) &&
+      if (parent && parent.nodeType === 1 && !/[A-Za-z]{3,}.*\s/.test(span.textContent.trim()) && !/^\s*[·•]/.test(span.textContent) &&
           parent.textContent.replace(el.textContent, '').trim().length > 40) {
         const mark = '\u0001'; el.replaceWith(document.createTextNode(mark));
         const h = parent.innerHTML, i = h.indexOf(mark), before = h.slice(0, i), after = h.slice(i + 1);
