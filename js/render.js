@@ -41,6 +41,12 @@
     amerix: [{ from: 'assets/photo-hiking.jpg', to: 'assets/photo-walk-amerix.jpg', pos: '64% 42%',
       alt: { en: 'Smiling couple walking together on a misty park path', es: 'Pareja sonriente caminando junta por un sendero de un parque' } }]
   };
+  function hideForFacility(html) {
+    if (!html.includes('data-hide-for') || typeof document === 'undefined') return html;
+    const tpl = document.createElement('template'); tpl.innerHTML = html;
+    tpl.content.querySelectorAll('[data-hide-for]').forEach((el) => { if (el.dataset.hideFor.split(/\s+/).includes(facility)) el.remove(); });
+    return tpl.innerHTML;
+  }
   function swapPhotos(html) {
     (PHOTO_SWAPS[facility] || []).forEach((s) => {
       html = html.replace(new RegExp('<img([^>]*?)src="' + s.from.replace(/[.]/g, '\\.') + '"([^>]*)>', 'g'), (m, a, b) => {
@@ -128,7 +134,7 @@
       return v[k] ? esc(v[k]) : `<mark class="ph">${LABELS[k] || '[' + k + ']'}</mark>`;
     });
     out = dropRemoved(out, v, hidden);
-    out = swapPhotos(out);
+    out = swapPhotos(hideForFacility(out));
     if (loc && loc.map) out = out.replace('class="map-slot"', 'class="map-slot has-map"');
     // highlight placeholders that are fixed in the design itself
     out = out.replace(/>([^<]*)</g, (m, t) => '>' + t.replace(PH, (s) => `<mark class="ph">${s}</mark>`) + '<');

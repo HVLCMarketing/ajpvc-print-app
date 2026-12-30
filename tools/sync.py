@@ -94,6 +94,8 @@ for piece in cfg['pieces']:
         body = contact_tokens(body, piece['id'])
         for a, b in list(piece.get('tokens', {}).items()) + list(cfg['tokens'].items()):
             body = body.replace(a, b)
+        # lines some facilities leave off (Amerix has no liaison)
+        body = body.replace('<p style="margin: 0; flex: 1; font-size: 19px; line-height: 1.5; color: #D9E1F2">Physician and liaison cards.', '<p data-hide-for="amerix" style="margin: 0; flex: 1; font-size: 19px; line-height: 1.5; color: #D9E1F2">Physician and liaison cards.')
         # hours can be left off for a location: wrap them (with a weekday label) so they can be taken out
         body = re.sub(r'((?:Mon–Fri |Lun–Vie )?)\{\{HOURS\}\}', r'<span data-c="HOURS">\1{{HOURS}}</span>', body)
         # design tweaks ({{accent}} etc.) take their default value from the artboard's data-props
