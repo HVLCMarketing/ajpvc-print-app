@@ -107,7 +107,7 @@
   });
   $('#sharedReset').addEventListener('click', () => {
     if (!canEdit || !confirm('Put back the original numbers, links and placeholders on every piece?')) return;
-    saveShared({ ...A.SETTINGS_DEFAULTS }); loadSharedForm();
+    saveShared({ ...A.SETTINGS_DEFAULTS, amerixHide: A.getSettings().amerixHide }); loadSharedForm();
   });
   A.settingsReady.then(() => { loadSharedForm(); renderAll(); });
   loadSharedForm();
@@ -118,6 +118,7 @@
     $('#editFields').disabled = !on;
     $('#newLoc').disabled = !on;
     renderLockBar();
+    if (typeof facility !== 'undefined' && $('#facPickList')) try { renderFacPick(); } catch (e) {}
     if (on && !locations.length && !localOnly.length) addLocation();
   }
   function lock() { passcode = ''; try { localStorage.removeItem(PASS_KEY); } catch (e) {} setEditable(!shared); }
@@ -303,6 +304,9 @@
   if (!FACILITIES[facility]) facility = 'ajpvc';
   const facSel = $('#facility'), filterSel = $('#pieceFilter');
   const baseFac = () => FACILITIES[facility].pieces || facility;   // whose set of pieces this facility uses
+  // a facility that borrows another's set (Amerix) can switch pieces off; the list is shared (Settings, same passcode)
+  const hiddenSet = () => new Set(FACILITIES[facility].pieces ? (A.getSettings()[facility + 'Hide'] || '').split(',').filter(Boolean) : []);
+  const offFor = (p) => hiddenSet().has(p.id);
 
   function syncUrl() {
     const u = new URL(location.href);
@@ -318,7 +322,7 @@
     document.title = f.short + ' Print Materials';
     document.body.dataset.facility = facility;
     A.setFacility(facility); write(FAC_KEY, facility);   // pictures that differ by facility, and the print page follows the same pick
-    const forFac = (p) => p.facility === baseFac() || p.facility === 'both';
+    const forFac = (p) => (p.facility === baseFac() || p.facility === 'both') && !offFor(p);
     const mine = T.filter((p) => forFac(p) && p.kind !== 'card' && p.kind !== 'web' && p.group !== 'Events' && p.group !== 'Patient education').sort(byGroup);
     const groups = [...new Set(mine.map((p) => p.group))];
     filterSel.innerHTML = '<option value="all">All pieces</option>' + groups.map((g) => `<optgroup label="${A.esc(g)}">` +
@@ -329,7 +333,7 @@
     filterSel.value = pieceFilter;
     // order form: only this facility's items; clear the others so they aren't ordered by mistake
     $$('#qtyGrid [data-facility]').forEach((l) => {
-      const on = l.dataset.facility === baseFac() || l.dataset.facility === 'both';
+      const on = (l.dataset.facility === baseFac() || l.dataset.facility === 'both') && !hiddenSet().has(l.dataset.piece);
       l.hidden = !on;
       if (!on) l.querySelector('input').value = 0;
     });
@@ -339,8 +343,44 @@
       if (t.hidden && t.classList.contains('is-active')) $('.tab[data-tab="materials"]').click();
     });
     $('#orderFacility').value = f.name;
+    renderFacPick();
     syncUrl();
   }
+
+  // "Choose materials" list for a co-branded facility: tick what it shows (gallery, events, patient education, order form)
+  function renderFacPick() {
+    const f = FACILITIES[facility], box = $('#facPick');
+    box.hidden = !f.pieces; if (!f.pieces) return;
+    $('#facPickTitle').textContent = 'Choose ' + f.short + ' materials';
+    const off = hiddenSet();
+    const all = T.filter((p) => (p.facility === f.pieces || p.facility === 'both') && p.kind !== 'web' && !(p.group === 'Patient education' && p.lang === 'es')).sort(byGroup);
+    const groups = [...new Set(all.map((p) => p.kind === 'card' ? 'Business cards' : p.group))];
+    const open = new Set($$('#facPickList details[open] [data-group]').map((i) => i.dataset.group));
+    $('#facPickList').innerHTML = groups.map((g) => {
+      const items = all.filter((p) => (p.kind === 'card' ? 'Business cards' : p.group) === g);
+      const on = items.filter((p) => !off.has(p.id)).length;
+      return `<details class="fac-group"><summary><label class="fac-check"><input type="checkbox" data-group="${A.esc(g)}" ${on === items.length ? 'checked' : ''}> ${A.esc(g)}</label> <span class="muted">${on} of ${items.length}</span></summary>` +
+        items.map((p) => `<label class="fac-check fac-item"><input type="checkbox" data-piece="${p.id}" ${off.has(p.id) ? '' : 'checked'}> ${A.esc(p.title.replace(/^Patient education: /, ''))}</label>`).join('') + '</details>';
+    }).join('');
+    $$('#facPickList details').forEach((d) => { if (open.has(d.querySelector('[data-group]').dataset.group)) d.open = true; });
+    $$('#facPickList input').forEach((i) => { i.disabled = !canEdit; });
+    $$('#facPickList input').forEach((i) => { const g = i.dataset.group && T.filter((p) => (p.kind === 'card' ? 'Business cards' : p.group) === i.dataset.group && all.includes(p)); if (g) i.indeterminate = g.some((p) => off.has(p.id)) && g.some((p) => !off.has(p.id)); });
+    $('#facPickCount').textContent = (all.length - [...off].filter((id) => all.some((p) => p.id === id)).length) + ' of ' + all.length + ' shown';
+    $('#facPickHint').hidden = canEdit;
+  }
+  $('#facPickList').addEventListener('change', (e) => {
+    if (!canEdit) return;
+    const f = FACILITIES[facility], off = hiddenSet();
+    const ids = e.target.dataset.group
+      ? T.filter((p) => (p.facility === f.pieces || p.facility === 'both') && ((p.kind === 'card' ? 'Business cards' : p.group) === e.target.dataset.group)).map((p) => p.id)
+      : [e.target.dataset.piece];
+    // a Spanish handout follows its English one
+    ids.slice().forEach((id) => { if (T.some((p) => p.id === id + '-es')) ids.push(id + '-es'); });
+    ids.forEach((id) => { if (e.target.checked) off.delete(id); else off.add(id); });
+    const s = A.getSettings(); s[facility + 'Hide'] = [...off].join(',');
+    saveShared(s); applyFacility(); renderAll();
+    if (!$('#tab-education').hidden) renderEducation();
+  });
 
   facSel.addEventListener('change', () => {
     facility = facSel.value; write(FAC_KEY, facility);
@@ -357,7 +397,7 @@
     const loc = active();
     const host = $('#pieces');
     const bundle = bundleOf(pieceFilter);
-    const shown = bundle ? bundle.items.map((it) => T.find((p) => p.id === it.id)).filter(Boolean) : T.filter((p) => p.kind !== 'card' && p.kind !== 'web' && p.group !== 'Events' && p.group !== 'Patient education' && (p.facility === baseFac() || p.facility === 'both') && (pieceFilter === 'all' || p.id === pieceFilter || 'group:' + p.group === pieceFilter)).sort(byGroup);
+    const shown = bundle ? bundle.items.map((it) => T.find((p) => p.id === it.id)).filter((p) => p && !offFor(p)) : T.filter((p) => p.kind !== 'card' && p.kind !== 'web' && p.group !== 'Events' && p.group !== 'Patient education' && (p.facility === baseFac() || p.facility === 'both') && !offFor(p) && (pieceFilter === 'all' || p.id === pieceFilter || 'group:' + p.group === pieceFilter)).sort(byGroup);
     let lastGroup = null;
     const bundleHead = bundle ? (() => {
       const rows = bundle.items.map((it, i) => {
@@ -426,7 +466,7 @@
   const edText = (p) => { if (!edCache.has(p.id)) edCache.set(p.id, (p.title + ' ' + p.topic + ' ' + p.pages[0].html.replace(/<[^>]+>/g, ' ')).toLowerCase()); return edCache.get(p.id); };
   let edTopic = 'all', edQuery = '', edLang = read('ajpvc.edLang.v1') || 'en';
   function renderEducation() {
-    const every = T.filter((p) => p.group === 'Patient education');
+    const every = T.filter((p) => p.group === 'Patient education' && !offFor(p));
     const langOf = (p) => p.lang || 'en';
     $('#edLang').innerHTML = [['en', 'English'], ['es', 'Español'], ['both', 'Both']].map(([k, n]) =>
       `<button type="button" class="chip${k === edLang ? ' is-on' : ''}" data-lang="${k}" aria-pressed="${k === edLang}">${n} <span>${k === 'both' ? every.length : every.filter((p) => langOf(p) === k).length}</span></button>`).join('');
@@ -508,7 +548,7 @@
   }
   function evGallery() {
     const ev = curEv(), extra = A.eventValues(ev), loc = active();
-    const shown = T.filter((p) => p.group === 'Events' && (p.facility === baseFac() || p.facility === 'both'));
+    const shown = T.filter((p) => p.group === 'Events' && !offFor(p) && (p.facility === baseFac() || p.facility === 'both'));
     $('#evPieces').innerHTML = shown.map((p) => {
       const pages = p.pages.map((pg) => ({ ...pg, filled: A.fill(pg.html, loc, p.event ? extra : null) }));
       const n = pages.reduce((t, pg) => t + A.countPlaceholders(pg.filled), 0);

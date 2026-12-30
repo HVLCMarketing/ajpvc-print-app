@@ -96,3 +96,10 @@ Every order placed on the "Place an order" tab becomes a tracked record (ORD-000
 The **Events** tab keeps a shared list of events (stored in the Netlify Blobs store `events`, edited with the same `EDIT_PASSCODE` as locations; `/api/events`). Each event has a name, date, time, place, optional address and an optional extra line (for example "Speaker raffle").
 
 Pieces in the `Events` group appear only on that tab. A piece with `"event": true` in `tools/pieces.json` fills these fields from the selected event: `[EVENT NAME]`, `[EVENT DATE / TIME]` (date and time joined, either can be blank), `[EVENT PLACE]`, `[EVENT ADDRESS]`, `[EVENT NOTE]`. A `<p data-opt="EVENT_NOTE">` or `data-opt="EVENT_ADDRESS"` line is left off when that field is blank. The print page takes `?event=<id>`; without it, it uses the event last picked in the app.
+
+## Amerix: choosing its materials
+
+Amerix shows the AJPVC set, co-branded. With Amerix selected, **Choose Amerix materials** (above the gallery on the
+Location materials tab) lists every piece by group; untick anything Amerix should not have. It disappears from the Amerix
+gallery, events, patient education (with its Spanish version) and order form. The list is shared (saved to `/api/settings`
+as `amerixHide`, same team passcode) and does not affect AJPVC or HVLC.

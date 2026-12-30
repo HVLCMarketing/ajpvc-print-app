@@ -122,6 +122,12 @@
           <label class="piece-filter">Show
             <select id="pieceFilter"><option value="all">All pieces</option></select></label>
         </div>
+        <details id="facPick" class="fac-pick" hidden>
+          <summary><span id="facPickTitle">Choose materials</span> <span class="muted" id="facPickCount"></span></summary>
+          <p class="hint" id="facPickHint">Unlock editing (team passcode) to change this list.</p>
+          <p class="hint">Untick anything this facility should not have. It disappears from its gallery, events, patient education and order form for everyone. Spanish handouts follow their English versions.</p>
+          <div id="facPickList"></div>
+        </details>
         <div id="pieces" class="pieces"></div>
       </section>
     </div>

@@ -228,3 +228,12 @@ a.tab { text-decoration: none; display: inline-flex; align-items: center; }
 .shared-head{margin:12px 0 2px;font-size:13px}
 .check-line{display:flex;align-items:center;gap:8px;font-weight:500;margin-top:-4px}.check-line input{width:auto;margin:0}
 .lang-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#C8231E;color:#fff;font-size:11px;font-weight:700;vertical-align:2px}#edLang{margin-bottom:8px}
+.fac-pick{margin:0 0 16px;border:1px solid #DCE2EC;border-radius:10px;padding:10px 14px;background:#fff}
+.fac-pick>summary{cursor:pointer;font-weight:700;color:#16306E}
+#facPickList{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.fac-group{border:1px solid #E6EAF1;border-radius:8px;padding:6px 10px}
+.fac-group>summary{cursor:pointer;display:flex;align-items:center;gap:8px;list-style-position:outside}
+.fac-group[open]>summary{margin-bottom:6px}
+label.fac-check{display:inline-flex;flex-direction:row;align-items:center;gap:8px;font-weight:600;font-size:14px}
+label.fac-item{display:flex;font-weight:400;font-size:13.5px;padding:3px 0 3px 22px}
+.fac-check input[type=checkbox]{width:16px;height:16px;min-height:0;padding:0;margin:0;flex:none}

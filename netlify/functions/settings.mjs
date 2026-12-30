@@ -8,7 +8,7 @@ const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
 const FIELDS = ['fax', 'direct', 'liaison', 'eventsEmail', 'eventsPhone', 'linkConsult', 'linkFind', 'linkTameHand', 'linkTameBack',
-  'piName', 'piPhone', 'piEmail', 'wcName', 'wcPhone', 'wcEmail', 'chName', 'chPhone', 'chEmail'];
+  'piName', 'piPhone', 'piEmail', 'wcName', 'wcPhone', 'wcEmail', 'chName', 'chPhone', 'chEmail', 'amerixHide'];
 
 export default async (req) => {
   const store = getStore({ name: 'settings', consistency: 'strong' });
@@ -22,7 +22,7 @@ export default async (req) => {
     let body;
     try { body = await req.json(); } catch { return json({ error: 'Invalid data.' }, 400); }
     const out = {};
-    for (const k of FIELDS) if (typeof (body || {})[k] === 'string') out[k] = body[k].slice(0, 200);
+    for (const k of FIELDS) if (typeof (body || {})[k] === 'string') out[k] = body[k].slice(0, k.endsWith('Hide') ? 8000 : 200);
     out.updatedAt = new Date().toISOString();
     await store.setJSON('contacts', out);
     return json(out);

@@ -17,7 +17,7 @@
   const SETTINGS_KEY = 'ajpvc.settings.v1';
   const DEFAULTS = { fax: '661-324-4600', direct: '661-459-9010', liaison: '661-440-7873', eventsEmail: 'marketing@heartandleg.com', eventsPhone: '661-699-8829',
     linkConsult: 'heartandleg.com/first-consultation', linkFind: 'heartandleg.com/find-a-center', linkTameHand: 'heartandleg.com/tame-chronic-hand-pain', linkTameBack: 'heartandleg.com/tame-chronic-back-pain',
-    piName: '[NAME]', piPhone: '[PHONE]', piEmail: '[EMAIL]', wcName: '[NAME]', wcPhone: '[PHONE]', wcEmail: '[EMAIL]', chName: '[NAME]', chPhone: '[PHONE]', chEmail: '[EMAIL]' };
+    amerixHide: '', piName: '[NAME]', piPhone: '[PHONE]', piEmail: '[EMAIL]', wcName: '[NAME]', wcPhone: '[PHONE]', wcEmail: '[EMAIL]', chName: '[NAME]', chPhone: '[PHONE]', chEmail: '[EMAIL]' };
   const SHARED_KEYS = { FAX: 'fax', DIRECT: 'direct', LIAISON: 'liaison', EVENTS_EMAIL: 'eventsEmail', EVENTS_PHONE: 'eventsPhone', LINK_CONSULT: 'linkConsult', LINK_FIND: 'linkFind', LINK_TAME_HAND: 'linkTameHand', LINK_TAME_BACK: 'linkTameBack',
     PI_NAME: 'piName', PI_PHONE: 'piPhone', PI_EMAIL: 'piEmail', WC_NAME: 'wcName', WC_PHONE: 'wcPhone', WC_EMAIL: 'wcEmail', CH_NAME: 'chName', CH_PHONE: 'chPhone', CH_EMAIL: 'chEmail' };
   // the designs sometimes write a number as (661) 324-4600: that style stays until the number is changed
