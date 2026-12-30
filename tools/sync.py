@@ -94,6 +94,9 @@ for piece in cfg['pieces']:
         body = contact_tokens(body, piece['id'])
         for a, b in list(piece.get('tokens', {}).items()) + list(cfg['tokens'].items()):
             body = body.replace(a, b)
+        # one-line headings that hold a phone number: keep on one line, shrinking a little for longer numbers
+        body = re.sub(r'<div style="(font-family: \'Newsreader\', Georgia, serif; font-size: (\d+)px; font-weight: 600; line-height: 1;)">(To refer a (?:client|patient): )',
+                      lambda m: f'<div data-fit-chars="{len(m.group(3)) + 14}" style="{m.group(1)} white-space: nowrap;">{m.group(3)}', body)
         # lines some facilities leave off (Amerix has no liaison)
         body = body.replace('<p style="margin: 0; flex: 1; font-size: 19px; line-height: 1.5; color: #D9E1F2">Physician and liaison cards.', '<p data-hide-for="amerix" style="margin: 0; flex: 1; font-size: 19px; line-height: 1.5; color: #D9E1F2">Physician and liaison cards.')
         # hours can be left off for a location: wrap them (with a weekday label) so they can be taken out

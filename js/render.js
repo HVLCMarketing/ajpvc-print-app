@@ -41,6 +41,16 @@
     amerix: [{ from: 'assets/photo-hiking.jpg', to: 'assets/photo-walk-amerix.jpg', pos: '64% 42%',
       alt: { en: 'Smiling couple walking together on a misty park path', es: 'Pareja sonriente caminando junta por un sendero de un parque' } }]
   };
+  // a heading marked data-fit-chars stays on one line: longer text gets a proportionally smaller font
+  function fitLines(html) {
+    if (!html.includes('data-fit-chars') || typeof document === 'undefined') return html;
+    const tpl = document.createElement('template'); tpl.innerHTML = html;
+    tpl.content.querySelectorAll('[data-fit-chars]').forEach((el) => {
+      const n = el.textContent.trim().length, max = +el.dataset.fitChars, fs = parseFloat(el.style.fontSize);
+      if (n > max && fs) el.style.fontSize = (fs * max / n).toFixed(1) + 'px';
+    });
+    return tpl.innerHTML;
+  }
   function hideForFacility(html) {
     if (!html.includes('data-hide-for') || typeof document === 'undefined') return html;
     const tpl = document.createElement('template'); tpl.innerHTML = html;
@@ -134,7 +144,7 @@
       return v[k] ? esc(v[k]) : `<mark class="ph">${LABELS[k] || '[' + k + ']'}</mark>`;
     });
     out = dropRemoved(out, v, hidden);
-    out = swapPhotos(hideForFacility(out));
+    out = fitLines(swapPhotos(hideForFacility(out)));
     if (loc && loc.map) out = out.replace('class="map-slot"', 'class="map-slot has-map"');
     // highlight placeholders that are fixed in the design itself
     out = out.replace(/>([^<]*)</g, (m, t) => '>' + t.replace(PH, (s) => `<mark class="ph">${s}</mark>`) + '<');
