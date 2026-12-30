@@ -285,7 +285,48 @@ H[-1]['sub'] = 'A non-heat treatment for leaking and twisting veins.'
 H[-1]['fit'] = ('Is it right for me?', 'Treatment may be an option if you have symptoms like these and an ultrasound shows a leaking vein. Your specialist will recommend the approach that fits your veins and your goals.')
 H[-1]['box'] = ('Your visit starts with an ultrasound', 'A painless duplex ultrasound shows which veins are leaking. Many plans require documented symptoms and a trial of compression stockings first; our team checks your coverage.')
 H[-1]['what_short'] = 'Varithena is a prescription medicine made as a fine microfoam. Guided by ultrasound, the specialist injects it into the faulty vein through a small needle or catheter. The foam pushes the blood out and irritates the vein lining so the vein closes, and blood flows through nearby healthy veins. It can treat leaking saphenous veins and twisting varicose veins that a catheter cannot easily follow.'
-H.append(vein(VH['sclero'], name='Sclerotherapy and ultrasound-guided foam sclerotherapy', short='Sclerotherapy', what_h='What is sclerotherapy?'))
+H.append(vein(VH['sclero'], name='Sclerotherapy', short='Sclerotherapy', what_h='What is sclerotherapy?'))
+H[-1].update(visual=('wide', 'sclero-how.png', 'Three steps: a fine needle delivers a treatment solution directly into a small surface vein; the vein walls stick together, closing the treated vein; treated veins gradually fade over weeks to months', 'How sclerotherapy works · Simplified illustration, not to scale · Individual results vary · More than one treatment may be needed'),
+    cond=dict(h='What are spider veins?', p='Spider veins are small red, blue or purple veins close to the surface of the skin. Small varicose veins are slightly larger and may bulge a little. They can be a cosmetic concern, and some people also notice aching, itching or burning over them. Common reasons they appear include:',
+              signs=['Family history of vein problems', 'Standing or sitting for long periods', 'Pregnancy and hormone changes', 'Getting older', 'Weight gain', 'Past leg injury or vein treatment'], img=None),
+    wide_w=640,
+    what_short='During sclerotherapy, a specialist injects a medicine called a sclerosant into small surface veins through a very fine needle. The medicine irritates the vein lining so the walls stick together and the vein closes. Over the following weeks, the body absorbs the treated vein and it fades from view. Larger or deeper veins may need ultrasound-guided foam sclerotherapy, which has its own handout.',
+    treats='Sclerotherapy treats spider veins and small varicose veins. It is also often used after a larger vein has been closed to clear the remaining surface veins.',
+    fit=('Is it right for me?', 'Sclerotherapy may be a good fit for spider veins and small surface veins. If you also have symptoms such as aching or swelling, an ultrasound may be recommended first to check for a leaking deeper vein, since treating it first can help results last.'),
+    box=('A short office visit', 'Most sessions take 15 to 45 minutes, and you can walk right away. Our team will review any costs with you before treatment.'))
+
+def diag_ugfs():
+    s = V.skin_and_vein()
+    s += '<path d="M10 82 C 80 76, 140 86, 190 84 L 190 120 C 140 126, 80 118, 10 124 Z" fill="#F4F7FC" stroke="#24408A" stroke-width="1.4"/>'
+    import random
+    random.seed(7)
+    for _ in range(70):
+        x = random.uniform(16, 186); y = random.uniform(88, 118); r = random.uniform(1.6, 4.2)
+        s += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="#FFFFFF" stroke="#9FB2D9" stroke-width=".8"/>'
+    # ultrasound probe on the skin
+    s += '<rect x="214" y="4" width="56" height="30" rx="7" fill="#E4E8F0" stroke="#6B768C" stroke-width="1.4"/><rect x="230" y="-6" width="24" height="12" rx="3" fill="#C9D0DC" stroke="#6B768C"/>'
+    s += '<path d="M222 36 L 196 140 L 288 140 L 262 36 Z" fill="#7FD3E0" opacity=".22"/>'
+    # needle into the vein
+    s += '<path d="M70 0 L 92 88" stroke="#3A3F4B" stroke-width="3" stroke-linecap="round"/><rect x="50" y="-4" width="34" height="14" rx="3" transform="rotate(14 67 3)" fill="#DDE3EE" stroke="#6B768C"/>'
+    s += lab(98, 26, 'Needle', 'start')
+    s += lab(208, 56, 'Ultrasound probe', 'end')
+    s += lab(12, 150, 'Foam fills the vein and pushes blood out', 'start', NAVY)
+    s += lab(255, 108, 'Larger vein', 'middle', '#FFFFFF')
+    return frame(s, 'Ultrasound-guided foam sclerotherapy: foam is injected into a larger vein while ultrasound shows its position')
+
+H.append(vein(dict(file='VeinEdUGFS', key='ugfs', short='Foam sclerotherapy', name='Ultrasound-guided foam sclerotherapy',
+    h1='Closing larger leaking veins with a guided foam', sub='An in-office treatment for varicose veins that are too deep or too large for standard sclerotherapy.',
+    what='Ultrasound-guided foam sclerotherapy (UGFS) uses the same kind of medicine as sclerotherapy, mixed into a foam. While watching on ultrasound, the specialist injects the foam into a larger or deeper vein through a small needle. The foam pushes blood out of the vein and irritates its lining so the vein closes. Blood then flows through nearby healthy veins, and the closed vein is gradually absorbed.',
+    treats='UGFS can treat varicose veins below the skin surface that cannot be seen well, veins that return after earlier treatment, and branches left after a larger vein has been closed.',
+    diagram=diag_ugfs, closure=True,
+    before=['An ultrasound maps the leaking veins before treatment.', 'Tell us about allergies, blood thinners, any history of blood clots or migraine, and if you are pregnant.', 'Bring or plan to buy prescribed compression stockings.'],
+    during=['The treatment is done in the office and usually takes 20 to 45 minutes.', 'You may feel a small pinch with each injection.', 'Ultrasound is used throughout to guide the needle and watch the foam.'],
+    after=['You can walk right away and return to most daily activities.', 'Treated veins close over the next several weeks.', 'A follow-up ultrasound may check the result, and more sessions may be needed.'],
+    home=['Wear compression stockings as directed, often for 1 to 2 weeks.', 'Walk at least 10 minutes several times a day.', 'Avoid heavy exercise, hot tubs and long periods of sitting for a few days, as advised.', 'Firm, tender lumps along treated veins are common and usually soften over weeks.'],
+    side=['Bruising or tenderness at injection sites', 'Firm, tender areas along the vein that fade over weeks', 'Brown staining over treated veins, which usually fades'],
+    rare='Rare risks include a blood clot in a deep vein, an allergic reaction, a skin sore at an injection site, and brief vision changes or headache.')))
+H[-1].update(what_h='What is foam sclerotherapy?',
+    fit=('Is it right for me?', 'UGFS may be an option if you have symptoms such as aching, heaviness or swelling and an ultrasound shows a leaking vein. Your specialist may recommend it alone or together with another vein procedure.'))
 H.append(vein(dict(file='VeinEdPhlebectomy', key='phlebectomy', short='Phlebectomy', name='Ambulatory phlebectomy',
     h1='Removing bulging varicose veins through tiny openings', sub='An in-office treatment for ropy surface veins, often paired with vein closure.',
     what='During ambulatory phlebectomy, the specialist marks the bulging veins while you stand, then numbs the skin. Through tiny openings a few millimeters long, a small hook gently removes sections of the vein. The openings are so small that stitches are usually not needed, and blood flows through healthier veins.',
