@@ -380,6 +380,9 @@ H.append(dict(file='PatEdHAE', key='hae', short='HAE', name='Hemorrhoidal artery
     pic2=None, tips=('Preventing flare-ups', ['Eat plenty of fiber and drink water', 'Avoid straining or long sitting on the toilet', 'Stay active'])))
 
 
+H[-1].update(visual=('wide', 'hae-how.png', 'Three steps: enlarged internal hemorrhoids supplied by feeding arteries can cause bleeding; a small microcatheter delivers embolic material, such as tiny coils, into selected feeding arteries; reducing blood flow to the hemorrhoids aims to reduce bleeding', 'How hemorrhoidal artery embolization works · Simplified illustration, not to scale · Individual results vary'),
+    wide_w=560, what_h='What is HAE?')
+
 # ---------------- more tests (from the vascular patient guide) and heart tests ----------------
 def monitor(trace, label):
     return (f'<rect x="150" y="30" width="155" height="96" rx="8" fill="#0E1F4D"/>'
