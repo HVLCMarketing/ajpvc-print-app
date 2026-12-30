@@ -698,6 +698,9 @@ H.append(test('PatEdEKG', 'ekg', 'EKG', 'Electrocardiogram (EKG)', 'Heart',
     'An EKG has no known risks. It only records signals from your heart.', HEART_CALL,
     ('What an EKG shows', ['Heart rate and rhythm', 'Signs of a past heart attack', 'Strain on the heart'])))
 
+H[-1].update(visual=('wide', 'ekg-how.png', 'Three steps: small adhesive sensors are placed on the chest, arms and legs; you rest still while the machine records the heart electrical activity; your care team checks your heart rate, rhythm and electrical signals', 'How an EKG works · Simplified illustration, not to scale'),
+    cond=dict(H[-1]['cond'], img=None), wide_w=640)
+
 H.append(test('PatEdHolter', 'heart-monitor', 'Heart monitor', 'Holter and Zio heart monitors', 'Heart',
     'Recording your heartbeat during daily life', 'A small wearable monitor that captures heart rhythm problems a short EKG can miss.', HEART_COND, diag_holter,
     'A Holter monitor records every heartbeat for 24 to 48 hours through stickers on your chest connected by wires to a small recorder. A Zio patch is a single adhesive monitor worn on the chest for up to 14 days, with no wires. Both record your rhythm while you go about your normal day.',
