@@ -358,6 +358,70 @@ H[-1].update(what_h='What is foam sclerotherapy?',
     visual=('wide', 'ugfs-how.png', 'Three steps: ultrasound helps guide the needle into the affected vein; the treatment foam displaces blood and contacts the inner lining of the vein; the treated vein closes over time while nearby healthy veins continue carrying blood', 'How ultrasound-guided foam sclerotherapy works · Simplified illustration, not to scale · Individual results vary'),
     cond=dict(H[-1]['cond'], img=None), wide_w=620,
     fit=('Is it right for me?', 'UGFS may be an option if you have symptoms such as aching, heaviness or swelling and an ultrasound shows a leaking vein. Your specialist may recommend it alone or together with another vein procedure.'))
+# ---------------- venogram and venoplasty ----------------
+def _vein_tube(narrow=True):
+    s = '<rect x="0" y="0" width="320" height="170" fill="#FBEFE6"/>'
+    s += '<path d="M10 58 C 100 56, 130 58, 140 60 C 160 74, 180 74, 200 60 C 230 56, 280 56, 310 58 L 310 116 C 280 118, 230 118, 200 114 C 180 100, 160 100, 140 114 C 130 116, 100 118, 10 116 Z" fill="url(#vb)" stroke="#24408A" stroke-width="1.4"/>' if narrow else ''
+    return s
+
+def diag_venogram():
+    s = _vein_tube()
+    # artery crossing over the vein, pressing on it
+    s += '<path d="M150 0 C 160 40, 180 60, 170 87 C 160 120, 185 140, 190 170" fill="none" stroke="#D9473C" stroke-width="22" stroke-linecap="round" opacity=".9"/>'
+    # contrast dye in the vein (dark) up to the narrowing
+    s += '<path d="M10 66 C 80 64, 120 66, 138 68 L 138 106 C 120 108, 80 110, 10 108 Z" fill="#2A2F3A" opacity=".55"/>'
+    s += '<path d="M10 87 H 60" stroke="#3A3F4B" stroke-width="5" stroke-linecap="round"/>'
+    s += lab(12, 48, 'Catheter and contrast dye', 'start', NAVY)
+    s += lab(202, 22, 'Artery pressing on vein', 'start', '#9E2A22')
+    s += lab(250, 92, 'Vein', 'middle', '#FFFFFF')
+    s += lab(150, 140, 'Narrowed area', 'end', NAVY) + '<path d="M152 136 L 166 104" stroke="#16306E" stroke-width="1.4"/>'
+    return frame(s, 'Venogram: contrast dye and X-ray show a narrowed or blocked vein')
+
+def diag_venoplasty():
+    s = '<rect x="0" y="0" width="320" height="170" fill="#FBEFE6"/>'
+    s += '<path d="M10 58 C 120 56, 240 56, 310 58 L 310 116 C 240 118, 120 118, 10 116 Z" fill="url(#vb)" stroke="#24408A" stroke-width="1.4"/>'
+    s += '<path d="M10 87 H 120" stroke="#3A3F4B" stroke-width="5" stroke-linecap="round"/>'
+    s += '<rect x="120" y="66" width="110" height="42" rx="21" fill="#DCE6F5" stroke="#6B768C" stroke-width="1.4" opacity=".95"/>'
+    for x in range(126, 230, 13):
+        s += f'<path d="M{x} 66 L {x+13} 108 M{x+13} 66 L {x} 108" stroke="#7D8698" stroke-width="1.2"/>'
+    s += '<path d="M230 87 L 244 87" stroke="#3A3F4B" stroke-width="3" stroke-linecap="round"/>'
+    s += lab(175, 46, 'Balloon and stent widen the vein', 'middle', NAVY)
+    s += lab(60, 140, 'Catheter', 'middle', NAVY)
+    s += lab(270, 92, 'Vein', 'middle', '#FFFFFF')
+    s += lab(175, 160, 'The stent stays to hold the vein open', 'middle', NAVY)
+    return frame(s, 'Venoplasty: a balloon widens a narrowed vein, and a stent may be placed to keep it open')
+
+OBSTRUCT_COND = dict(h='When a large vein is narrowed', p='The large veins in the pelvis and abdomen carry blood from the legs back to the heart. They can be narrowed by an artery pressing on them (May-Thurner syndrome) or scarred after a blood clot. Blood then backs up in the leg. Signs can include:',
+    signs=['Swelling in one leg, often the left', 'Heaviness or aching that worsens with standing', 'Leg pain or tightness when walking', 'A past blood clot (DVT) in the leg', 'Varicose veins that return after treatment', 'Skin darkening or a sore near the ankle'], img=None)
+
+H.append(dict(file='PatEdVenogram', key='venogram', short='Venogram', name='Venogram', group='Tests', kind='procedure', what_h='What is a venogram?',
+    h1='A detailed map of your veins', sub='An X-ray test with contrast dye that shows where a vein is narrowed or blocked.',
+    cond=OBSTRUCT_COND, visual=('svg', diag_venogram),
+    what='During a venogram, a specialist places a thin tube called a catheter into a vein, often behind the knee or in the groin, through a small needle puncture. Contrast dye is injected, and X-ray images show the dye flowing through your veins. A tiny ultrasound camera inside the vein (IVUS) may also be used to measure narrowing more precisely.',
+    treats='If a significant narrowing is found, it can often be treated in the same procedure with venoplasty and a vein stent. Your physician will talk with you about this possibility beforehand.',
+    fit=('Why might I need this test?', 'A venogram is usually recommended when symptoms such as one-sided leg swelling continue and an ultrasound or other scan suggests a narrowed or blocked vein in the pelvis or abdomen.'),
+    box=('Tell us about allergies and kidneys', 'Contrast dye can affect the kidneys and, rarely, cause an allergic reaction. Tell us about any dye allergy, kidney disease or diabetes medicines before your procedure, and we will plan around them.'),
+    before=CATH_BEFORE, during=['You may lie on your stomach if the vein behind the knee is used.', 'Numbing medicine is given at the puncture site, and you receive medicine to help you relax.', 'The test usually takes about an hour, plus recovery time.'],
+    after=['Pressure seals the puncture; you rest for a short time.', 'You go home the same day if no treatment was needed.', 'Someone must drive you home.'],
+    home=['Drink plenty of fluids to help clear the dye, unless told to limit fluids.', 'Avoid heavy lifting and strenuous activity for a day or two.', 'Keep the puncture site clean and dry; you may shower the next day unless told otherwise.', 'Do not stop blood thinners or other prescribed medicines unless your doctor tells you to.'],
+    side=['Bruising or a small lump at the puncture site', 'Soreness behind the knee or in the groin for a few days'],
+    rare='Rare risks include an allergic reaction to the dye, kidney injury, bleeding at the puncture, a blood clot, and infection.', call=VEIN_CALL,
+    pic2=None, tips=('Good to know', ['Treatment may happen in the same visit', 'Ask what the images showed before you leave', 'Keep your follow-up visit'])))
+
+H.append(dict(file='PatEdVenoplasty', key='venoplasty', short='Venoplasty', name='Venoplasty and vein stenting', group='Veins', kind='procedure', what_h='What is venoplasty?',
+    h1='Reopening a narrowed vein to improve blood flow', sub='A balloon widens the vein, and a stent is often placed to help keep it open.',
+    cond=OBSTRUCT_COND, visual=('svg', diag_venoplasty),
+    what='Venoplasty is done during a venogram. Through a small puncture, often behind the knee or in the groin, the specialist guides a catheter to the narrowed vein. A balloon is inflated to widen it. Because large veins tend to narrow again, a vein stent, a mesh tube, is often placed to hold the vein open. A tiny ultrasound camera (IVUS) helps choose the stent size and position.',
+    treats='Venoplasty and stenting are used for narrowing of the large pelvic veins, such as May-Thurner syndrome or scarring after a clot. The goal is less swelling, aching and heaviness, and better healing of skin changes or sores.',
+    fit=('Is it right for me?', 'Treatment may be recommended when leg swelling or pain affects daily life despite compression and other care, and a venogram or IVUS confirms a significant narrowing. Your physician will discuss the benefits, risks and alternatives.'),
+    box=('Your medicines matter', 'After a vein stent, you will usually take a blood thinner or antiplatelet medicine for a period of time. Do not stop it unless your vascular doctor tells you to.'),
+    before=CATH_BEFORE, during=['Numbing medicine is given at the puncture site, and you receive medicine to help you relax or sleep.', 'You may feel pressure or an ache in the back or pelvis when the balloon is inflated.', 'The procedure often takes 1 to 2 hours, plus recovery time.'],
+    after=['Many people go home the same day; some stay overnight.', 'Someone must drive you home.', 'Follow-up ultrasound checks that the stent stays open.'],
+    home=['Take blood thinners exactly as prescribed.', 'Walk several times a day to keep blood moving.', 'Wear compression stockings if advised.', 'Avoid heavy lifting and strenuous activity for about a week, as advised.'],
+    side=['Bruising or soreness at the puncture site', 'Back or pelvic aching for a few days as the stent settles'],
+    rare='Rare risks include bleeding, a blood clot in the stent or leg veins, movement of the stent, a reaction to contrast dye, and re-narrowing over time.', call=VEIN_CALL,
+    pic2=None, tips=('Getting the best result', ['Never stop blood thinners on your own', 'Keep every follow-up scan', 'Stay active and keep a healthy weight'])))
+
 H.append(vein(dict(file='VeinEdPhlebectomy', key='phlebectomy', short='Phlebectomy', name='Ambulatory phlebectomy',
     h1='Removing bulging varicose veins through tiny openings', sub='An in-office treatment for ropy surface veins, often paired with vein closure.',
     what='During ambulatory phlebectomy, the specialist marks the bulging veins while you stand, then numbs the skin. Through tiny openings a few millimeters long, a small hook gently removes sections of the vein. The openings are so small that stitches are usually not needed, and blood flows through healthier veins.',

@@ -1535,6 +1535,29 @@
       "topic": "Vascular tests"
     },
     {
+      "id": "ped-venogram",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Patient education: Venogram",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdVenogram1.dc.html",
+          "label": "Front"
+        },
+        {
+          "file": "PatEdVenogram2.dc.html",
+          "label": "Back"
+        }
+      ],
+      "topic": "Vascular tests"
+    },
+    {
       "id": "ped-echocardiogram",
       "group": "Patient education",
       "facility": "both",
@@ -1828,6 +1851,29 @@
         },
         {
           "file": "PatEdUGFS2.dc.html",
+          "label": "Back"
+        }
+      ],
+      "topic": "Vein treatments"
+    },
+    {
+      "id": "ped-venoplasty",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Patient education: Venoplasty and vein stenting",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdVenoplasty1.dc.html",
+          "label": "Front"
+        },
+        {
+          "file": "PatEdVenoplasty2.dc.html",
           "label": "Back"
         }
       ],
