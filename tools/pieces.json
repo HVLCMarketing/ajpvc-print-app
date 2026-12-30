@@ -141,7 +141,15 @@
     "672c5e61e5eafa8ae883f1cea470f555": "angiogram-how.png",
     "e244df41cc28135bad607e07a14cf147": "angioplasty-how.png",
     "34aae1ec8c7c10522991bb34c1fb4a8e": "stent-how.png",
-    "86eb1cd45137c27c7cebbce8bb3b9c10": "gae-how.png"
+    "86eb1cd45137c27c7cebbce8bb3b9c10": "gae-how.png",
+    "2ba56afe372693673e928f06475c2fde": "icon-pi-cardio.png",
+    "1b0f2907ba1702742e8aed8a619a4004": "icon-pi-joint-pain.png",
+    "0f084fac6cc33a0381f9e39448e69278": "icon-pi-leg-circulation.png",
+    "2046e892a6c506233ea02196375b706d": "icon-pi-pad.png",
+    "140749cee639c22ca34d103f373968e1": "icon-pi-ulcers.png",
+    "318c2d408ece981da56c3301a8c3a7e7": "icon-pi-vascular-testing.png",
+    "e4601f07a8b51a46787208bf2b7be9ae": "icon-pi-venous-swelling.png",
+    "fef5ac7c6baa73f97e41615e372d8d66": "icon-pi-wounds.png"
   },
   "pieces": [
     {
