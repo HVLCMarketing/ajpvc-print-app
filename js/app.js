@@ -317,6 +317,7 @@
     $('#facilityLogo').src = f.logo; $('#facilityLogo').alt = f.name;
     document.title = f.short + ' Print Materials';
     document.body.dataset.facility = facility;
+    A.setFacility(facility); write(FAC_KEY, facility);   // pictures that differ by facility, and the print page follows the same pick
     const forFac = (p) => p.facility === baseFac() || p.facility === 'both';
     const mine = T.filter((p) => forFac(p) && p.kind !== 'card' && p.kind !== 'web' && p.group !== 'Events' && p.group !== 'Patient education').sort(byGroup);
     const groups = [...new Set(mine.map((p) => p.group))];

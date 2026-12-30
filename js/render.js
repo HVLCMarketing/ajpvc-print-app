@@ -30,6 +30,26 @@
   // pages read the shared copy when the site has one; this browser's copy otherwise
   const settingsReady = fetch('/api/settings', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : Promise.reject())).then(setSettings).catch(() => {});
 
+  // facility-specific pictures: the same design with a different photo for one facility
+  const FAC_KEY = 'ajpvc.facility.v1';
+  let facility = 'ajpvc';
+  try { facility = new URLSearchParams(location.search).get('facility') || localStorage.getItem(FAC_KEY) || 'ajpvc'; } catch (e) {}
+  function setFacility(f) { facility = f || 'ajpvc'; }
+  const PHOTO_SWAPS = {
+    amerix: [{ from: 'assets/photo-hiking.jpg', to: 'assets/photo-walk-amerix.jpg', pos: '64% 42%',
+      alt: { en: 'Smiling couple walking together on a misty park path', es: 'Pareja sonriente caminando junta por un sendero de un parque' } }]
+  };
+  function swapPhotos(html) {
+    (PHOTO_SWAPS[facility] || []).forEach((s) => {
+      html = html.replace(new RegExp('<img([^>]*?)src="' + s.from.replace(/[.]/g, '\\.') + '"([^>]*)>', 'g'), (m, a, b) => {
+        let tag = '<img' + a + 'src="' + s.to + '"' + b + '>';
+        tag = tag.replace(/alt="([^"]*)"/, (x, alt) => 'alt="' + esc(/^Pareja/.test(alt) ? s.alt.es : s.alt.en) + '"');
+        return tag.replace(/object-position:\s*[^;"]+/, 'object-position: ' + s.pos);
+      });
+    });
+    return html;
+  }
+
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const clean = (s) => (s || '').trim();
 
@@ -104,6 +124,7 @@
       return v[k] ? esc(v[k]) : `<mark class="ph">${LABELS[k] || '[' + k + ']'}</mark>`;
     });
     out = dropRemoved(out, v, hidden);
+    out = swapPhotos(out);
     if (loc && loc.map) out = out.replace('class="map-slot"', 'class="map-slot has-map"');
     // highlight placeholders that are fixed in the design itself
     out = out.replace(/>([^<]*)</g, (m, t) => '>' + t.replace(PH, (s) => `<mark class="ph">${s}</mark>`) + '<');
@@ -173,5 +194,5 @@
   function getActiveId() { try { return localStorage.getItem(ACTIVE); } catch (e) { return null; } }
   function setActiveId(id) { try { localStorage.setItem(ACTIVE, id); } catch (e) {} }
 
-  window.AJPVC = { fill, getSettings, setSettings, settingsReady, SETTINGS_DEFAULTS: DEFAULTS, values, cardValues, eventValues, countPlaceholders, loadLocations, saveLocations, getActiveId, setActiveId, esc };
+  window.AJPVC = { fill, setFacility, getSettings, setSettings, settingsReady, SETTINGS_DEFAULTS: DEFAULTS, values, cardValues, eventValues, countPlaceholders, loadLocations, saveLocations, getActiveId, setActiveId, esc };
 })();
