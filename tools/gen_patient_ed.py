@@ -454,6 +454,10 @@ H.append(dict(file='PatEdGAE', key='gae', short='GAE', name='Genicular artery em
     box=EMB_BOX, before=EMB_BEFORE, during=EMB_DURING, after=EMB_AFTER, home=EMB_HOME, side=EMB_SIDE, rare=EMB_RARE, call=EMB_CALL,
     pic2=None, tips=('Measuring success', ['Name one activity you want back, such as walking farther', 'Keep strengthening exercises going', 'Improvement can build over several weeks'])))
 
+H[-1].update(visual=('wide', 'gae-how.png', 'Three steps: an inflamed knee lining (synovium) may develop abnormal small blood vessels; a tiny microcatheter delivers embolic particles into selected abnormal vessels; the goal is less inflammation, less knee pain and more comfortable movement', 'How GAE works · Simplified illustration, not to scale · Individual results vary'),
+    cond=dict(H[-1]['cond'], img=None), wide_w=560, what_h='What is GAE?',
+    what_short='GAE is an image-guided procedure. Through a small puncture at the groin or wrist, a specialist guides a thin catheter to the small arteries around the knee and delivers microscopic particles that reduce blood flow to the abnormal vessels linked to inflammation. The goal is less pain and better function.')
+
 H.append(dict(file='PatEdPFE', key='pfe', short='PFE', name='Plantar fascia embolization (PFE)', group='Joint pain', kind='procedure',
     h1='Relief for heel pain that will not go away', sub='A minimally invasive option for long-lasting plantar fasciitis.',
     cond=dict(h='What is plantar fasciitis?', p='The plantar fascia is a thick band of tissue along the bottom of the foot. When it becomes irritated and inflamed, it causes heel pain. Most cases improve with time and home care, but some last many months. Signs include:',
