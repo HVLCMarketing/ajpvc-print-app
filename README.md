@@ -2,7 +2,7 @@
 
 A small website for Advanced Joint Pain & Vascular Center that:
 
-- fills every printable piece (trifold, patient folder, provider folder, flyer, postcard, mousepad, and the Personal Injury, Workers' Comp and Correctional Health referral slick sheets) with a location's **name, address, hours and map**, plus optional event dates for the flyer and postcard;
+- fills every printable piece (trifold, patient folder, provider folder, flyer, postcard, mousepad, and the Personal Injury, Workers' Comp and Correctional Health referral slick sheets) with a location's **name, address, hours, phone, email, website and map**, plus optional event dates for the flyer and postcard;
 - prints or saves each piece as a true-size PDF;
 - takes **print orders** and emails them to the marketing team.
 
@@ -46,7 +46,7 @@ The PDFs are built by `netlify/functions/order-pdfs-background.mjs` (a backgroun
 Use the **Facility** menu at the top to switch between **Advanced Joint Pain & Vascular Center** and **Heart Vascular & Leg Center**. Each facility has its own pieces and order items. Which facility a piece belongs to is the `facility` value (`ajpvc`, `hvlc`, or `both` to show on both pages) on that piece in `tools/pieces.json`; order items use `data-facility` on their label in `index.html`. Links can open straight to one: `?facility=hvlc`. Pieces are grouped into sections (Marketing materials, Folders, Patient guides, Newsletters, Referral materials) by the `group` value in `tools/pieces.json`; a new newsletter is a new piece with `"group": "Newsletters"`. A finished PDF supplied as-is (like the HVLC joint pain poster) goes in `files/` with a preview image and a piece with `"kind": "file"`, `"pdf"` and `"preview"`; the app shows the preview and a Download PDF button.
 
 
-1. **Location materials** tab: pick a location (click **Unlock editing** to add or change one), then fill in the name, address, hours and upload a map image. Previews update as you type.
+1. **Location materials** tab: pick a location (click **Unlock editing** to add or change one), then fill in the name, address, hours, contact details (phone, email, website; leave blank to use the main office's 661-324-4100, referrals@heartandleg.com and heartandleg.com) and upload a map image. Previews update as you type.
 2. Anything still **highlighted in yellow** is a placeholder (in the design or not filled in yet).
 3. Click **Print / PDF** on a piece. In the print dialog choose *Save as PDF* (or a printer), margins *None*, and turn on *Background graphics*.
 4. **Business cards** tab: type a person's name, title, phone numbers and email and pick the office address. The card style follows the Facility menu. Click **Print / PDF** for a true-size 3.5 × 2 in card, or **Order these cards** to add them to an order (the card details are sent with the order).

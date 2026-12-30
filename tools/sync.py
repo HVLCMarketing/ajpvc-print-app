@@ -35,6 +35,22 @@ def map_assets(body, fname):
     return re.sub(r'/_blob/([0-9a-f]{32})', sub, body)
 
 
+# the main phone, referral email and website follow the selected location (blank = the main office's)
+PHONE_RE = re.compile(r'\(661\) 324-4100|661-324-4100')
+EMAIL_RE = re.compile(r'referrals@heartandleg\.com')
+WEB_RE = re.compile(r'(?<![@\w./-])(?:www\.)?heartandleg\.com(?![\w/-])')
+
+
+def contact_tokens(body):
+    def text(m):
+        s = m.group(1)
+        s = PHONE_RE.sub('{{PHONE}}', s)
+        s = EMAIL_RE.sub('{{EMAIL}}', s)
+        s = WEB_RE.sub('{{WEBSITE}}', s)
+        return '>' + s + '<'
+    return re.sub(r'>([^<]*)<', text, body)
+
+
 out = []
 for piece in cfg['pieces']:
     if piece.get('kind') == 'file':      # a finished, print-ready file supplied as-is
@@ -50,6 +66,7 @@ for piece in cfg['pieces']:
         # the location map slot
         body = re.sub(r'<div style="([^"]*)">\[LOCATION MAP\]</div>',
                       r'<div class="map-slot" style="\1">{{MAP}}</div>', body)
+        body = contact_tokens(body)
         for a, b in list(piece.get('tokens', {}).items()) + list(cfg['tokens'].items()):
             body = body.replace(a, b)
         # design tweaks ({{accent}} etc.) take their default value from the artboard's data-props

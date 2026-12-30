@@ -27,6 +27,10 @@
       CITY_STATE_ZIP: csz,
       FULL_ADDRESS: [street, csz].filter(Boolean).join(', '),
       HOURS: clean(loc.hours),
+      // contact details: blank uses the main office's
+      PHONE: clean(loc.phone) || '661-324-4100',
+      EMAIL: clean(loc.email) || 'referrals@heartandleg.com',
+      WEBSITE: clean(loc.website) || 'heartandleg.com',
       OPEN_HOUSE_DATE: clean(loc.openHouseDate),
       OPEN_HOUSE_TIME: clean(loc.openHouseTime),
       TALK_DATE: clean(loc.talkDate),

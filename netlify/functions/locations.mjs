@@ -9,7 +9,7 @@ import { getStore } from '@netlify/blobs';
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
-const FIELDS = ['id', 'locationName', 'street', 'city', 'state', 'zip', 'hours', 'map',
+const FIELDS = ['id', 'locationName', 'street', 'city', 'state', 'zip', 'hours', 'phone', 'email', 'website', 'map',
   'openHouseDate', 'openHouseTime', 'talkDate', 'talkVenue', 'providerName', 'providerTitle', 'providerPhoto', 'updatedAt'];
 
 function clean(loc) {

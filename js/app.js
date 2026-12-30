@@ -16,7 +16,7 @@
   let localOnly = [];          // locations found in this browser that aren't in the shared list
 
   const uid = () => 'loc-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  const blank = () => ({ id: uid(), locationName: 'New location', street: '', city: '', state: 'CA', zip: '', hours: '', map: '', providerName: '', providerTitle: '', providerPhoto: '', openHouseDate: '', openHouseTime: '', talkDate: '', talkVenue: '' });
+  const blank = () => ({ id: uid(), locationName: 'New location', street: '', city: '', state: 'CA', zip: '', hours: '', phone: '', email: '', website: '', map: '', providerName: '', providerTitle: '', providerPhoto: '', openHouseDate: '', openHouseTime: '', talkDate: '', talkVenue: '' });
   const active = () => locations.find((l) => l.id === activeId);
   const status = (msg, warn) => { const s = $('#saveState'); s.textContent = msg; s.classList.toggle('warn', !!warn); };
 
@@ -130,7 +130,7 @@
   function loadForm() {
     const loc = active() || {};
     const f = $('#locForm');
-    ['locationName', 'street', 'city', 'state', 'zip', 'hours', 'providerName', 'providerTitle', 'openHouseDate', 'openHouseTime', 'talkDate', 'talkVenue']
+    ['locationName', 'street', 'city', 'state', 'zip', 'hours', 'phone', 'email', 'website', 'providerName', 'providerTitle', 'openHouseDate', 'openHouseTime', 'talkDate', 'talkVenue']
       .forEach((k) => { f.elements[k].value = loc[k] || ''; });
     showMap();
   }
@@ -142,7 +142,7 @@
 
   $('#locForm').addEventListener('input', (e) => {
     const loc = active();
-    if (!loc || !canEdit || !e.target.name || !(e.target.name in loc)) return;
+    if (!loc || !canEdit || !e.target.name || !(e.target.name in loc || ['phone', 'email', 'website'].includes(e.target.name))) return;
     loc[e.target.name] = e.target.value;
     queueSave(loc);
     if (e.target.name === 'locationName') refreshPicker();
@@ -511,7 +511,7 @@
   const offices = () => [MAIN_OFFICE, ...locations.filter((l) => l.street)];
   function saveCard() {
     const o = offices().find((x) => x.id === card.officeId) || MAIN_OFFICE;
-    card.office = { locationName: o.locationName, street: o.street, city: o.city, state: o.state, zip: o.zip };
+    card.office = { locationName: o.locationName, street: o.street, city: o.city, state: o.state, zip: o.zip, phone: o.phone, email: o.email, website: o.website };
     write(CARD_KEY, JSON.stringify(card));
   }
   function renderCard() {
@@ -580,7 +580,7 @@
       .replace(/(src=")assets\//g, '$1' + location.origin + '/assets/');    // images load from this site
     const v = A.values(loc), city = v.CITY || 'your area';
     const title = `Joint pain treatment in ${city} | Advanced Joint Pain & Vascular Center`;
-    const desc = `Minimally invasive, image-guided care for knee, hip, shoulder, hand and heel pain at ${v.LOCATION_NAME || 'Advanced Joint Pain & Vascular Center'}${v.FULL_ADDRESS ? ', ' + v.FULL_ADDRESS : ''}. Call 661-324-4100.`;
+    const desc = `Minimally invasive, image-guided care for knee, hip, shoulder, hand and heel pain at ${v.LOCATION_NAME || 'Advanced Joint Pain & Vascular Center'}${v.FULL_ADDRESS ? ', ' + v.FULL_ADDRESS : ''}. Call ${v.PHONE}.`;
     const html = `<!doctype html>
 <html lang="en">
 <head>
