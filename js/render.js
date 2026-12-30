@@ -35,6 +35,8 @@
   let facility = 'ajpvc';
   try { facility = new URLSearchParams(location.search).get('facility') || localStorage.getItem(FAC_KEY) || 'ajpvc'; } catch (e) {}
   function setFacility(f) { facility = f || 'ajpvc'; }
+  const CONCEPT = { LIAISON: /liaison/i, FAX: /\bfax\b/i, DIRECT: /direct|coordinator/i, EVENTS_EMAIL: /event/i, EVENTS_PHONE: /event/i };
+  const FAC_REMOVE = { amerix: ['LIAISON', 'LIAISON_P'] };
   const PHOTO_SWAPS = {
     amerix: [{ from: 'assets/photo-hiking.jpg', to: 'assets/photo-walk-amerix.jpg', pos: '64% 42%',
       alt: { en: 'Smiling couple walking together on a misty park path', es: 'Pareja sonriente caminando junta por un sendero de un parque' } }]
@@ -59,6 +61,8 @@
     const csz = city ? `${city}${st ? ', ' + st : ''}${zip ? ' ' + zip : ''}` : '';
     const s = getSettings(), shared = {};
     for (const K in SHARED_KEYS) shared[K] = /_P$/.test(K) ? paren(s[SHARED_KEYS[K]].trim(), DEFAULTS[SHARED_KEYS[K]]) : s[SHARED_KEYS[K]].trim();
+    // some facilities leave a shared line off entirely (Amerix: no liaison line)
+    (FAC_REMOVE[facility] || []).forEach((K) => { shared[K] = ''; });
     return {
       ...shared,
       LOCATION_NAME: clean(loc.locationName),
@@ -162,6 +166,17 @@
         else touched.add(parent);
         return;
       }
+      // a small card that is only about this contact ("Your liaison" + number + a line about it) goes as a whole
+      const word = CONCEPT[K.replace(/_P$/, '')];
+      if (word && parent && parent.nodeType === 1 && parent.parentElement) {
+        const rest = parent.textContent.replace(el.textContent, '').trim();
+        if (word.test(rest) && rest.length <= 120 && !/\d{3}|@|\.com/.test(rest) && !parent.querySelector('img, svg')) { el = parent; }
+      }
+      const parent2 = el.parentNode;
+      // a lead-in line ending in a colon that points at this contact ("…call our liaison:") goes too
+      const lead = el.previousElementSibling;
+      if (word && lead && word.test(lead.textContent) && /:\s*$/.test(lead.textContent) && !lead.querySelector('img, svg')) lead.remove();
+      if (el !== span && parent2 !== parent) { el.remove(); if (parent2) touched.add(parent2); return; }
       // in a label / value grid, the label beside it goes too
       const prev = el.previousElementSibling;
       if (parent && parent.nodeType === 1 && parent.style && parent.style.display === 'grid' && prev && !prev.querySelector('img, svg') &&
