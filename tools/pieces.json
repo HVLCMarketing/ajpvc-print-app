@@ -137,7 +137,10 @@
     "2a1d49cb37ed52679ad46c4cb5347bfa": "hae-how.png",
     "e315bab54e5a53ab87f77ae512abdfea": "sclero-how.png",
     "da50a1c913e091ea53e36070c3eae2a9": "ugfs-how.png",
-    "279ca4d8919784877f708bb69e979c04": "ekg-how.png"
+    "279ca4d8919784877f708bb69e979c04": "ekg-how.png",
+    "672c5e61e5eafa8ae883f1cea470f555": "angiogram-how.png",
+    "e244df41cc28135bad607e07a14cf147": "angioplasty-how.png",
+    "34aae1ec8c7c10522991bb34c1fb4a8e": "stent-how.png"
   },
   "pieces": [
     {
@@ -1627,7 +1630,7 @@
       "id": "ped-angioplasty",
       "group": "Patient education",
       "facility": "both",
-      "title": "Patient education: Angioplasty and stenting",
+      "title": "Patient education: Angioplasty",
       "size": "8.5 × 11 in, two-sided",
       "inches": [
         8.5,
@@ -1641,6 +1644,29 @@
         },
         {
           "file": "PatEdAngioplasty2.dc.html",
+          "label": "Back"
+        }
+      ],
+      "topic": "Artery treatments"
+    },
+    {
+      "id": "ped-stenting",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Patient education: Stenting",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdStent1.dc.html",
+          "label": "Front"
+        },
+        {
+          "file": "PatEdStent2.dc.html",
           "label": "Back"
         }
       ],

@@ -197,6 +197,9 @@ H.append(dict(file='PatEdAngiogram', key='angiogram', short='Angiogram', name='A
     side=CATH_SIDE, rare='Rare risks include an allergic reaction to the dye, kidney injury, bleeding or injury at the artery puncture, a blood clot, and infection.', call=CATH_CALL,
     pic2=None, tips=('Good to know', ['Treatment may happen in the same visit', 'A wrist puncture often allows sitting up sooner', 'Ask what the images showed before you leave'])))
 
+H[-1].update(visual=('wide', 'angiogram-how.png', 'Three steps: a thin catheter is guided through an artery using X-ray imaging; contrast dye helps X-rays show areas of narrowing or blockage; your care team reviews the images to help plan your treatment', 'How an angiogram works · Simplified illustration, not to scale'),
+    cond=dict(H[-1]['cond'], img=None, signs=['Leg pain when walking that limits daily life', 'Pain at rest or a wound that will not heal', 'Planning angioplasty, stenting or atherectomy', 'Abnormal results on an ABI or ultrasound', 'Narrowing in kidney or other arteries', 'Planning embolization procedures']), wide_w=640)
+
 # ---------------- arterial procedures ----------------
 H.append(dict(file='PatEdAngioplasty', key='angioplasty', short='Angioplasty', name='Angioplasty and stenting', group='Arteries', kind='procedure', what_h='What are angioplasty and stenting?',
     h1='Reopening a narrowed artery without open surgery', sub='A balloon, and sometimes a small mesh stent, restores blood flow through a narrowed artery.',
@@ -213,6 +216,29 @@ H.append(dict(file='PatEdAngioplasty', key='angioplasty', short='Angioplasty', n
     home=['Walk as advised; a regular walking program helps keep arteries open.', 'Avoid heavy lifting and strenuous activity for a few days.', 'Take your blood thinners and cholesterol medicine exactly as prescribed.', 'If you smoke, quitting greatly improves how long the result lasts.'],
     side=CATH_SIDE + ['Mild leg soreness or tiredness'], rare='Rare risks include bleeding or injury at the puncture, a reaction to contrast dye, kidney injury, a blood clot, and re-narrowing of the artery over time.', call=CATH_CALL,
     pic2=None, tips=('Keeping arteries open', ['Walk most days', 'Take antiplatelet and statin medicines', 'Control blood pressure and blood sugar', 'Keep every follow-up scan'])))
+
+H[-1].update(name='Angioplasty', what_h='What is angioplasty?',
+    h1='Widening a narrowed artery with a small balloon', sub='A minimally invasive way to restore blood flow through a narrowed artery, without open surgery.',
+    cond=dict(H[-1]['cond'], img=None),
+    visual=('wide', 'angioplasty-how.png', 'Three steps: plaque buildup narrows the channel for blood flow; a small balloon is inflated to press plaque against the wall and widen the artery; the balloon is deflated and removed, leaving a wider channel for blood flow', 'How angioplasty works · Simplified illustration, not to scale · Individual results vary'), wide_w=640,
+    what='During angioplasty, a specialist guides a thin catheter to the narrowed artery through a small puncture at the wrist or groin. A tiny balloon is inflated to press the plaque against the artery wall and widen the channel, then deflated and removed. Sometimes a stent is also placed to help keep the artery open; it has its own handout.',
+    box=('Done with an angiogram', 'An angiogram maps the blockage first, and treatment usually happens in the same session. Plan as you would for an angiogram: fasting instructions, a medicine review and a ride home.'),
+    home=['Walk as advised; a regular walking program helps keep arteries open.', 'Avoid heavy lifting and strenuous activity for a few days.', 'Take your blood thinners and cholesterol medicine exactly as prescribed.', 'If you smoke, quitting greatly improves how long the result lasts.'])
+
+import copy
+H.append(copy.deepcopy(H[-1]))
+H[-1].update(file='PatEdStent', key='stenting', short='Stenting', name='Stenting', what_h='What is a stent?',
+    h1='Helping keep a narrowed artery open', sub='A small mesh tube placed inside the artery supports it after it is widened.',
+    visual=('wide', 'stent-how.png', 'Three steps: plaque buildup narrows the channel for blood flow; a balloon expands a small metal mesh stent inside the artery; the catheter is removed and the stent stays in place to help keep the artery open', 'How stenting works · Balloon-expandable stent shown · Simplified illustration, not to scale · Individual results vary'),
+    what='A stent is a small mesh tube, usually made of metal. Through a small puncture at the wrist or groin, the specialist guides it on a catheter to the narrowed area, often right after angioplasty. The stent is expanded against the artery wall, by a balloon or on its own, and stays in place permanently to help keep the artery open. Some stents are coated with medicine that helps prevent re-narrowing.',
+    treats='A stent may be used when an artery narrows again right after angioplasty, when the artery wall is torn or very stiff, or in places where a stent tends to last longer.',
+    fit=('Is it right for me?', 'Your physician decides during the procedure whether a stent is needed, based on how the artery responds to angioplasty and where the narrowing is. Ask beforehand how likely a stent is for you.'),
+    box=('Your medicines matter', 'After a stent, you will usually take blood-thinning medicines such as aspirin and another antiplatelet drug. Do not stop them unless your heart or vascular doctor tells you to, even for another procedure.'),
+    during=['Numbing medicine is given at the puncture site, and you receive medicine to help you relax.', 'You may feel pressure while the stent is expanded.', 'The procedure often takes 1 to 2 hours, plus recovery time.'],
+    after=['Many people go home the same day; some stay overnight.', 'Someone must drive you home.', 'Follow-up ultrasound checks that the stent stays open.'],
+    home=['Take antiplatelet medicines every day, exactly as prescribed.', 'Walk as advised; a regular walking program helps keep arteries open.', 'Avoid heavy lifting and strenuous activity for a few days.', 'Tell every doctor and dentist that you have a stent.'],
+    rare='Rare risks include bleeding or injury at the puncture, a reaction to contrast dye, kidney injury, a blood clot in the stent, and re-narrowing inside the stent over time.',
+    tips=('Living with a stent', ['Never stop blood thinners on your own', 'Carry your stent card if you were given one', 'Keep every follow-up scan', 'Walking and not smoking help it last']))
 
 H.append(dict(file='PatEdAtherectomy', key='atherectomy', short='Atherectomy', name='Atherectomy', group='Arteries', kind='procedure', what_h='What is atherectomy?',
     h1='Removing plaque from inside a blocked artery', sub='A catheter-based device clears hardened plaque so blood can flow again.',
