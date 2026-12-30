@@ -36,7 +36,7 @@
   try { facility = new URLSearchParams(location.search).get('facility') || localStorage.getItem(FAC_KEY) || 'ajpvc'; } catch (e) {}
   function setFacility(f) { facility = f || 'ajpvc'; }
   const CONCEPT = { LIAISON: /liaison/i, FAX: /\bfax\b/i, DIRECT: /direct|coordinator/i, EVENTS_EMAIL: /event/i, EVENTS_PHONE: /event/i };
-  const FAC_REMOVE = { amerix: ['LIAISON', 'LIAISON_P'] };
+  const FAC_REMOVE = { amerix: ['LIAISON', 'LIAISON_P', 'FAX', 'FAX_P'] };
   const PHOTO_SWAPS = {
     amerix: [{ from: 'assets/photo-hiking.jpg', to: 'assets/photo-walk-amerix.jpg', pos: '64% 42%',
       alt: { en: 'Smiling couple walking together on a misty park path', es: 'Pareja sonriente caminando junta por un sendero de un parque' } }]
@@ -51,7 +51,10 @@
     });
     return tpl.innerHTML;
   }
+  // wording that changes for a facility (Amerix has no fax line)
+  const TEXT_SWAPS = { amerix: [['Fax the physician order form', 'Send the physician order form'], [' by fax or secure email.', ' by secure email.']] };
   function hideForFacility(html) {
+    (TEXT_SWAPS[facility] || []).forEach(([a, b]) => { html = html.split(a).join(b); });
     if (!html.includes('data-hide-for') || typeof document === 'undefined') return html;
     const tpl = document.createElement('template'); tpl.innerHTML = html;
     tpl.content.querySelectorAll('[data-hide-for]').forEach((el) => { if (el.dataset.hideFor.split(/\s+/).includes(facility)) el.remove(); });
@@ -77,7 +80,7 @@
     const csz = city ? `${city}${st ? ', ' + st : ''}${zip ? ' ' + zip : ''}` : '';
     const s = getSettings(), shared = {};
     for (const K in SHARED_KEYS) shared[K] = /_P$/.test(K) ? paren(s[SHARED_KEYS[K]].trim(), DEFAULTS[SHARED_KEYS[K]]) : s[SHARED_KEYS[K]].trim();
-    // some facilities leave a shared line off entirely (Amerix: no liaison line)
+    // some facilities leave a shared line off entirely (Amerix: no liaison or fax line)
     (FAC_REMOVE[facility] || []).forEach((K) => { shared[K] = ''; });
     return {
       ...shared,
