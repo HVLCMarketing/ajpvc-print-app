@@ -1349,7 +1349,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Vascular tests"
+      "topic": "Vascular tests",
+      "lang": "en"
     },
     {
       "id": "ped-arterial-ultrasound",
@@ -1372,7 +1373,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Vascular tests"
+      "topic": "Vascular tests",
+      "lang": "en"
     },
     {
       "id": "ped-aorta-renal-ultrasound",
@@ -1395,7 +1397,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Vascular tests"
+      "topic": "Vascular tests",
+      "lang": "en"
     },
     {
       "id": "ped-carotid-ultrasound",
@@ -1418,7 +1421,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Vascular tests"
+      "topic": "Vascular tests",
+      "lang": "en"
     },
     {
       "id": "ped-spp",
@@ -1441,7 +1445,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Vascular tests"
+      "topic": "Vascular tests",
+      "lang": "en"
     },
     {
       "id": "ped-venous-ultrasound",
@@ -1464,7 +1469,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Vascular tests"
+      "topic": "Vascular tests",
+      "lang": "en"
     },
     {
       "id": "ped-dvt-ultrasound",
@@ -1487,7 +1493,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Vascular tests"
+      "topic": "Vascular tests",
+      "lang": "en"
     },
     {
       "id": "ped-vein-mapping",
@@ -1510,7 +1517,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Vascular tests"
+      "topic": "Vascular tests",
+      "lang": "en"
     },
     {
       "id": "ped-angiogram",
@@ -1533,7 +1541,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Vascular tests"
+      "topic": "Vascular tests",
+      "lang": "en"
     },
     {
       "id": "ped-venogram",
@@ -1556,7 +1565,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Vascular tests"
+      "topic": "Vascular tests",
+      "lang": "en"
     },
     {
       "id": "ped-echocardiogram",
@@ -1579,7 +1589,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Heart tests"
+      "topic": "Heart tests",
+      "lang": "en"
     },
     {
       "id": "ped-stress-test",
@@ -1602,7 +1613,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Heart tests"
+      "topic": "Heart tests",
+      "lang": "en"
     },
     {
       "id": "ped-ekg",
@@ -1625,7 +1637,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Heart tests"
+      "topic": "Heart tests",
+      "lang": "en"
     },
     {
       "id": "ped-heart-monitor",
@@ -1648,7 +1661,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Heart tests"
+      "topic": "Heart tests",
+      "lang": "en"
     },
     {
       "id": "ped-angioplasty",
@@ -1671,7 +1685,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Artery treatments"
+      "topic": "Artery treatments",
+      "lang": "en"
     },
     {
       "id": "ped-stenting",
@@ -1694,7 +1709,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Artery treatments"
+      "topic": "Artery treatments",
+      "lang": "en"
     },
     {
       "id": "ped-atherectomy",
@@ -1717,7 +1733,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Artery treatments"
+      "topic": "Artery treatments",
+      "lang": "en"
     },
     {
       "id": "ped-wound-care",
@@ -1740,7 +1757,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Artery treatments"
+      "topic": "Artery treatments",
+      "lang": "en"
     },
     {
       "id": "ped-rfa",
@@ -1763,7 +1781,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Vein treatments"
+      "topic": "Vein treatments",
+      "lang": "en"
     },
     {
       "id": "ped-venaseal",
@@ -1786,7 +1805,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Vein treatments"
+      "topic": "Vein treatments",
+      "lang": "en"
     },
     {
       "id": "ped-varithena",
@@ -1809,7 +1829,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Vein treatments"
+      "topic": "Vein treatments",
+      "lang": "en"
     },
     {
       "id": "ped-sclero",
@@ -1832,7 +1853,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Vein treatments"
+      "topic": "Vein treatments",
+      "lang": "en"
     },
     {
       "id": "ped-ugfs",
@@ -1855,7 +1877,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Vein treatments"
+      "topic": "Vein treatments",
+      "lang": "en"
     },
     {
       "id": "ped-venoplasty",
@@ -1878,7 +1901,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Vein treatments"
+      "topic": "Vein treatments",
+      "lang": "en"
     },
     {
       "id": "ped-phlebectomy",
@@ -1901,7 +1925,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Vein treatments"
+      "topic": "Vein treatments",
+      "lang": "en"
     },
     {
       "id": "ped-gae",
@@ -1924,7 +1949,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Joint and pain treatments"
+      "topic": "Joint and pain treatments",
+      "lang": "en"
     },
     {
       "id": "ped-pfe",
@@ -1947,7 +1973,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Joint and pain treatments"
+      "topic": "Joint and pain treatments",
+      "lang": "en"
     },
     {
       "id": "ped-tame-hip",
@@ -1970,7 +1997,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Joint and pain treatments"
+      "topic": "Joint and pain treatments",
+      "lang": "en"
     },
     {
       "id": "ped-tame-shoulder",
@@ -1993,7 +2021,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Joint and pain treatments"
+      "topic": "Joint and pain treatments",
+      "lang": "en"
     },
     {
       "id": "ped-tame-hand",
@@ -2016,7 +2045,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Joint and pain treatments"
+      "topic": "Joint and pain treatments",
+      "lang": "en"
     },
     {
       "id": "ped-tame-back",
@@ -2039,7 +2069,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Joint and pain treatments"
+      "topic": "Joint and pain treatments",
+      "lang": "en"
     },
     {
       "id": "ped-tame-wrist",
@@ -2062,7 +2093,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Joint and pain treatments"
+      "topic": "Joint and pain treatments",
+      "lang": "en"
     },
     {
       "id": "ped-tame-ankle",
@@ -2085,7 +2117,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Joint and pain treatments"
+      "topic": "Joint and pain treatments",
+      "lang": "en"
     },
     {
       "id": "ped-tame-elbow",
@@ -2108,7 +2141,8 @@
           "label": "Back"
         }
       ],
-      "topic": "Joint and pain treatments"
+      "topic": "Joint and pain treatments",
+      "lang": "en"
     },
     {
       "id": "ped-hae",
@@ -2131,7 +2165,848 @@
           "label": "Back"
         }
       ],
-      "topic": "Hemorrhoid treatment"
+      "topic": "Hemorrhoid treatment",
+      "lang": "en"
+    },
+    {
+      "id": "ped-abi-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Índice tobillo-brazo (ITB)",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdABIEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdABIEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Vascular tests",
+      "lang": "es"
+    },
+    {
+      "id": "ped-arterial-ultrasound-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Ultrasonido arterial (dúplex)",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdArterialUSEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdArterialUSEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Vascular tests",
+      "lang": "es"
+    },
+    {
+      "id": "ped-angiogram-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Angiograma",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdAngiogramEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdAngiogramEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Vascular tests",
+      "lang": "es"
+    },
+    {
+      "id": "ped-angioplasty-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Angioplastia",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdAngioplastyEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdAngioplastyEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Artery treatments",
+      "lang": "es"
+    },
+    {
+      "id": "ped-stenting-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Stent",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdStentEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdStentEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Artery treatments",
+      "lang": "es"
+    },
+    {
+      "id": "ped-atherectomy-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Aterectomía",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdAtherectomyEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdAtherectomyEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Artery treatments",
+      "lang": "es"
+    },
+    {
+      "id": "ped-wound-care-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Cuidado de heridas en los pies",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdWoundCareEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdWoundCareEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Artery treatments",
+      "lang": "es"
+    },
+    {
+      "id": "ped-rfa-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Ablación por radiofrecuencia (RFA)",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdRFAEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdRFAEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Vein treatments",
+      "lang": "es"
+    },
+    {
+      "id": "ped-venaseal-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Sistema de cierre VenaSeal",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdVenaSealEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdVenaSealEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Vein treatments",
+      "lang": "es"
+    },
+    {
+      "id": "ped-varithena-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Varithena (espuma inyectable de polidocanol)",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdVarithenaEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdVarithenaEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Vein treatments",
+      "lang": "es"
+    },
+    {
+      "id": "ped-sclero-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Escleroterapia",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdScleroEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdScleroEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Vein treatments",
+      "lang": "es"
+    },
+    {
+      "id": "ped-ugfs-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Escleroterapia con espuma guiada por ultrasonido",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdUGFSEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdUGFSEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Vein treatments",
+      "lang": "es"
+    },
+    {
+      "id": "ped-venogram-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Venograma",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdVenogramEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdVenogramEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Vascular tests",
+      "lang": "es"
+    },
+    {
+      "id": "ped-venoplasty-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Venoplastia y stent venoso",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdVenoplastyEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdVenoplastyEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Vein treatments",
+      "lang": "es"
+    },
+    {
+      "id": "ped-phlebectomy-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Flebectomía ambulatoria",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdPhlebectomyEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdPhlebectomyEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Vein treatments",
+      "lang": "es"
+    },
+    {
+      "id": "ped-gae-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Embolización de las arterias geniculares (GAE)",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdGAEEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdGAEEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Joint and pain treatments",
+      "lang": "es"
+    },
+    {
+      "id": "ped-pfe-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Embolización de la fascia plantar (PFE)",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdPFEEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdPFEEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Joint and pain treatments",
+      "lang": "es"
+    },
+    {
+      "id": "ped-tame-hip-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: TAME para el dolor de cadera",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdTameHipEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdTameHipEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Joint and pain treatments",
+      "lang": "es"
+    },
+    {
+      "id": "ped-tame-shoulder-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: TAME para el dolor de hombro",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdTameShoulderEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdTameShoulderEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Joint and pain treatments",
+      "lang": "es"
+    },
+    {
+      "id": "ped-tame-hand-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: TAME para el dolor de mano",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdTameHandEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdTameHandEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Joint and pain treatments",
+      "lang": "es"
+    },
+    {
+      "id": "ped-tame-back-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: TAME para el dolor de espalda baja",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdTameBackEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdTameBackEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Joint and pain treatments",
+      "lang": "es"
+    },
+    {
+      "id": "ped-tame-wrist-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: TAME para el dolor de muñeca",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdTameWristEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdTameWristEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Joint and pain treatments",
+      "lang": "es"
+    },
+    {
+      "id": "ped-tame-ankle-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: TAME para el dolor de tobillo",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdTameAnkleEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdTameAnkleEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Joint and pain treatments",
+      "lang": "es"
+    },
+    {
+      "id": "ped-tame-elbow-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: TAME para el dolor de codo",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdTameElbowEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdTameElbowEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Joint and pain treatments",
+      "lang": "es"
+    },
+    {
+      "id": "ped-hae-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Embolización de las arterias hemorroidales (HAE)",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdHAEEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdHAEEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Hemorrhoid treatment",
+      "lang": "es"
+    },
+    {
+      "id": "ped-venous-ultrasound-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Ultrasonido de reflujo venoso",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdVenousUSEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdVenousUSEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Vascular tests",
+      "lang": "es"
+    },
+    {
+      "id": "ped-dvt-ultrasound-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Ultrasonido para coágulos (TVP)",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdClotUSEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdClotUSEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Vascular tests",
+      "lang": "es"
+    },
+    {
+      "id": "ped-vein-mapping-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Ultrasonido de mapeo venoso",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdVeinMappingEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdVeinMappingEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Vascular tests",
+      "lang": "es"
+    },
+    {
+      "id": "ped-spp-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Presión de perfusión cutánea (SPP)",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdSPPEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdSPPEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Vascular tests",
+      "lang": "es"
+    },
+    {
+      "id": "ped-carotid-ultrasound-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Ultrasonido de carótidas",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdCarotidUSEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdCarotidUSEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Vascular tests",
+      "lang": "es"
+    },
+    {
+      "id": "ped-aorta-renal-ultrasound-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Ultrasonido de la aorta y las arterias renales",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdAortaUSEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdAortaUSEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Vascular tests",
+      "lang": "es"
+    },
+    {
+      "id": "ped-echocardiogram-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Ecocardiograma (eco)",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdEchoEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdEchoEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Heart tests",
+      "lang": "es"
+    },
+    {
+      "id": "ped-stress-test-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Prueba de esfuerzo y eco de esfuerzo",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdStressEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdStressEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Heart tests",
+      "lang": "es"
+    },
+    {
+      "id": "ped-ekg-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Electrocardiograma (ECG)",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdEKGEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdEKGEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Heart tests",
+      "lang": "es"
+    },
+    {
+      "id": "ped-heart-monitor-es",
+      "group": "Patient education",
+      "facility": "both",
+      "title": "Educación para pacientes: Monitores cardiacos Holter y Zio",
+      "size": "8.5 × 11 in, two-sided",
+      "inches": [
+        8.5,
+        11
+      ],
+      "duplex": true,
+      "pages": [
+        {
+          "file": "PatEdHolterEs1.dc.html",
+          "label": "Frente"
+        },
+        {
+          "file": "PatEdHolterEs2.dc.html",
+          "label": "Reverso"
+        }
+      ],
+      "topic": "Heart tests",
+      "lang": "es"
     },
     {
       "id": "newsletter-2026-11",

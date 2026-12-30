@@ -113,6 +113,7 @@ for piece in cfg['pieces']:
     if piece.get('event'): entry['event'] = True
     if piece.get('booklet'): entry['booklet'] = True
     if piece.get('topic'): entry['topic'] = piece['topic']
+    if piece.get('lang'): entry['lang'] = piece['lang']
     entry['group'] = piece.get('group', 'Other')
     entry['pages'] = pages
     out.append(entry)

@@ -900,6 +900,37 @@ def p2(h):
             + '<div style="height: 10px; flex: none"></div>' + cta + foot(2, h['short']))
     return page(body)
 
+ES = json.load(open(os.path.join(ROOT, 'tools/patient_ed_es.json')))
+FIT_PATH = os.path.join(ROOT, 'tools/patient_ed_es_fit.json')
+FIT = json.load(open(FIT_PATH)) if os.path.exists(FIT_PATH) else {}
+def es_text(s, missing):
+    import re
+    core = s.strip()
+    if not core or not re.search(r'[A-Za-z]{2}', core) or '{' in core: return s
+    m = re.fullmatch(r'(.*) · ([12]) of 2', core)
+    if m: out = es_text(m.group(1), missing).strip() + f' · {m.group(2)} de 2'
+    elif core in ES: out = ES[core]
+    else: missing.append(core); out = core
+    return s[:len(s) - len(s.lstrip())] + out + s[len(s.rstrip()):]
+
+def spanish(hs):
+    import re
+    missing = []
+    for h in hs:
+        for n in (1, 2):
+            src = open(OUT + h['file'] + f'{n}.dc.html').read()
+            head_, body = src.split('<x-dc>', 1) if '<x-dc>' in src else ('', src)
+            body = re.sub(r'>([^<>]+)<', lambda m: '>' + es_text(m.group(1), missing) + '<', body)
+            body = re.sub(r'(alt|aria-label)="([^"]+)"', lambda m: f'{m.group(1)}="' + es_text(m.group(2), missing).replace('"', '&quot;') + '"', body)
+            # Spanish runs longer: per-page fit (smaller wide picture, then a slight zoom) from patient_ed_es_fit.json
+            fx = FIT.get(h['file'] + str(n), {})
+            if fx.get('w'): body = re.sub(r'(<img [^>]*style="width: )\d+(px; max-width: 100%)', lambda m: m.group(1) + str(fx['w']) + m.group(2), body, count=1)
+            if fx.get('z'): body = body.replace('flex: 1; min-height: 0; padding: ', f'zoom: {fx["z"]}; flex: 1; min-height: 0; padding: ', 1)
+            head_ = head_.replace('<html lang="en">', '<html lang="es">')
+            head_ = re.sub(r'<title>Patient education: (.*), page (\d)</title>', lambda m: f'<title>Educación para pacientes: {es_text(m.group(1), missing).strip()}, página {m.group(2)}</title>', head_)
+            open(OUT + h['file'] + f'Es{n}.dc.html', 'w').write(head_ + ('<x-dc>' if head_ else '') + body)
+    return sorted(set(missing))
+
 if __name__ == '__main__':
     only = sys.argv[1:]
     for h in H:
@@ -908,3 +939,6 @@ if __name__ == '__main__':
         open(OUT + h['file'] + '2.dc.html', 'w').write(doc(f'Patient education: {h["name"]}, page 2', p2(h)))
     json.dump([[h['file'], h['key'], h['short'], h['name'], h['group']] for h in H], open('/home/claude/work/ped_list.json', 'w'))
     print(len(H), 'handouts')
+    # Spanish editions: the English pages with every visible string (and alt text) swapped from patient_ed_es.json
+    missing = spanish([h for h in H if not only or h['key'] in only])
+    if missing: print('Spanish: no translation yet for', len(missing), 'strings (left in English):', missing[:8])

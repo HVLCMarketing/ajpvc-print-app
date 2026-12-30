@@ -421,23 +421,30 @@
   /* ---------- patient education ---------- */
   // two-page handouts for every test and procedure, browsed by topic or search; each prints on its own
   const ED_ORDER = ['Vascular tests', 'Heart tests', 'Artery treatments', 'Vein treatments', 'Joint and pain treatments', 'Hemorrhoid treatment'];
-  let edTopic = 'all', edQuery = '';
+  // search looks at the title, topic and the words on the handout's front page
+  const edCache = new Map();
+  const edText = (p) => { if (!edCache.has(p.id)) edCache.set(p.id, (p.title + ' ' + p.topic + ' ' + p.pages[0].html.replace(/<[^>]+>/g, ' ')).toLowerCase()); return edCache.get(p.id); };
+  let edTopic = 'all', edQuery = '', edLang = read('ajpvc.edLang.v1') || 'en';
   function renderEducation() {
-    const all = T.filter((p) => p.group === 'Patient education');
+    const every = T.filter((p) => p.group === 'Patient education');
+    const langOf = (p) => p.lang || 'en';
+    $('#edLang').innerHTML = [['en', 'English'], ['es', 'Español'], ['both', 'Both']].map(([k, n]) =>
+      `<button type="button" class="chip${k === edLang ? ' is-on' : ''}" data-lang="${k}" aria-pressed="${k === edLang}">${n} <span>${k === 'both' ? every.length : every.filter((p) => langOf(p) === k).length}</span></button>`).join('');
+    const all = every.filter((p) => edLang === 'both' || langOf(p) === edLang);
     const topics = ED_ORDER.filter((t) => all.some((p) => p.topic === t));
     $('#edTopics').innerHTML = [['all', 'All topics']].concat(topics.map((t) => [t, t])).map(([k, n]) => {
       const c = k === 'all' ? all.length : all.filter((p) => p.topic === k).length;
       return `<button type="button" class="chip${k === edTopic ? ' is-on' : ''}" data-topic="${A.esc(k)}" aria-pressed="${k === edTopic}">${A.esc(n)} <span>${c}</span></button>`;
     }).join('');
     const q = edQuery.toLowerCase();
-    const shown = all.filter((p) => (edTopic === 'all' || p.topic === edTopic) && (!q || (p.title + ' ' + p.topic).toLowerCase().includes(q)))
+    const shown = all.filter((p) => (edTopic === 'all' || p.topic === edTopic) && (!q || edText(p).includes(q)))
       .sort((a, b) => ED_ORDER.indexOf(a.topic) - ED_ORDER.indexOf(b.topic));
     const card = (p) => {
       const pg = p.pages[0];
       return `<article class="ed-card" data-id="${p.id}">
         <a class="ed-thumb" href="print.html?piece=${p.id}" target="_blank" rel="noopener" aria-label="Open ${A.esc(p.title)} to print">
           <div class="page-frame" data-w="${pg.w}" data-h="${pg.h}"><div class="sheet" style="width:${pg.w}px;height:${pg.h}px">${A.fill(pg.html, active())}</div></div></a>
-        <div class="ed-meta"><h3>${A.esc(p.title.replace(/^Patient education: /, ''))}</h3><p class="muted">${A.esc(p.size)}</p>
+        <div class="ed-meta"><h3>${A.esc(p.title.replace(/^(Patient education|Educación para pacientes): /, ''))}${langOf(p) === 'es' ? ' <span class="lang-tag" lang="es">Español</span>' : ''}</h3><p class="muted">${A.esc(p.size)}</p>
         <a class="btn primary" href="print.html?piece=${p.id}" target="_blank" rel="noopener">Print / PDF</a></div>
       </article>`;
     };
@@ -449,6 +456,7 @@
   }
   $('#edTopics').addEventListener('click', (e) => { const b = e.target.closest('[data-topic]'); if (b) { edTopic = b.dataset.topic; renderEducation(); } });
   $('#edSearch').addEventListener('input', (e) => { edQuery = e.target.value.trim(); renderEducation(); });
+  $('#edLang').addEventListener('click', (e) => { const b = e.target.closest('[data-lang]'); if (b) { edLang = b.dataset.lang; write('ajpvc.edLang.v1', edLang); renderEducation(); } });
 
   /* ---------- events ---------- */
   // a shared list of events (same passcode as locations); event flyers fill from the selected event

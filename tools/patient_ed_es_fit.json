@@ -1,0 +1,119 @@
+{
+ "PatEdABI1": {
+  "w": 450
+ },
+ "PatEdArterialUS1": {
+  "w": 540
+ },
+ "PatEdAngioplasty1": {
+  "w": 600
+ },
+ "PatEdStent1": {
+  "w": 600
+ },
+ "PatEdAtherectomy1": {
+  "w": 630
+ },
+ "PatEdRFA1": {
+  "w": 510
+ },
+ "PatEdVenaSeal1": {
+  "w": 560
+ },
+ "PatEdVenaSeal2": {
+  "z": 0.98
+ },
+ "PatEdSclero1": {
+  "w": 460
+ },
+ "PatEdUGFS1": {
+  "w": 510
+ },
+ "PatEdPhlebectomy1": {
+  "w": 490
+ },
+ "PatEdGAE1": {
+  "w": 440,
+  "z": 0.99
+ },
+ "PatEdGAE2": {
+  "z": 0.99
+ },
+ "PatEdPFE1": {
+  "w": 590
+ },
+ "PatEdTameHip1": {
+  "w": 460
+ },
+ "PatEdTameHip2": {
+  "z": 0.99
+ },
+ "PatEdTameShoulder1": {
+  "w": 440,
+  "z": 0.99
+ },
+ "PatEdTameShoulder2": {
+  "z": 0.99
+ },
+ "PatEdTameHand1": {
+  "w": 440,
+  "z": 0.99
+ },
+ "PatEdTameHand2": {
+  "z": 0.99
+ },
+ "PatEdTameBack1": {
+  "w": 510
+ },
+ "PatEdTameBack2": {
+  "z": 0.99
+ },
+ "PatEdTameWrist1": {
+  "w": 470
+ },
+ "PatEdTameWrist2": {
+  "z": 0.99
+ },
+ "PatEdTameAnkle1": {
+  "w": 470
+ },
+ "PatEdTameAnkle2": {
+  "z": 0.99
+ },
+ "PatEdTameElbow1": {
+  "w": 470
+ },
+ "PatEdTameElbow2": {
+  "z": 0.99
+ },
+ "PatEdHAE1": {
+  "w": 450
+ },
+ "PatEdHAE2": {
+  "z": 0.99
+ },
+ "PatEdVenousUS1": {
+  "w": 580
+ },
+ "PatEdClotUS1": {
+  "w": 610
+ },
+ "PatEdVeinMapping1": {
+  "w": 530
+ },
+ "PatEdCarotidUS1": {
+  "w": 490
+ },
+ "PatEdAortaUS1": {
+  "w": 520
+ },
+ "PatEdEcho1": {
+  "w": 570
+ },
+ "PatEdStress1": {
+  "w": 540
+ },
+ "PatEdHolter1": {
+  "w": 620
+ }
+}
