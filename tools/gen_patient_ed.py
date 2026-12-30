@@ -612,6 +612,9 @@ H.append(test('PatEdEcho', 'echocardiogram', 'Echocardiogram', 'Echocardiogram (
     'A standard echo has no known risks. If a contrast medicine is used, allergic reactions are rare.',
     HEART_CALL, ('What an echo shows', ['How strongly the heart pumps', 'How well the valves work', 'The size of each chamber'])))
 
+H[-1].update(visual=('wide', 'echo-how.png', 'Three steps: a probe and gel on the chest create moving pictures of the heart; the images show the heart size, movement and how well it pumps; the test checks valve movement and blood flow through the heart', 'How an echocardiogram works · Simplified illustration, not to scale'),
+    cond=dict(H[-1]['cond'], img=None), wide_w=640)
+
 H.append(test('PatEdStress', 'stress-test', 'Stress test', 'Stress test and stress echo', 'Heart',
     'Watching your heart while it works harder', 'A test that checks for narrowed heart arteries by monitoring your heart during exercise.', HEART_COND, diag_stress,
     'During a stress test, you walk on a treadmill while your heart rhythm, blood pressure and symptoms are monitored. The pace and incline increase every few minutes. In a stress echo, ultrasound pictures of the heart are taken before and right after exercise to see whether any area pumps less well when the heart works harder.',
