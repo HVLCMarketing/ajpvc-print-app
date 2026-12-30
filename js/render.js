@@ -13,6 +13,21 @@
     CARD_NAME: '[FULL NAME]', CARD_TITLE: '[TITLE]', CARD_DIRECT: '[DIRECT PHONE]', CARD_CELL: '[CELL PHONE]', CARD_EMAIL: '[EMAIL]', CARD_PHOTO: '[PHOTO]'
   };
 
+  // shared contact details: same for every location, edited once (Settings in the app); "" removes the line
+  const SETTINGS_KEY = 'ajpvc.settings.v1';
+  const DEFAULTS = { fax: '661-324-4600', direct: '661-459-9010', liaison: '661-440-7873', eventsEmail: 'marketing@heartandleg.com', eventsPhone: '661-699-8829',
+    linkConsult: 'heartandleg.com/first-consultation', linkFind: 'heartandleg.com/find-a-center', linkTameHand: 'heartandleg.com/tame-chronic-hand-pain', linkTameBack: 'heartandleg.com/tame-chronic-back-pain' };
+  const SHARED_KEYS = { FAX: 'fax', DIRECT: 'direct', LIAISON: 'liaison', EVENTS_EMAIL: 'eventsEmail', EVENTS_PHONE: 'eventsPhone', LINK_CONSULT: 'linkConsult', LINK_FIND: 'linkFind', LINK_TAME_HAND: 'linkTameHand', LINK_TAME_BACK: 'linkTameBack' };
+  // the designs sometimes write a number as (661) 324-4600: that style stays until the number is changed
+  ['FAX', 'DIRECT', 'LIAISON'].forEach((K) => { SHARED_KEYS[K + '_P'] = SHARED_KEYS[K]; });
+  const paren = (v, def) => (v === def ? def.replace(/^(\d{3})-/, '($1) ') : v);
+  let settings = {};
+  try { settings = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; } catch (e) {}
+  function getSettings() { const s = {}; for (const k in DEFAULTS) s[k] = typeof settings[k] === 'string' ? settings[k] : DEFAULTS[k]; return s; }
+  function setSettings(s) { settings = {}; for (const k in DEFAULTS) if (s && typeof s[k] === 'string') settings[k] = s[k]; try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {} }
+  // pages read the shared copy when the site has one; this browser's copy otherwise
+  const settingsReady = fetch('/api/settings', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : Promise.reject())).then(setSettings).catch(() => {});
+
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const clean = (s) => (s || '').trim();
 
@@ -20,7 +35,10 @@
     loc = loc || {};
     const city = clean(loc.city), st = clean(loc.state).toUpperCase(), zip = clean(loc.zip), street = clean(loc.street);
     const csz = city ? `${city}${st ? ', ' + st : ''}${zip ? ' ' + zip : ''}` : '';
+    const s = getSettings(), shared = {};
+    for (const K in SHARED_KEYS) shared[K] = /_P$/.test(K) ? paren(s[SHARED_KEYS[K]].trim(), DEFAULTS[SHARED_KEYS[K]]) : s[SHARED_KEYS[K]].trim();
     return {
+      ...shared,
       LOCATION_NAME: clean(loc.locationName),
       STREET: street,
       CITY: city,
@@ -29,6 +47,7 @@
       HOURS: clean(loc.hours),
       // contact details: blank uses the main office's
       PHONE: clean(loc.phone) || '661-324-4100',
+      PHONE_P: paren(clean(loc.phone) || '661-324-4100', '661-324-4100'),
       EMAIL: clean(loc.email) || 'referrals@heartandleg.com',
       WEBSITE: clean(loc.website) || 'heartandleg.com',
       OPEN_HOUSE_DATE: clean(loc.openHouseDate),
@@ -77,12 +96,64 @@
           ? `<img src="${loc.map}" alt="Map showing the clinic location" class="map-img">`
           : `<mark class="ph">${LABELS.MAP}</mark>`;
       }
+      if (k in SHARED_KEYS) return esc(v[k]);
       return v[k] ? esc(v[k]) : `<mark class="ph">${LABELS[k] || '[' + k + ']'}</mark>`;
     });
+    out = dropRemoved(out, v);
     if (loc && loc.map) out = out.replace('class="map-slot"', 'class="map-slot has-map"');
     // highlight placeholders that are fixed in the design itself
     out = out.replace(/>([^<]*)</g, (m, t) => '>' + t.replace(PH, (s) => `<mark class="ph">${s}</mark>`) + '<');
     return out;
+  }
+
+  // a shared contact line left blank is taken out, with its label, and any separator it leaves behind
+  function dropRemoved(html, v) {
+    const gone = Object.keys(SHARED_KEYS).filter((K) => !v[K]);
+    if (!gone.length || !gone.some((K) => html.includes(`data-c="${K}"`)) || typeof document === 'undefined') return html;
+    const tpl = document.createElement('template'); tpl.innerHTML = html;
+    const touched = new Set();
+    gone.forEach((K) => tpl.content.querySelectorAll(`[data-c="${K}"]`).forEach((span) => {
+      let el = span;
+      while (el.parentElement) {
+        const p = el.parentElement;
+        const rest = p.textContent.replace(el.textContent, '').trim();
+        if (rest.length > 40 || /\d{3}|@|\.com/.test(rest) || p.querySelector('img, svg, [data-c]:not([data-c="' + K + '"])') || p.children.length > 4) break;
+        el = p;
+      }
+      const parent = el.parentNode;
+      // a bare number or link inside a sentence takes the sentence with it; in a list it goes with its separator
+      if (parent && parent.nodeType === 1 && !/[A-Za-z]{3,}.*\s/.test(span.textContent.trim()) &&
+          parent.textContent.replace(el.textContent, '').trim().length > 40) {
+        const mark = '\u0001'; el.replaceWith(document.createTextNode(mark));
+        const h = parent.innerHTML, i = h.indexOf(mark), before = h.slice(0, i), after = h.slice(i + 1);
+        if (/(:|·|•|&nbsp;)\s*$/.test(before) && /^\s*(·|•|&nbsp;|\.|,|$)/.test(after)) parent.innerHTML = before + after;
+        else {
+          const s = Math.max(before.lastIndexOf('. '), before.lastIndexOf('.\u00a0'), before.lastIndexOf('.&nbsp;'));
+          const start = s < 0 ? 0 : s + 2, m = after.search(/\.(\s|&nbsp;|$)/), end = m < 0 ? after.length : m + 1;
+          parent.innerHTML = before.slice(0, start) + after.slice(end).replace(/^(\s|&nbsp;)+/, '');
+        }
+        // a numbered step left with nothing to say goes too
+        if (!parent.textContent.trim() && parent.parentElement && parent.parentElement.textContent.trim().length <= 3) parent.parentElement.remove();
+        else touched.add(parent);
+        return;
+      }
+      // in a label / value grid, the label beside it goes too
+      const prev = el.previousElementSibling;
+      if (parent && parent.nodeType === 1 && parent.style && parent.style.display === 'grid' && prev && !prev.querySelector('img, svg') &&
+          prev.textContent.trim().length <= 30 && !/\d|@|\.com/.test(prev.textContent)) prev.remove();
+      el.remove(); if (parent) touched.add(parent);
+    }));
+    touched.forEach((p) => {
+      if (!p.isConnected && !tpl.content.contains(p)) return;
+      p.normalize();
+      const nodes = []; const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); while (w.nextNode()) nodes.push(w.currentNode);
+      nodes.forEach((n) => { n.nodeValue = n.nodeValue.replace(/(\s*[·•]\s*){2,}/g, ' · ').replace(/:\s*[·•]\s*/g, ': ').replace(/:\s*$/, ':'); });
+      nodes.forEach((n) => { const ps = n.previousSibling; if (ps && /:\s*$/.test(ps.textContent)) n.nodeValue = n.nodeValue.replace(/^\s*[·•]\s*/, ' '); });
+      const txt = nodes.filter((n) => n.nodeValue.trim());
+      if (txt[0]) txt[0].nodeValue = txt[0].nodeValue.replace(/^\s*[·•]\s*/, '');
+      if (txt.length) { const l = txt[txt.length - 1]; l.nodeValue = l.nodeValue.replace(/\s*[·•]\s*$/, ''); }
+    });
+    return tpl.innerHTML;
   }
 
   function countPlaceholders(html) {
@@ -98,5 +169,5 @@
   function getActiveId() { try { return localStorage.getItem(ACTIVE); } catch (e) { return null; } }
   function setActiveId(id) { try { localStorage.setItem(ACTIVE, id); } catch (e) {} }
 
-  window.AJPVC = { fill, values, cardValues, eventValues, countPlaceholders, loadLocations, saveLocations, getActiveId, setActiveId, esc };
+  window.AJPVC = { fill, getSettings, setSettings, settingsReady, SETTINGS_DEFAULTS: DEFAULTS, values, cardValues, eventValues, countPlaceholders, loadLocations, saveLocations, getActiveId, setActiveId, esc };
 })();

@@ -36,19 +36,35 @@ def map_assets(body, fname):
 
 
 # the main phone, referral email and website follow the selected location (blank = the main office's)
-PHONE_RE = re.compile(r'\(661\) 324-4100|661-324-4100')
+PHONE_P_RE = re.compile(r'\(661\) 324-4100')
+PHONE_RE = re.compile(r'661-324-4100')
 EMAIL_RE = re.compile(r'referrals@heartandleg\.com')
 WEB_RE = re.compile(r'(?<![@\w./-])(?:www\.)?heartandleg\.com(?![\w/-])')
+
+
+# shared contact details (edited once for everyone); each is wrapped so a blank value removes the line
+LABELS = (r'(?:(?:\s*(?:·|&nbsp;•&nbsp;)\s*)?(?:Referral fax: |REFERRAL FAX: |FAX COMPLETED FORM TO: |Fax completed form to |FAX: |Fax: |Fax '
+          r'|Provider direct line: |Provider direct · |Provider direct |REFERRAL COORDINATOR DIRECT LINE: |LIAISON: '
+          r'|Prepare for Your Visit: |Patient visit preparation: |Our hand TAME page: |Our back TAME page: '
+          r'|Practice hand TAME page: |Practice back TAME page: ))?')
+SHARED = [('LINK_CONSULT', r'heartandleg\.com/first-consultation'), ('LINK_FIND', r'heartandleg\.com/find-a-center'),
+          ('LINK_TAME_HAND', r'heartandleg\.com/tame-chronic-hand-pain'), ('LINK_TAME_BACK', r'heartandleg\.com/tame-chronic-back-pain'),
+          ('FAX_P', r'\(661\) 324-4600'), ('FAX', r'661-324-4600'), ('DIRECT_P', r'\(661\) 459-9010'), ('DIRECT', r'661-459-9010'), ('LIAISON_P', r'\(661\) 440-7873'), ('LIAISON', r'661-440-7873'),
+          ('EVENTS_EMAIL', r'marketing@heartandleg\.com'), ('EVENTS_PHONE', r'661-699-8829')]
+SHARED_RE = [(k, re.compile('(' + LABELS + ')(?:' + v + ')')) for k, v in SHARED]
 
 
 def contact_tokens(body):
     def text(m):
         s = m.group(1)
+        for k, rx in SHARED_RE:
+            s = rx.sub(lambda mm: f'\x00span data-c="{k}"\x01' + mm.group(1) + '{{' + k + '}}\x00/span\x01', s)
+        s = PHONE_P_RE.sub('{{PHONE_P}}', s)
         s = PHONE_RE.sub('{{PHONE}}', s)
         s = EMAIL_RE.sub('{{EMAIL}}', s)
         s = WEB_RE.sub('{{WEBSITE}}', s)
         return '>' + s + '<'
-    return re.sub(r'>([^<]*)<', text, body)
+    return re.sub(r'>([^<]*)<', text, body).replace('\x00', '<').replace('\x01', '>')
 
 
 out = []

@@ -8,7 +8,7 @@
   fetch('/api/locations', { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .catch(() => A.loadLocations())
-    .then((locs) => evReady.then(() => locs))
+    .then((locs) => evReady.then(() => A.settingsReady).then(() => locs))
     .then((locs) => draw((locs || []).find((l) => l.id === A.getActiveId()) || (locs || [])[0] || {}));
 
   // event flyers: the event comes from ?event=id, else the event last picked in the app

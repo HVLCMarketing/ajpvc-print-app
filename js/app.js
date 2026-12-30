@@ -71,6 +71,43 @@
     } catch (e) { shared = false; return null; }
   }
 
+  /* ---------- shared contact details (same for every location) ---------- */
+  const SHARED_FIELDS = [['fax', 'Referral fax'], ['direct', 'Provider direct / coordinator line'], ['liaison', 'Liaison line'],
+    ['eventsEmail', 'Events email'], ['eventsPhone', 'Events phone'], ['linkConsult', '"Prepare for your visit" page'],
+    ['linkFind', '"Find a center" page'], ['linkTameHand', 'Hand TAME page'], ['linkTameBack', 'Back TAME page']];
+  $('#sharedFields').innerHTML = SHARED_FIELDS.map(([k, label]) =>
+    `<label>${A.esc(label)} <input name="s_${k}" data-shared="${k}" placeholder="Removed (blank)"></label>`).join('');
+  function loadSharedForm() {
+    const s = A.getSettings();
+    SHARED_FIELDS.forEach(([k]) => { $('#sharedFields').querySelector(`[data-shared="${k}"]`).value = s[k]; });
+  }
+  let sharedTimer = null;
+  function saveShared(s) {
+    A.setSettings(s); renderAll();
+    const st = $('#sharedState');
+    if (!shared) { st.textContent = 'Saved in this browser only.'; return; }
+    st.textContent = 'Saving…'; clearTimeout(sharedTimer);
+    sharedTimer = setTimeout(async () => {
+      try {
+        const res = await fetch('/api/settings', { method: 'PUT', headers: { 'Content-Type': 'application/json', 'x-edit-passcode': passcode }, body: JSON.stringify(A.getSettings()) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) { const e = new Error(data.error || 'Request failed (' + res.status + ')'); e.status = res.status; throw e; }
+        st.textContent = 'Saved for everyone.';
+      } catch (err) { if (err.status === 401) { lock(); st.textContent = 'Wrong or expired passcode. Unlock editing again.'; } else st.textContent = 'Not saved: ' + err.message; }
+    }, 700);
+  }
+  $('#sharedFields').addEventListener('input', (e) => {
+    const k = e.target.dataset.shared; if (!k || !canEdit) return;
+    e.stopPropagation();
+    const s = A.getSettings(); s[k] = e.target.value; saveShared(s);
+  });
+  $('#sharedReset').addEventListener('click', () => {
+    if (!canEdit || !confirm('Put back the original fax, direct lines, event contact and page links on every piece?')) return;
+    saveShared({ ...A.SETTINGS_DEFAULTS }); loadSharedForm();
+  });
+  A.settingsReady.then(() => { loadSharedForm(); renderAll(); });
+  loadSharedForm();
+
   /* ---------- edit lock ---------- */
   function setEditable(on) {
     canEdit = on;

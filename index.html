@@ -93,6 +93,14 @@
             <label>Community talk venue <input name="talkVenue" placeholder="Beale Memorial Library"></label>
           </details>
 
+          <details class="events" id="sharedBox">
+            <summary>Shared contact details (all locations)</summary>
+            <p class="hint">These print the same for every location. Change a box to update it everywhere; clear a box to remove that line (and its label) from every piece.</p>
+            <div id="sharedFields"></div>
+            <div class="row"><button type="button" class="btn ghost" id="sharedReset">Restore originals</button></div>
+            <p class="hint" id="sharedState" role="status" aria-live="polite"></p>
+          </details>
+
           <div class="row form-actions">
             <label class="btn ghost file-btn">Import<input type="file" id="importLocs" accept="application/json"></label>
             <button type="button" class="btn danger-ghost" id="deleteLoc">Delete location</button>
