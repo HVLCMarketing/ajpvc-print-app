@@ -330,6 +330,9 @@ H.append(dict(file='PatEdPFE', key='pfe', short='PFE', name='Plantar fascia embo
     box=EMB_BOX, before=EMB_BEFORE, during=EMB_DURING, after=EMB_AFTER, home=EMB_HOME[:2] + ['Keep stretching and wearing supportive shoes as advised.', 'Mild heel soreness for a few days is common.'], side=EMB_SIDE, rare=EMB_RARE, call=EMB_CALL,
     pic2=None, tips=('Measuring success', ['Track your first-step pain each morning', 'Keep stretching the calf and foot', 'Improvement can build over several weeks'])))
 
+H[-1].update(visual=('wide', 'pfe-how.png', 'Three steps: abnormal small blood vessels may develop near the painful plantar fascia at the heel; a tiny microcatheter delivers embolic material into selected abnormal vessels; the goal is reduced abnormal blood flow, less heel pain and more comfortable walking', 'How plantar fascia embolization works · Simplified illustration, not to scale · Individual results vary'),
+    cond=dict(H[-1]['cond'], img=None), wide_w=640, what_h='What is PFE?')
+
 H.append(tame('hip', 'hip', 'Hip', 'Hip pain slowing you\u00a0down?', 'A minimally invasive option for persistent hip pain from arthritis or inflammation.',
     'Arthritis and chronic inflammation in and around the hip can cause pain that makes walking, sleeping and getting up from a chair harder. Abnormal small blood vessels can grow in inflamed tissue and add to the pain. Signs include:',
     ['Pain in the groin, outer hip or buttock', 'Pain when walking or climbing stairs', 'Stiffness getting out of a car or chair', 'Pain lying on the affected side', 'Limping or shorter walks', 'Being told you may need a hip replacement'],
