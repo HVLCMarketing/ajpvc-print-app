@@ -144,7 +144,7 @@ def build(f):
 <p style="{mont(10.5, 800, NAVY, '; text-align: center; line-height: 1.2')}">Scan to request<br>an appointment</p>
 </div>
 </div>
-<div style="flex: none; padding: 8px 44px 10px; background: {SAND}; font-size: 10px; line-height: 1.45; color: {GRAY}">Individual results vary; not everyone is a candidate. Your physician will review the benefits, risks and alternatives of {A} with you. A Division of Heart Vascular &amp; Leg Center · heartandleg.com</div>
+<div style="flex: none; padding: 8px 44px 10px; background: {SAND}; font-size: 10px; line-height: 1.45; color: {GRAY}">Individual results vary; not everyone is a candidate. Your physician will review the benefits, risks and alternatives of {A} with you. heartandleg.com</div>
 </div>'''
     title = f"Procedure flyer: {A} for {j} pain"
     return f'''<!doctype html>

@@ -158,7 +158,7 @@ def head(page_label, small=False):
 
 def foot(n, short):
     return (f'<div style="flex: none; margin: 0 44px; padding: 8px 0 14px; border-top: 1px solid {LINE}; display: flex; justify-content: space-between; font-size: 10.5px; color: {GRAY}">'
-            f'<span>Advanced Joint Pain &amp; Vascular Center · A Division of Heart Vascular &amp; Leg Center · heartandleg.com · 661-324-4100</span>'
+            f'<span>Advanced Joint Pain &amp; Vascular Center · heartandleg.com · 661-324-4100</span>'
             f'<span style="font-weight: 700; color: {NAVY}">{short} · {n} of 2</span></div>')
 
 def col(*items, gap=10):
