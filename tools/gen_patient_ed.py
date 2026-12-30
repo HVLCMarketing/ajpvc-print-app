@@ -660,6 +660,10 @@ H.append(test('PatEdHolter', 'heart-monitor', 'Heart monitor', 'Holter and Zio h
     ('Getting the most from your monitor', ['Live your normal day', 'Log every symptom with the time', 'Return the device promptly']), home_h='While you wear the monitor'))
 
 
+h_holter = next(x for x in H if x['key'] == 'heart-monitor')
+h_holter.update(visual=('wide', 'holter-how.png', 'Holter monitor: small chest sensors connect by wires to a portable recorder. Zio patch: an adhesive chest patch records the heart rhythm without external wires. Both record the heart rhythm; note any symptoms and when they happen in a symptom log', 'Holter monitor and Zio patch · Simplified illustration, not to scale · Follow your care team\u2019s wear and care instructions'),
+    cond=dict(h_holter['cond'], img=None), wide_w=700, what_h='How do the monitors work?')
+
 # supplied "How TAME works" illustrations: full-width picture in place of the stage thumbnails
 def tame_wide(key, img, joint):
     h = next(x for x in H if x['key'] == key)
