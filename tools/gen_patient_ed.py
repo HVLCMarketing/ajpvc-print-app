@@ -326,6 +326,11 @@ H.append(vein(dict(file='VeinEdUGFS', key='ugfs', short='Foam sclerotherapy', na
     side=['Bruising or tenderness at injection sites', 'Firm, tender areas along the vein that fade over weeks', 'Brown staining over treated veins, which usually fades'],
     rare='Rare risks include a blood clot in a deep vein, an allergic reaction, a skin sore at an injection site, and brief vision changes or headache.')))
 H[-1].update(what_h='What is foam sclerotherapy?',
+    h1='Closing larger veins with a guided foam', sub='An in-office treatment for varicose veins too deep or large for standard sclerotherapy.',
+    what_short='UGFS uses the same kind of medicine as sclerotherapy, mixed into a foam. Watching on ultrasound, the specialist injects the foam into a larger or deeper vein through a small needle. The foam pushes blood out and irritates the vein lining so the vein closes, and blood flows through nearby healthy veins.',
+    box=('Your visit starts with an ultrasound', 'A painless duplex ultrasound shows which veins are leaking. Many plans require documented symptoms and a trial of compression stockings first; our team checks your coverage.'),
+    visual=('wide', 'ugfs-how.png', 'Three steps: ultrasound helps guide the needle into the affected vein; the treatment foam displaces blood and contacts the inner lining of the vein; the treated vein closes over time while nearby healthy veins continue carrying blood', 'How ultrasound-guided foam sclerotherapy works · Simplified illustration, not to scale · Individual results vary'),
+    cond=dict(H[-1]['cond'], img=None), wide_w=620,
     fit=('Is it right for me?', 'UGFS may be an option if you have symptoms such as aching, heaviness or swelling and an ultrasound shows a leaking vein. Your specialist may recommend it alone or together with another vein procedure.'))
 H.append(vein(dict(file='VeinEdPhlebectomy', key='phlebectomy', short='Phlebectomy', name='Ambulatory phlebectomy',
     h1='Removing bulging varicose veins through tiny openings', sub='An in-office treatment for ropy surface veins, often paired with vein closure.',
