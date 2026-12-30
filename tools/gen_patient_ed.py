@@ -629,8 +629,8 @@ H.append(test('PatEdStress', 'stress-test', 'Stress test', 'Stress test and stre
     ['Chest pain or pressure after the test: call 911', 'Fainting or a racing heartbeat that does not settle'],
     ('Getting an accurate test', ['Exercise as long as you safely can', 'Tell staff about any symptoms', 'Follow medicine instructions exactly']), call_title='Get care right away for'))
 
-H[-1].update(visual=('wide', 'stress-test-how.png', 'Three steps: ECG electrodes record heart rhythm and a cuff checks blood pressure; you walk on a treadmill as the speed or incline gradually increases while your heart is monitored; your care team checks heart rate, rhythm, blood pressure and symptoms during recovery', 'Exercise stress test · Simplified illustration'),
-    cond=dict(HEART_COND, img=None), wide_w=560,
+H[-1].update(visual=('wide', 'stress-test-how2.png', 'Three steps: chest sensors record your heartbeat and an arm cuff checks your blood pressure; your care team monitors you as the treadmill speed and incline gradually increase; your heart rhythm and blood pressure are checked as you recover', 'Exercise stress test · Simplified illustration, not to scale · Tell your care team how you feel throughout the test'),
+    cond=dict(HEART_COND, img=None), wide_w=660,
     what_short='During a stress test, you walk on a treadmill while your heart rhythm, blood pressure and symptoms are monitored. In a stress echo, ultrasound pictures of the heart are taken before and right after exercise. If you cannot exercise, a medicine can make the heart work as if you were exercising. Our staff watches you closely the whole time and stops the test if needed.')
 
 H.append(test('PatEdEKG', 'ekg', 'EKG', 'Electrocardiogram (EKG)', 'Heart',
